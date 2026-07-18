@@ -1,0 +1,127 @@
+:root {
+  color-scheme: light;
+  font-family: 'KaTeX_Main', 'Latin Modern Roman', 'Computer Modern', serif;
+  line-height: 1.6;
+  color: #1d1d1f;
+  background: #f8f7f4;
+}
+
+body,
+html,
+#root {
+  font-family: inherit;
+}
+
+body, html, #root {
+  margin: 0;
+  min-height: 100%;
+}
+
+.app-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+
+.app-header {
+  margin-bottom: 2rem;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 1rem;
+}
+
+.app-header h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2.2rem;
+}
+
+.app-header p {
+  margin: 0;
+  color: #555;
+}
+
+.notes-root h2 {
+  font-size: 1.8rem;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.notes-root h3 {
+  font-size: 1.4rem;
+  margin-top: 1.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.notes-root p,
+.notes-root li,
+.notes-root .note-paragraph {
+  font-size: 1rem;
+  margin: 0 0 1rem;
+}
+
+.notes-root ul,
+.notes-root ol {
+  margin: 0 0 1rem 1.4rem;
+}
+
+.notes-root blockquote {
+  margin: 1rem 0;
+  padding-left: 1rem;
+  border-left: 4px solid #999;
+  color: #333;
+}
+
+.notes-root hr {
+  margin: 2rem 0;
+  border: none;
+  border-top: 1px solid #ccc;
+}
+
+.notes-root img {
+  max-width: 100%;
+  display: block;
+  margin: 1rem auto;
+}
+
+.notes-root .notation,
+.notes-root .definition,
+.notes-root .remark,
+.notes-root .example,
+.notes-root .proof {
+  border-left: 4px solid #888;
+  padding-left: 1rem;
+  margin: 1rem 0;
+  background: rgba(230, 230, 240, 0.35);
+}
+
+.notes-root .definition {
+  border-color: #4a4a99;
+}
+
+.notes-root .remark {
+  border-color: #4a7a4a;
+}
+
+.notes-root .example {
+  border-color: #9a4a4a;
+}
+
+.notes-root .proof {
+  border-color: #4a4a9a;
+}
+
+.notes-root .notation strong,
+.notes-root .definition strong,
+.notes-root .remark strong,
+.notes-root .example strong,
+.notes-root .proof strong {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.notes-root .math-inline {
+  font-family: 'Times New Roman', serif;
+}
+
+.notes-root .math-display {
+  margin: 1rem 0;
+}
