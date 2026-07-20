@@ -125,3 +125,60 @@ body, html, #root {
 .notes-root .math-display {
   margin: 1rem 0;
 }
+
+.section-layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 1.5rem;
+}
+
+.section-nav {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  border: 1px solid #d0d0d0;
+  border-radius: 12px;
+  background: #fff;
+  padding: 1rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+.section-nav-heading {
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.section-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.section-nav li {
+  margin-bottom: 0.5rem;
+}
+
+.section-nav a {
+  color: #1d1d1f;
+  text-decoration: none;
+}
+
+.section-nav a.active,
+.section-nav a:hover {
+  color: #0f4c81;
+}
+
+.section-content {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .section-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .section-nav {
+    position: relative;
+    top: auto;
+  }
+}
