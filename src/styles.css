@@ -1,0 +1,97 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, system-ui, sans-serif;
+  line-height: 1.6;
+  color: #111827;
+  background: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.page header {
+  margin-bottom: 2rem;
+}
+
+.page h1 {
+  font-size: clamp(2rem, 2.5vw, 2.75rem);
+  margin: 0;
+}
+
+.section-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.section-list li + li {
+  margin-top: 0.75rem;
+}
+
+.section-list a,
+.section-nav a,
+.reference-link {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.section-list a:hover,
+.section-nav a:hover,
+.reference-link:hover {
+  text-decoration: underline;
+}
+
+.note-block {
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+  background: #ffffff;
+  border: 1px solid rgba(156, 163, 175, 0.25);
+}
+
+.note-heading {
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+}
+
+.definition {
+  border-left: 0.375rem solid #7c3aed;
+}
+
+.theorem {
+  border-left: 0.375rem solid #0f766e;
+}
+
+.lemma {
+  border-left: 0.375rem solid #b45309;
+}
+
+.proof {
+  border-left: 0.375rem solid #2563eb;
+}
+
+.proof-toggle {
+  border: none;
+  background: transparent;
+  color: #2563eb;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0;
+}
+
+.reference-missing {
+  color: #ef4444;
+  font-style: italic;
+}
