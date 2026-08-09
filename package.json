@@ -4,9 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview"
+    "dev": "npm run generate:preview-registry && vite",
+    "build": "npm run generate:preview-registry && tsc && vite build",
+    "preview": "npm run generate:preview-registry && vite preview",
+    "generate:preview-registry": "node ./scripts/generate-preview-registry.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

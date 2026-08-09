@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import katex from 'katex';
 import type { ReactNode } from 'react';
-import { previewMap } from '../content/previews';
+import { previewRegistry } from '../content/preview-registry';
 
 type PreviewLinkProps = {
   href: string;
@@ -104,9 +104,9 @@ export default function PreviewLink({ href, children, className = '' }: PreviewL
     const sectionMatch = url.pathname.match(/^\/sections\/(?<slug>[^/]+)$/);
     if (sectionMatch && sectionMatch.groups) {
       const key = `${sectionMatch.groups.slug}#${targetId}`;
-      const entry = previewMap[key];
+      const entry = previewRegistry[key];
       if (entry) {
-        setPreview({ title: entry.title, bodyHtml: renderMathHtml(entry.body) });
+        setPreview({ title: entry.title, bodyHtml: renderMathHtml(entry.previewText) });
         return;
       }
     }
