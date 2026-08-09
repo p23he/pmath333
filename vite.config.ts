@@ -6,10 +6,12 @@ import rehypeKatex from 'rehype-katex';
 
 export default defineConfig({
   plugins: [
-    react(),
     mdx({
+      include: '**/*.mdx',
+      exclude: 'node_modules/**',
       remarkPlugins: [remarkMath],
       rehypePlugins: [rehypeKatex],
     }),
+    react(),
   ],
 });
