@@ -1,4 +1,4 @@
-import Statement, { Subresult } from './Statement';
+import Statement, { Substatement } from './Statement';
 import { useStatementNumbering } from './StatementNumbering';
 import type { ReactNode } from 'react';
 
@@ -34,9 +34,9 @@ function Theorem({
   );
 }
 
-const TheoremWithSubresult = Theorem as typeof Theorem & {
-  Subresult: typeof Subresult;
+const TheoremWithSubstatement = Theorem as typeof Theorem & {
+  Substatement: typeof Substatement;
 };
-TheoremWithSubresult.Subresult = Subresult;
+TheoremWithSubstatement.Substatement = Substatement;
 
-export default TheoremWithSubresult;
+export default TheoremWithSubstatement;

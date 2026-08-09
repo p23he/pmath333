@@ -1,4 +1,4 @@
-import Statement, { Subresult } from './Statement';
+import Statement, { Substatement } from './Statement';
 import { useStatementNumbering } from './StatementNumbering';
 
 function Definition({
@@ -33,9 +33,9 @@ function Definition({
   );
 }
 
-const DefinitionWithSubresult = Definition as typeof Definition & {
-  Subresult: typeof Subresult;
+const DefinitionWithSubstatement = Definition as typeof Definition & {
+  Substatement: typeof Substatement;
 };
-DefinitionWithSubresult.Subresult = Subresult;
+DefinitionWithSubstatement.Substatement = Substatement;
 
-export default DefinitionWithSubresult;
+export default DefinitionWithSubstatement;

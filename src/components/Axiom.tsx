@@ -1,4 +1,4 @@
-import Statement, { Subresult } from './Statement';
+import Statement, { Substatement } from './Statement';
 import { useStatementNumbering } from './StatementNumbering';
 
 function Axiom({
@@ -33,9 +33,9 @@ function Axiom({
   );
 }
 
-const AxiomWithSubresult = Axiom as typeof Axiom & {
-  Subresult: typeof Subresult;
+const AxiomWithSubstatement = Axiom as typeof Axiom & {
+  Substatement: typeof Substatement;
 };
-AxiomWithSubresult.Subresult = Subresult;
+AxiomWithSubstatement.Substatement = Substatement;
 
-export default AxiomWithSubresult;
+export default AxiomWithSubstatement;

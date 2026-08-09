@@ -2,6 +2,8 @@ import Definition from '../../components/Definition';
 import Theorem from '../../components/Theorem';
 import Proof from '../../components/Proof';
 import Axiom from '../../components/Axiom';
+import Remark from '../../components/Remark';
+import Example from '../../components/Example';
 import ReferenceLink from '../../components/ReferenceLink';
 
 ## Notation
@@ -24,12 +26,110 @@ The axioms fall into three groups:
 Any two real numbers $x, y$ have a sum $x+y$ and a product $x\cdot y$, which are also real numbers (i.e. ,$+:\R\times \R\to\R$ and $\cdot:\R\times\R\to\R$).
 In addition, $+$ and $\cdot$ have the following properties:
 <Axiom id="add-mult-axioms" label="Addition" showNumber={false}>
-    <Axiom.Subresult>
-        <Axiom id="a1" label="Commutativity of addition" showNumber={false}>
-            For all $x, y \in \R$, $x+y=y+x$.
-        </Axiom>
-    </Axiom.Subresult>
+    <Axiom.Substatement>
+        <Axiom.Substatement.Item id="a1" label="Commutativity of addition" showNumber={false}>
+            $x+y=y+x$
+        </Axiom.Substatement.Item>
+        <Axiom.Substatement.Item id="a2" label="Associativity of addition" showNumber={false}>
+            $(x+y)+z=x+(y+z)$
+        </Axiom.Substatement.Item>
+        <Axiom.Substatement.Item id="a3" label="Additive identity" showNumber={false}>
+            There exists a real number $0$ such that $x+0=x$ for all $x\in\R$.
+        </Axiom.Substatement.Item>
+        <Axiom.Substatement.Item id="a4" label="Additive inverse" showNumber={false}>
+            For every $x\in\R$, there exists a real number $-x$ such that $x+(-x)=0$.
+        </Axiom.Substatement.Item>
+        <Axiom.Substatement.Item id="m1" label="Commutativity of multiplication" showNumber={false}>
+            $x\cdot y=y\cdot x$
+        </Axiom.Substatement.Item>
+        <Axiom.Substatement.Item id="m2" label="Associativity of multiplication" showNumber={false}>
+            $(x\cdot y)\cdot z=x\cdot (y\cdot z)$
+        </Axiom.Substatement.Item>
+        <Axiom.Substatement.Item id="m3" label="Multiplicative identity" showNumber={false}>
+            There exists a real number $1$ such that $x\cdot 1=x$ for all $x\in\R$.
+        </Axiom.Substatement.Item>
+        <Axiom.Substatement.Item id="m4" label="Multiplicative inverse" showNumber={false}>
+            For every $x\in\R$, $x\neq 0$, there exists a real number $x^{-1}$ such that $x\cdot x^{-1}=1$.
+        </Axiom.Substatement.Item>
+        <Axiom.Substatement.Item id="m5" label="Distributivity" showNumber={false}>
+            $x\cdot (y+z)=x\cdot y+x\cdot z$
+        </Axiom.Substatement.Item>
+    </Axiom.Substatement>
 </Axiom>
+
+<Axiom id="order-axioms" label="Order" showNumber={false}>
+    <Axiom.Substatement>
+        <Axiom.Substatement.Item id="o1" label="Trichotomy" showNumber={false}>
+            For any $x, y\in\R$, exactly one of the following is true: $x\lt y$, $x=y$, or $x\gt y$.
+        </Axiom.Substatement.Item>
+        <Axiom.Substatement.Item id="o2" label="Transitivity" showNumber={false}>
+            If $x\lt y$ and $y\lt z$, then $x\lt z$.
+        </Axiom.Substatement.Item>
+        <Axiom.Substatement.Item id="o3" label="Addition preserves order" showNumber={false}>
+            If $x\lt y$, then $x+z\lt y+z$ for all $z\in\R$.
+        </Axiom.Substatement.Item>
+        <Axiom.Substatement.Item id="o4" label="Multiplication preserves order" showNumber={false}>
+            If $x\lt y$ and $z\gt 0$, then $x\cdot z\lt y\cdot z$.
+        </Axiom.Substatement.Item>
+    </Axiom.Substatement>
+</Axiom>
+
+<Axiom id="completeness-axiom" label="Completeness" showNumber={false}>
+    Every non-empty subset of $\R$ that is __bounded above__ has a __least upper bound (supremum)__ in $\R$.
+</Axiom>
+
+<Remark id="remark-rationals-incomplete" showNumber={false}>
+    The set of rational numbers $\Q$ satisfies the axioms of addition, multiplication, and order, but it does not satisfy the completeness axiom. 
+</Remark>
+
+<Remark id="underlined-terms" showNumber={false}>
+    Underlined terms will be defined when we take a closer look at completness. Between now and then we'lll discuss point-set topology
+    on $\R^n$ first. We won't be tracing properties of $\R$ back to the axioms as they only involve the first two groups. However,
+    here are two examples to give you a taste:
+</Remark>
+
+<Example id="1.1">
+    $x\cdot 0=0$ $\forall x\in \R$.
+    <Proof>
+
+        $$
+            \begin{aligned}
+                x\cdot 0 + x\cdot 0 &\overset{(D)}{=}x\cdot (0+0)\\
+                &\overset{(A3)}{=}x\cdot 0 \ ^{(*)}\\\\
+                (x\cdot 0 + x\cdot 0) + [-(x\cdot 0)]&\overset{(*)}{=}x\cdot 0 +[-(x\cdot 0)]\\
+                &\overset{(A4)}{=}0\\\\
+                (x\cdot 0 + x\cdot 0) + [-(x\cdot 0)]&\overset{(A2)}{=}x\cdot 0 + (x\cdot 0 + [-(x\cdot 0)])\\
+                &\overset{(A4)}{=}x\cdot 0 + 0\\
+                &\overset{(A3)}{=}x\cdot 0 
+            \end{aligned}
+        $$
+
+        and so $x\cdot 0=0$.
+    </Proof>
+    
+</Example>
+
+<Example id="1.2">
+    $x\cdot y=0$ if and only if $x=0$ or $y=0$.
+    <Proof>
+        - ($\Leftarrow$) If $x=0$ or $y=0$, then $x\cdot y=0$ by <a href="#1.1">Example 1.1</a>.
+        - ($\Rightarrow$) Suppose $x\cdot y=0$. If $y=0$ then we are done. If $y\neq 0$, then
+
+        $$
+            \begin{aligned}
+                x&\overset{(M3)}{=}x\cdot 1\\
+                &\overset{(M4)}{=}x\cdot (y\cdot y^{-1})\\
+                &\overset{(M2)}{=}(x\cdot y)\cdot y^{-1}\\
+                &=0\cdot y^{-1}\\
+                &\overset{(M1)}{=}y^{-1}\cdot 0\\
+                &\overset{Ex 1}{=}0
+            \end{aligned}
+        $$
+
+    </Proof>
+</Example>
+
+
 
  
 <Definition id="def-complete-metric-space" label="Complete metric space">

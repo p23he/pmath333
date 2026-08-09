@@ -67,7 +67,7 @@ export function StatementNumberingGroup({
   parentNumber,
   children,
 }: {
-  parentNumber: string;
+  parentNumber?: string;
   children: ReactNode;
 }) {
   return (

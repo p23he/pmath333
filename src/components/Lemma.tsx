@@ -1,4 +1,4 @@
-import Statement, { Subresult } from './Statement';
+import Statement, { Substatement } from './Statement';
 import { useStatementNumbering } from './StatementNumbering';
 
 function Lemma({
@@ -33,9 +33,9 @@ function Lemma({
   );
 }
 
-const LemmaWithSubresult = Lemma as typeof Lemma & {
-  Subresult: typeof Subresult;
+const LemmaWithSubstatement = Lemma as typeof Lemma & {
+  Substatement: typeof Substatement;
 };
-LemmaWithSubresult.Subresult = Subresult;
+LemmaWithSubstatement.Substatement = Substatement;
 
-export default LemmaWithSubresult;
+export default LemmaWithSubstatement;

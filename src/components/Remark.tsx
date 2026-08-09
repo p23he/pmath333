@@ -1,4 +1,4 @@
-import Statement, { Subresult } from './Statement';
+import Statement, { Substatement } from './Statement';
 import { useStatementNumbering } from './StatementNumbering';
 
 function Remark({
@@ -33,9 +33,9 @@ function Remark({
   );
 }
 
-const RemarkWithSubresult = Remark as typeof Remark & {
-  Subresult: typeof Subresult;
+const RemarkWithSubstatement = Remark as typeof Remark & {
+  Substatement: typeof Substatement;
 };
-RemarkWithSubresult.Subresult = Subresult;
+RemarkWithSubstatement.Substatement = Substatement;
 
-export default RemarkWithSubresult;
+export default RemarkWithSubstatement;

@@ -1,10 +1,10 @@
 import { createContext, useContext } from 'react';
-import { StatementNumberingGroup } from './StatementNumbering';
+import { StatementNumberingGroup, useStatementNumbering } from './StatementNumbering';
 import type { ReactNode } from 'react';
 
 export const ParentStatementNumberContext = createContext<string | undefined>(undefined);
 
-export type StatementVariant = 'definition' | 'theorem' | 'lemma' | 'axiom' | 'remark';
+export type StatementVariant = 'definition' | 'theorem' | 'lemma' | 'axiom' | 'remark' | 'example' | 'substatement';
 
 interface StatementVariantMeta {
   label: string;
@@ -32,6 +32,14 @@ const statementVariants: Record<StatementVariant, StatementVariantMeta> = {
     label: 'Remark',
     className: 'remark',
   },
+  example: {
+    label: 'Example',
+    className: 'example',
+  },
+  substatement: {
+    label: '',
+    className: 'substatement',
+  },
 };
 
 export interface StatementProps {
@@ -40,6 +48,7 @@ export interface StatementProps {
   variant: StatementVariant;
   number?: string;
   showNumber?: boolean;
+  showLabel?: boolean;
   children: ReactNode;
 }
 
@@ -49,16 +58,29 @@ export default function Statement({
   variant,
   number,
   showNumber = true,
+  showLabel = true,
   children,
 }: StatementProps) {
   const { className, label: headingLabel } = statementVariants[variant];
-  const headingText = number && showNumber ? `${headingLabel} ${number}` : headingLabel;
+  const headingText = number && showNumber
+    ? showLabel
+      ? `${headingLabel} ${number}`
+      : number
+    : showLabel
+    ? headingLabel
+    : undefined;
 
   return (
     <ParentStatementNumberContext.Provider value={number}>
       <div className={`note-block ${className}`} id={id}>
         <div className="note-heading">
-          <strong>{headingText}:</strong> {label}
+          {headingText ? (
+            <>
+              <strong>{headingText}:</strong> {label}
+            </>
+          ) : (
+            label
+          )}
         </div>
         <div className="note-content">{children}</div>
       </div>
@@ -66,19 +88,40 @@ export default function Statement({
   );
 }
 
-export function Subresult({
-  parentNumber,
+function SubstatementItem({
+  id,
+  label,
   children,
 }: {
-  parentNumber?: string;
+  id: string;
+  label: string;
   children: ReactNode;
 }) {
-  const contextParentNumber = useContext(ParentStatementNumberContext);
-  const effectiveParentNumber = parentNumber ?? contextParentNumber;
-
-  if (!effectiveParentNumber) {
-    return <>{children}</>;
-  }
-
-  return <StatementNumberingGroup parentNumber={effectiveParentNumber}>{children}</StatementNumberingGroup>;
+  return (
+    <li className="substatement-item" id={id}>
+      <div className="substatement-heading">{label}</div>
+      <div className="substatement-content">{children}</div>
+    </li>
+  );
 }
+
+function SubstatementComponent({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  return (
+    <StatementNumberingGroup>
+      <ol className="substatement-list">{children}</ol>
+    </StatementNumberingGroup>
+  );
+}
+
+type SubstatementType = typeof SubstatementComponent & {
+  Item: typeof SubstatementItem;
+};
+
+const Substatement = SubstatementComponent as SubstatementType;
+Substatement.Item = SubstatementItem;
+
+export { Substatement };
