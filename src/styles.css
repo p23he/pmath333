@@ -126,3 +126,39 @@ body {
   color: #ef4444;
   font-style: italic;
 }
+
+.preview-link {
+  color: #2563eb;
+  text-decoration: none;
+  position: relative;
+}
+
+.preview-link:hover {
+  text-decoration: underline;
+}
+
+.preview-link-tooltip {
+  position: fixed;
+  z-index: 9999;
+  max-width: 320px;
+  padding: 0.75rem;
+  background: rgba(15, 23, 42, 0.95);
+  color: #f8fafc;
+  border-radius: 0.75rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.preview-link-tooltip-title {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.preview-link-tooltip-body {
+  max-height: 10rem;
+  overflow: auto;
+  text-overflow: ellipsis;
+  white-space: pre-wrap;
+}
