@@ -78,6 +78,14 @@ body {
   border-left: 0.375rem solid #b45309;
 }
 
+.axiom {
+  border-left: 0.375rem solid #8b5cf6;
+}
+
+.remark {
+  border-left: 0.375rem solid #047857;
+}
+
 .proof {
   border-left: 0.375rem solid #2563eb;
 }

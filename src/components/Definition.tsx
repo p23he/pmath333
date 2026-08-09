@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import Statement from './Statement';
 
 export default function Definition({
   id,
@@ -7,14 +7,11 @@ export default function Definition({
 }: {
   id: string;
   label: string;
-  children: ReactNode;
+  children: React.ReactNode;
 }) {
   return (
-    <div className="note-block definition" id={id}>
-      <div className="note-heading">
-        <strong>Definition:</strong> {label}
-      </div>
-      <div className="note-content">{children}</div>
-    </div>
+    <Statement id={id} label={label} variant="definition">
+      {children}
+    </Statement>
   );
 }

@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import Statement from './Statement';
 
 export default function Theorem({
   id,
@@ -7,14 +7,11 @@ export default function Theorem({
 }: {
   id: string;
   label: string;
-  children: ReactNode;
+  children: React.ReactNode;
 }) {
   return (
-    <div className="note-block theorem" id={id}>
-      <div className="note-heading">
-        <strong>Theorem:</strong> {label}
-      </div>
-      <div className="note-content">{children}</div>
-    </div>
+    <Statement id={id} label={label} variant="theorem">
+      {children}
+    </Statement>
   );
 }
