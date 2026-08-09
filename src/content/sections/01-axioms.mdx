@@ -1,0 +1,42 @@
+import Definition from '../../components/Definition';
+import Theorem from '../../components/Theorem';
+import Proof from '../../components/Proof';
+import Axiom from '../../components/Axiom';
+import ReferenceLink from '../../components/ReferenceLink';
+
+## Notation
+- $\R$ - the set of real numbers
+- $\Q$ - the set of rational numbers
+- $\Z$ - the set of integers
+- $\N$ - the set of positive integers
+
+---
+
+- All the properties of $\R$ follow from a handful of most basic ones called "axioms".
+- We won't go through the construction of $\R$ or the verification of the axioms.
+- We won't attempt to trace every property of $\R$ back to the axioms.
+- We will work with $\R$ as usual except when we run into consequences of "completeness"
+  - Why single out completeness? Because most important theorems in calculus depend on it
+
+The axioms fall into three groups:
+
+## Addition and Multiplication
+Any two real numbers $x, y$ have a sum $x+y$ and a product $x\cdot y$, which are also real numbers (i.e. ,$+:\R\times \R\to\R$ and $\cdot:\R\times\R\to\R$).
+In addition, $+$ and $\cdot$ have the following properties:
+<Axiom id="add-commutative" label="Commutativity of Addition">
+$x+y=y+x$
+</Axiom>
+ 
+<Definition id="def-complete-metric-space" label="Complete metric space">
+A metric space $(X, d)$ is <em>complete</em> if every Cauchy sequence converges to a limit in $X$.
+</Definition>
+
+<Theorem id="thm-banach-fixed-point" label="Banach fixed-point theorem">
+Let $(X, d)$ be a complete metric space and let $T : X \to X$ be a contraction mapping. Then $T$ has a unique fixed point.
+
+<Proof>
+The proof uses an iteration sequence and the completeness of $X$ to show convergence.
+</Proof>
+</Theorem>
+
+See <ReferenceLink target="def-complete-metric-space">Definition of completeness</ReferenceLink> and <ReferenceLink target="thm-banach-fixed-point">the Banach fixed-point theorem</ReferenceLink>.

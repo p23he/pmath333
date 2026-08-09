@@ -4,13 +4,20 @@ import mdx from '@mdx-js/rollup';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
+const katexMacros = {
+  '\\R': '\\mathbb{R}',
+  '\\N': '\\mathbb{N}',
+  '\\Z': '\\mathbb{Z}',
+  '\\Q': '\\mathbb{Q}',
+};
+
 export default defineConfig({
   plugins: [
     mdx({
       include: '**/*.mdx',
       exclude: 'node_modules/**',
       remarkPlugins: [remarkMath],
-      rehypePlugins: [rehypeKatex],
+      rehypePlugins: [[rehypeKatex, { macros: katexMacros }]],
     }),
     react(),
   ],
