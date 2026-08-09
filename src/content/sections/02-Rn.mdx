@@ -1,0 +1,48 @@
+import Definition from '../../components/Definition';
+import Theorem from '../../components/Theorem';
+import Proof from '../../components/Proof';
+import Axiom from '../../components/Axiom';
+import Remark from '../../components/Remark';
+import Example from '../../components/Example';
+import Lemma from '../../components/Lemma';
+import ReferenceLink from '../../components/ReferenceLink';
+import PreviewLink from '../../components/PreviewLink';
+
+<Definition id="2.1" label="The n-dimensional Euclidean Space">
+    <Definition.Substatement>
+        <Definition.Substatement.Item id="2.1.1">
+            $
+            \R^n = \{\vec x = (x_1, x_2, \ldots, x_n) \mid x_i \in \R \text{ for } i=1,2,\ldots,n\}.
+            $
+        </Definition.Substatement.Item>
+        <Definition.Substatement.Item id="2.1.2">
+            For $\vec x, \vec y\in\R^n$ and $\alpha\in\R$, define
+            - $\vec x+\vec y=(x_1+y_1, x_2+y_2, \ldots, x_n+y_n)$
+            - $\alpha\vec x=(\alpha x_1, \alpha x_2, \ldots, \alpha x_n)$
+        </Definition.Substatement.Item>
+        <Definition.Substatement.Item id="2.1.3">
+            For $\vec x, \vec y\in\R^n$, define the inner product
+            $
+            \vec x\cdot \vec y = \sum_{i=1}^n x_i y_i
+            $
+        </Definition.Substatement.Item>
+    </Definition.Substatement>
+</Definition>
+
+<Lemma id="2.2">
+Example reference of <PreviewLink href="/sections/01-axioms#1.1">Example 1.1</PreviewLink>.
+    The following properties of the inner product are easy to check:
+    <Lemma.Substatement>
+        <Lemma.Substatement.Item id="2.2.1">
+            $(\alpha\vec x +\beta\vec y)\cdot \vec x=\alpha(\vec x\cdot \vec x)+\beta(\vec y\cdot \vec x)$.
+        </Lemma.Substatement.Item>
+        <Lemma.Substatement.Item id="2.2.2">
+            $\vec x\cdot \vec y=\vec y\cdot \vec x$.
+        </Lemma.Substatement.Item>
+        <Lemma.Substatement.Item id="2.2.3">
+            $\vec x\cdot \vec x\ge 0$ and $\vec x\cdot \vec x=0$ if and only if $\vec x=\vec 0=(0,0,\ldots,0)$.
+        </Lemma.Substatement.Item>
+    </Lemma.Substatement>
+</Lemma>
+
+

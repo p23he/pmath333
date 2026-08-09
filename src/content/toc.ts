@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import SectionOne from './sections/01-axioms.mdx';
+import SectionTwo from './sections/02-Rn.mdx';
 
 export interface SectionMetadata {
   slug: string;
@@ -16,4 +17,10 @@ export const sections: SectionMetadata[] = [
     sectionNumber: '1',
     component: SectionOne,
   },
+  {
+    slug: '02-Rn',
+    title: 'The n-dimensional Euclidean Space',
+    sectionNumber: '2',
+    component: SectionTwo,
+  }
 ];

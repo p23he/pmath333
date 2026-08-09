@@ -158,7 +158,15 @@ body {
 
 .preview-link-tooltip-body {
   max-height: 10rem;
-  overflow: auto;
-  text-overflow: ellipsis;
-  white-space: pre-wrap;
+  overflow-y: auto;
+  overflow-x: hidden;
+  word-break: break-word;
+  white-space: normal;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.preview-link-tooltip-body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
 }

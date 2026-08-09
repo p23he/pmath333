@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import katex from 'katex';
 import type { ReactNode } from 'react';
+import { previewMap } from '../content/previews';
 
 type PreviewLinkProps = {
   href: string;
@@ -10,37 +13,106 @@ type PreviewLinkProps = {
 export default function PreviewLink({ href, children, className = '' }: PreviewLinkProps) {
   const [hovered, setHovered] = useState(false);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const location = useLocation();
   const [preview, setPreview] = useState<{ title: string; bodyHtml: string } | null>(null);
 
+  function escapeHtml(value: string) {
+    return value
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function renderMathHtml(value: string) {
+    const pieces: string[] = [];
+    const regex = /(\$\$[\s\S]+?\$\$|\$[^$]+\$)/g;
+    let lastIndex = 0;
+    let match: RegExpExecArray | null;
+
+    while ((match = regex.exec(value)) !== null) {
+      const [token] = match;
+      const index = match.index;
+      if (index > lastIndex) {
+        pieces.push(escapeHtml(value.slice(lastIndex, index)));
+      }
+
+      const content = token.slice(token.startsWith('$$') ? 2 : 1, token.endsWith('$$') ? -2 : -1);
+      const displayMode = token.startsWith('$$');
+      try {
+        pieces.push(katex.renderToString(content, {
+          displayMode,
+          throwOnError: false,
+        }));
+      } catch {
+        pieces.push(escapeHtml(token));
+      }
+      lastIndex = index + token.length;
+    }
+
+    if (lastIndex < value.length) {
+      pieces.push(escapeHtml(value.slice(lastIndex))); 
+    }
+
+    return pieces.join('');
+  }
+
   useEffect(() => {
-    if (!hovered || !href.startsWith('#')) {
+    if (!hovered) {
       setPreview(null);
       return;
     }
 
-    const targetId = href.slice(1);
-    const targetElement = document.getElementById(targetId);
+    let url: URL;
 
-    if (!targetElement) {
+    try {
+      url = new URL(href, window.location.href);
+    } catch {
       setPreview(null);
       return;
     }
 
-    const headingElement = targetElement.querySelector('.note-heading');
-    const contentElement = targetElement.querySelector('.note-content');
-
-    const title = headingElement?.textContent?.trim() ?? '';
-    let bodyHtml = '';
-
-    if (contentElement) {
-      const clonedContent = contentElement.cloneNode(true) as HTMLElement;
-      const proofBlock = clonedContent.querySelector('.proof');
-      if (proofBlock) proofBlock.remove();
-      bodyHtml = clonedContent.innerHTML.trim();
+    const targetId = url.hash.slice(1);
+    if (!targetId) {
+      setPreview(null);
+      return;
     }
 
-    setPreview({ title, bodyHtml });
-  }, [hovered, href]);
+    const samePage = url.pathname === location.pathname || url.pathname === '';
+    if (samePage) {
+      const targetElement = document.getElementById(targetId);
+      if (targetElement) {
+        const headingElement = targetElement.querySelector('.note-heading');
+        const contentElement = targetElement.querySelector('.note-content');
+
+        const title = headingElement?.textContent?.trim() ?? '';
+        let bodyHtml = '';
+
+        if (contentElement) {
+          const clonedContent = contentElement.cloneNode(true) as HTMLElement;
+          const proofBlock = clonedContent.querySelector('.proof');
+          if (proofBlock) proofBlock.remove();
+          bodyHtml = clonedContent.innerHTML.trim();
+        }
+
+        setPreview({ title, bodyHtml });
+        return;
+      }
+    }
+
+    const sectionMatch = url.pathname.match(/^\/sections\/(?<slug>[^/]+)$/);
+    if (sectionMatch && sectionMatch.groups) {
+      const key = `${sectionMatch.groups.slug}#${targetId}`;
+      const entry = previewMap[key];
+      if (entry) {
+        setPreview({ title: entry.title, bodyHtml: renderMathHtml(entry.body) });
+        return;
+      }
+    }
+
+    setPreview(null);
+  }, [hovered, href, location.pathname]);
 
   return (
     <>
