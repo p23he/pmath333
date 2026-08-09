@@ -1,6 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { sections } from '../content/toc';
 import type { SectionMetadata } from '../content/toc';
+import { StatementNumberingProvider } from '../components/StatementNumbering';
 
 export default function SectionPage() {
   const { slug } = useParams();
@@ -28,7 +29,9 @@ export default function SectionPage() {
       </header>
 
       <section className="section-content">
-        <SectionContent />
+        <StatementNumberingProvider sectionNumber={section.sectionNumber}>
+          <SectionContent />
+        </StatementNumberingProvider>
       </section>
 
       <nav className="section-nav">

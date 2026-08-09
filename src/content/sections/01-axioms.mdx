@@ -23,9 +23,14 @@ The axioms fall into three groups:
 ## Addition and Multiplication
 Any two real numbers $x, y$ have a sum $x+y$ and a product $x\cdot y$, which are also real numbers (i.e. ,$+:\R\times \R\to\R$ and $\cdot:\R\times\R\to\R$).
 In addition, $+$ and $\cdot$ have the following properties:
-<Axiom id="add-commutative" label="Commutativity of Addition">
-$x+y=y+x$
+<Axiom id="add-mult-axioms" label="Addition" showNumber={false}>
+    <Axiom.Subresult>
+        <Axiom id="a1" label="Commutativity of addition" showNumber={false}>
+            For all $x, y \in \R$, $x+y=y+x$.
+        </Axiom>
+    </Axiom.Subresult>
 </Axiom>
+
  
 <Definition id="def-complete-metric-space" label="Complete metric space">
 A metric space $(X, d)$ is <em>complete</em> if every Cauchy sequence converges to a limit in $X$.

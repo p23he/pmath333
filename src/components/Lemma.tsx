@@ -1,17 +1,41 @@
-import Statement from './Statement';
+import Statement, { Subresult } from './Statement';
+import { useStatementNumbering } from './StatementNumbering';
 
-export default function Lemma({
+function Lemma({
   id,
   label,
+  number,
+  numbered = true,
+  showNumber = true,
   children,
 }: {
   id: string;
   label: string;
+  number?: string;
+  numbered?: boolean;
+  showNumber?: boolean;
   children: React.ReactNode;
 }) {
+  const numbering = useStatementNumbering();
+  const shouldNumber = numbered && showNumber !== false;
+  const statementNumber = numbering?.getNumber({ id, explicit: number, numbered: shouldNumber });
+
   return (
-    <Statement id={id} label={label} variant="lemma">
+    <Statement
+      id={id}
+      label={label}
+      variant="lemma"
+      number={statementNumber}
+      showNumber={showNumber}
+    >
       {children}
     </Statement>
   );
 }
+
+const LemmaWithSubresult = Lemma as typeof Lemma & {
+  Subresult: typeof Subresult;
+};
+LemmaWithSubresult.Subresult = Subresult;
+
+export default LemmaWithSubresult;
