@@ -26,7 +26,7 @@ export const sections: SectionMetadata[] = [
   },
   {
     slug: '03-cauchy-schwarz',
-    title: 'The Cauchy-Schwarz Inequality',
+    title: 'An Alternative Proof of the Cauchy-Schwarz Inequality',
     sectionNumber: '3',
     component: SectionThree,
   }

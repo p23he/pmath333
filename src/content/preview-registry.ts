@@ -188,6 +188,18 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     title: 'Lemma 2.5.2',
     previewText: '$\\|\\vec x\\|\\geq 0$ with equality if and only if $\\vec x=\\vec 0$.',
   },
+  '02-Rn#2.6': {
+    slug: '02-Rn',
+    id: '2.6',
+    title: 'Cauchy-Schwarz Inequality',
+    previewText: '$\\forall \\vec x,\\vec y\\in\\R^n,|\\vec x\\cdot\\vec y|\\leq \\|\\vec x\\|\\|\\vec y\\|$',
+  },
+  '02-Rn#2.7': {
+    slug: '02-Rn',
+    id: '2.7',
+    title: 'Triangle Inequality',
+    previewText: '1. $\\|\\vec x+\\vec y\\|\\leq \\|\\vec x\\|+\\|\\vec y\\|$. 2. $|\\|\\vec x\\|-\\|\\vec y\\||\\leq \\|\\vec x-\\vec y\\|$.',
+  },
   '02-Rn#2.8': {
     slug: '02-Rn',
     id: '2.8',
@@ -198,6 +210,12 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     slug: '02-Rn',
     id: '2.9',
     title: 'Example 2.9',
-    previewText: 'The Euclidean norm $\\|\\cdot\\|$ is a norm on $\\R^n$, by <PreviewLink href="/sections/02-Rn#2.5">Lemma 2.5</PreviewLink> and the <PreviewLink href="/sections/02-Rn#2.7">Triangle Inequality</PreviewLink>.',
+    previewText: 'The <PreviewLink href="/sections/02-Rn#2.3">Euclidean norm</PreviewLink> $\\|\\cdot\\|$ is a norm on $\\R^n$, by <PreviewLink href="/sections/02-Rn#2.5">Lemma 2.5</PreviewLink> and the <PreviewLink href="/sections/02-Rn#2.7">Triangle Inequality</PreviewLink>.',
+  },
+  '02-Rn#2.10': {
+    slug: '02-Rn',
+    id: '2.10',
+    title: 'Example 2.10',
+    previewText: 'Let $\\|\\vec x\\|_1=\\sum_{i=1}^n |x_i|$ and $\\|\\vec x\\|_\\infty=\\max_{1\\leq i\\leq n}|x_i|$. Then $\\|\\cdot\\|_1$ and $\\|\\cdot\\|_\\infty$ are <PreviewLink href="/sections/02-Rn#2.8">norms</PreviewLink> on $\\R^n$. (Proof left as an exercise for A1).',
   },
 };

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef, useLayoutEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import katex from 'katex';
 import type { ReactNode } from 'react';
@@ -13,8 +13,10 @@ type PreviewLinkProps = {
 export default function PreviewLink({ href, children, className = '' }: PreviewLinkProps) {
   const [hovered, setHovered] = useState(false);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [tooltipPos, setTooltipPos] = useState({ top: 0, left: 0 });
   const location = useLocation();
   const [preview, setPreview] = useState<{ title: string; bodyHtml: string } | null>(null);
+  const tooltipRef = useRef<HTMLDivElement | null>(null);
 
   function escapeHtml(value: string) {
     return value
@@ -114,6 +116,38 @@ export default function PreviewLink({ href, children, className = '' }: PreviewL
     setPreview(null);
   }, [hovered, href, location.pathname]);
 
+  // Compute tooltip position and clamp to viewport
+  useLayoutEffect(() => {
+    if (!hovered || !preview) return;
+    const gap = 12;
+    let left = mousePosition.x + 16;
+    let top = mousePosition.y + 16;
+
+    const tooltipEl = tooltipRef.current;
+    if (tooltipEl) {
+      const rect = tooltipEl.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      if (left + rect.width + gap > vw) {
+        // try placing to the left of the cursor
+        const altLeft = mousePosition.x - rect.width - 16;
+        left = Math.max(8, altLeft >= 0 ? altLeft : vw - rect.width - 8);
+      }
+
+      if (top + rect.height + gap > vh) {
+        // place above cursor if it would overflow below
+        const altTop = mousePosition.y - rect.height - 16;
+        top = Math.max(8, altTop >= 0 ? altTop : vh - rect.height - 8);
+      }
+
+      left = Math.max(8, Math.min(left, vw - rect.width - 8));
+      top = Math.max(8, Math.min(top, vh - rect.height - 8));
+    }
+
+    setTooltipPos({ top, left });
+  }, [mousePosition, hovered, preview]);
+
   return (
     <>
       <a
@@ -127,8 +161,9 @@ export default function PreviewLink({ href, children, className = '' }: PreviewL
       </a>
       {hovered && preview && (
         <div
+          ref={tooltipRef}
           className="preview-link-tooltip"
-          style={{ top: mousePosition.y + 16, left: mousePosition.x + 16 }}
+          style={{ top: tooltipPos.top, left: tooltipPos.left }}
         >
           <div className="preview-link-tooltip-title">{preview.title}</div>
           <div
