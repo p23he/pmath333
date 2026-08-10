@@ -3,7 +3,8 @@ import path from 'path';
 
 const sectionsDir = path.resolve('src/content/sections');
 const outputFile = path.resolve('src/content/preview-registry.ts');
-const statementPatterns = /(Example|Theorem|Lemma|Definition|Axiom|Remark)\s+([^>]*?)>/;
+// Match any opening JSX-like tag, including dotted component names
+const statementPatterns = /<([A-Za-z0-9_\.]+)(?:\s+([^>]*?))?>/;
 const idPattern = /id=["']([^"']+)["']/;
 const labelPattern = /label=["']([^"']+)["']/;
 
@@ -33,13 +34,21 @@ async function buildEntries() {
       const match = line.match(statementPatterns);
       if (!match) continue;
 
-      const variant = match[1];
-      const attrs = match[2];
+      const tagName = match[1];
+      const attrs = match[2] || '';
+
+      // Determine whether this tag represents a top-level statement or a
+      // substatement item (e.g. Definition.Substatement.Item)
+      const base = tagName.split('.')[0];
+      const allowedBases = new Set(['Example', 'Theorem', 'Lemma', 'Definition', 'Axiom', 'Remark']);
+      const isSubstatementItem = tagName.includes('Substatement.Item') || tagName.includes('Substatement.Item');
+      if (!allowedBases.has(base) && !isSubstatementItem) continue;
+
       const idMatch = attrs.match(idPattern);
       if (!idMatch) continue;
       const id = idMatch[1];
       const labelMatch = attrs.match(labelPattern);
-      const title = labelMatch ? labelMatch[1] : `${variant} ${id}`;
+      const title = labelMatch ? labelMatch[1] : `${base} ${id}`;
 
       const contentLines = [];
       let foundContent = false;
@@ -53,43 +62,49 @@ async function buildEntries() {
       for (let next = index + 1; next < lines.length; next += 1) {
         const rawLine = lines[next];
         const trimmed = rawLine.trim();
+
+        // If we hit an empty line and we've already started collecting
+        // content (and aren't inside a math block), assume the statement
+        // content ended.
         if (!trimmed) {
           if (foundContent && !inMathBlock) break;
           continue;
         }
-        if (!foundContent) {
-          if (trimmed.startsWith('$$')) {
-            foundContent = true;
-            inMathBlock = true;
-            contentLines.push(trimmed);
-            if (trimmed.endsWith('$$') && trimmed !== '$$') {
-              break;
-            }
-            continue;
-          }
-          if (trimmed.startsWith('$')) {
-            contentLines.push(trimmed);
-            break;
-          }
-          if (trimmed.startsWith('<')) {
-            break;
-          }
+
+        // Start of a math block (display math)
+        if (!foundContent && trimmed.startsWith('$$')) {
+          foundContent = true;
+          inMathBlock = true;
+          contentLines.push(trimmed);
+          if (trimmed.endsWith('$$') && trimmed !== '$$') break;
+          continue;
+        }
+
+        // Inline math or single-line math expression
+        if (!foundContent && (trimmed.startsWith('$') && !trimmed.startsWith('$$'))) {
           foundContent = true;
           contentLines.push(trimmed);
-          continue;
-        }
-
-        if (inMathBlock) {
-          contentLines.push(trimmed);
-          if (trimmed.endsWith('$$')) {
-            break;
-          }
-          continue;
-        }
-
-        if (trimmed.startsWith('<')) {
           break;
         }
+
+        // If a new JSX-like tag starts on its own line, stop collecting
+        // content for this statement (this includes closing tags and
+        // subsequent siblings). This preserves substatement item bodies
+        // which are usually plain text or math lines.
+        if (!inMathBlock && trimmed.startsWith('<')) {
+          break;
+        }
+
+        // If we're collecting a math block, keep going until we find the
+        // terminating $$ line.
+        if (inMathBlock) {
+          contentLines.push(trimmed);
+          if (trimmed.endsWith('$$')) break;
+          continue;
+        }
+
+        // Regular content line
+        foundContent = true;
         contentLines.push(trimmed);
       }
 

@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import SectionOne from './sections/01-axioms.mdx';
 import SectionTwo from './sections/02-Rn.mdx';
+import SectionThree from './sections/03-cauchy-schwarz.mdx';
 
 export interface SectionMetadata {
   slug: string;
@@ -22,5 +23,11 @@ export const sections: SectionMetadata[] = [
     title: 'The n-dimensional Euclidean Space',
     sectionNumber: '2',
     component: SectionTwo,
+  },
+  {
+    slug: '03-cauchy-schwarz',
+    title: 'The Cauchy-Schwarz Inequality',
+    sectionNumber: '3',
+    component: SectionThree,
   }
 ];

@@ -5,6 +5,7 @@ import Axiom from '../../components/Axiom';
 import Remark from '../../components/Remark';
 import Example from '../../components/Example';
 import Lemma from '../../components/Lemma';
+import Proposition from '../../components/Proposition';
 import ReferenceLink from '../../components/ReferenceLink';
 import PreviewLink from '../../components/PreviewLink';
 
@@ -43,5 +44,90 @@ import PreviewLink from '../../components/PreviewLink';
         </Lemma.Substatement.Item>
     </Lemma.Substatement>
 </Lemma>
+
+<Definition id="2.3" label="Euclidean Norm">
+    Given $\vec x\in\R^n$, define $\|\vec x\|=(\vec x\cdot \vec x)^{1/2}$.
+</Definition>
+
+<Remark id="2.4">
+    Existence of the square root can be traced back to the <PreviewLink href="/sections/01-axioms#completeness-axiom">completeness axiom</PreviewLink> of $\R$.
+</Remark>
+
+<Lemma id="2.5">
+    $\forall \vec x\in \R^n,\alpha\in\R$, we have
+    <Lemma.Substatement>
+        <Lemma.Substatement.Item id="2.5.1">
+            $\|\alpha\vec x\|=|\alpha|\|\vec x\|$.
+        </Lemma.Substatement.Item>
+        <Lemma.Substatement.Item id="2.5.2">
+            $\|\vec x\|\geq 0$ with equality if and only if $\vec x=\vec 0$.
+        </Lemma.Substatement.Item>
+    </Lemma.Substatement>
+</Lemma>
+
+---
+
+Some basic inequalities:
+
+<Proposition id="2.6" label="Cauchy-Schwarz Inequality">
+    $\forall \vec x,\vec y\in\R^n,|\vec x\cdot\vec y|\leq \|\vec x\|\|\vec y\|$
+    <Proof>
+        If $\|\vec x\|=0$, then the conclusion holds since both sides are 0. Hence, below we assume $\|\vec x\|>0$. 
+        First, recall
+        $$
+            \begin{aligned}
+                ab\leq \frac{a^2+b^2}{2} \quad \forall a,b\in\R &\implies ab=(\lambda a)(b/\lambda)\leq \frac{(\lambda a)^2+(b/\lambda)^2}{2}=\frac{\lambda^2 a^2+b^2/\lambda^2}{2} \quad \forall \lambda>0\\\\
+                &\implies |x_i||y_i|\leq \frac{\lambda^2}{2}|x_i|^2+\frac{1}{2\lambda^2}|y_i|^2 \quad \forall i=1,2,\ldots,n, \forall \lambda>0\\\\
+                &\implies |\vec x\cdot \vec y|=\left|\sum_{i=1}^n x_i y_i\right|\leq \sum_{i=1}^n |x_i||y_i|\leq \sum_{i=1}^n \frac{\lambda^2}{2}\|\vec x\|^2+\frac{1}{2\lambda^2}\|\vec y\|^2\\\\
+                &\implies |\vec x\cdot \vec y|\leq \frac{\lambda^2}{2}\|\vec x\|^2+\frac{1}{2\lambda^2}\|\vec y\|^2 \quad \forall \lambda>0
+            \end{aligned}
+        $$
+        Choosing $\lambda=\sqrt{\|\vec y\|/\|\vec x\|}$ yields $|\vec x\cdot \vec y|\leq \|\vec x\|\|\vec y\|$.
+    </Proof>
+</Proposition>
+
+<Proposition id="2.7" label="Triangle Inequality">
+    1. $\|\vec x+\vec y\|\leq \|\vec x\|+\|\vec y\|$.
+    2. $|\|\vec x\|-\|\vec y\||\leq \|\vec x-\vec y\|$.
+    <Proof>
+        1. Using the <PreviewLink href="/sections/02-Rn#2.6">Cauchy-Schwarz Inequality</PreviewLink>, we have
+                $$
+                \begin{aligned}
+                    \|\vec x+\vec y\|^2&=(\vec x+\vec y)\cdot(\vec x+\vec y)\\
+                    &=\|\vec x\|^2+2\vec x\cdot \vec y+\|\vec y\|^2\\
+                    &\leq \|\vec x\|^2+2|\vec x\cdot \vec y|+\|\vec y\|^2\\
+                    &\leq \|\vec x\|^2+2\|\vec x\|\|\vec y\|+\|\vec y\|^2\\
+                    &= (\|\vec x\|+\|\vec y\|)^2\\
+                    \implies \|\vec x+\vec y\|&\leq \|\vec x\|+\|\vec y\|
+                \end{aligned}
+                $$
+        2. By using the <PreviewLink href="/sections/02-Rn#2.7.1">Triangle Inequality</PreviewLink>, we have
+                $$
+                \begin{aligned}
+                    \|\vec x\|&=\|\vec x-\vec y+\vec y\|\\
+                    &\leq \|\vec x-\vec y\|+\|\vec y\|\\
+                    \implies \|\vec x\|-\|\vec y\|&\leq \|\vec x-\vec y\|.
+                \end{aligned}
+                $$
+                Similarly, we have $\|\vec y\|-\|\vec x\|\leq \|\vec y-\vec x\|=\|\vec x-\vec y\|$. Combining the two inequalities yields $|\|\vec x\|-\|\vec y\||\leq \|\vec x-\vec y\|$.
+    </Proof>
+</Proposition>
+
+<Definition id="2.8" label="Norms">
+    A function $\rho:\R^n\to[0,\infty)$ is called a norm if
+    1. $\rho(\vec x)\geq 0$ for all $\vec x\in\R^n$, and $\rho(\vec x)=0$ if and only if $\vec x=\vec 0$.
+    2. $\rho(\alpha\vec x)=|\alpha|\rho(\vec x)$ for all $\alpha\in\R$ and $\vec x\in\R^n$.
+    3. $\rho(\vec x+\vec y)\leq \rho(\vec x)+\rho(\vec y)$ for all $\vec x,\vec y\in\R^n$.
+</Definition>
+
+<Example id="2.9">
+    The <PreviewLink href="/sections/02-Rn#2.3">Euclidean norm</PreviewLink> $\|\cdot\|$ is a norm on $\R^n$, by <PreviewLink href="/sections/02-Rn#2.5">Lemma 2.5</PreviewLink> and the <PreviewLink href="/sections/02-Rn#2.7">Triangle Inequality</PreviewLink>.
+</Example>
+
+<Example id="2.10">
+    Let $\|\vec x\|_1=\sum_{i=1}^n |x_i|$ and $\|\vec x\|_\infty=\max_{1\leq i\leq n}|x_i|$. Then $\|\cdot\|_1$ and $\|\cdot\|_\infty$ are <PreviewLink href="/sections/02-Rn#2.8">norms</PreviewLink> on $\R^n$.
+    (Proof left as an exercise for A1).
+</Example>
+
 
 
