@@ -108,7 +108,7 @@ export default function PreviewLink({ href, children, className = '' }: PreviewL
       const key = `${sectionMatch.groups.slug}#${targetId}`;
       const entry = previewRegistry[key];
       if (entry) {
-        setPreview({ title: entry.title, bodyHtml: renderMathHtml(entry.previewText) });
+        setPreview({ title: entry.title, bodyHtml: `<p>${renderMathHtml(entry.previewText)}</p>` });
         return;
       }
     }
