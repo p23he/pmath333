@@ -93,10 +93,18 @@ export default function PreviewLink({ href, children, className = '' }: PreviewL
     if (samePage) {
       const targetElement = document.getElementById(targetId);
       if (targetElement) {
-        const headingElement = targetElement.querySelector('.note-heading');
-        const contentElement = targetElement.querySelector('.note-content');
+        const headingElement = targetElement.querySelector('.note-heading, .substatement-heading');
+        const contentElement = targetElement.querySelector('.note-content, .substatement-content');
 
-        const title = headingElement?.textContent?.trim() ?? '';
+        let title = headingElement?.textContent?.trim() ?? '';
+        if (targetElement.classList.contains('substatement-item')) {
+          const parentNote = targetElement.closest('.note-block');
+          const parentHeading = parentNote?.firstElementChild?.classList.contains('note-heading')
+            ? parentNote.firstElementChild.textContent?.trim()
+            : undefined;
+          const statementType = parentHeading?.replace(/\s+\d+(?:\.\d+)*:?$/, '').trim();
+          title = `${statementType || 'Statement'} ${targetId}`;
+        }
         let bodyHtml = '';
 
         if (contentElement) {

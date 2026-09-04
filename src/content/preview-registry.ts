@@ -278,4 +278,10 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     title: 'Remark 4.3',
     previewText: 'Closed does not imply not open and open does not imply not closed.',
   },
+  '05-new-open-sets#5.1.1': {
+    slug: '05-new-open-sets',
+    id: '5.1.1',
+    title: 'Proposition 5.1.1',
+    previewText: 'The union of an arbitrary collection of open sets in $\\R^n$ is <PreviewLink href="/sections/04-open-and-closed-sets#4.1.1">open</PreviewLink>.',
+  },
 };

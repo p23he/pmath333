@@ -3,6 +3,7 @@ import SectionOne from './sections/01-axioms.mdx';
 import SectionTwo from './sections/02-Rn.mdx';
 import SectionThree from './sections/03-cauchy-schwarz.mdx';
 import SectionFour from './sections/04-open-and-closed-set.mdx';
+import SectionFive from './sections/05-new-open-sets.mdx';
 
 export interface SectionMetadata {
   slug: string;
@@ -15,26 +16,32 @@ export interface SectionMetadata {
 export const sections: SectionMetadata[] = [
   {
     slug: '01-axioms',
-    title: 'Axioms on the Real Number Line',
+    title: '1. Axioms on the Real Number Line',
     sectionNumber: '1',
     component: SectionOne,
   },
   {
     slug: '02-Rn',
-    title: 'The n-dimensional Euclidean Space',
+    title: '2. The n-dimensional Euclidean Space',
     sectionNumber: '2',
     component: SectionTwo,
   },
   {
     slug: '03-cauchy-schwarz',
-    title: 'An Alternative Proof of the Cauchy-Schwarz Inequality',
+    title: '3. An Alternative Proof of the Cauchy-Schwarz Inequality',
     sectionNumber: '3',
     component: SectionThree,
   },
-    {
+  {
     slug: '04-open-and-closed-sets',
-    title: 'Open and Closed Sets',
+    title: '4. Open and Closed Sets',
     sectionNumber: '4',
     component: SectionFour,
+  },
+  {
+    slug: '05-new-open-sets',
+    title: '5. New Open Sets from Old Ones',
+    sectionNumber: '5',
+    component: SectionFive,
   }
 ];

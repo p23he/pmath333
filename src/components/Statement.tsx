@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 
 export const ParentStatementNumberContext = createContext<string | undefined>(undefined);
 
-export type StatementVariant = 'definition' | 'theorem' | 'lemma' | 'axiom' | 'remark' | 'example' | 'substatement' | 'proposition';
+export type StatementVariant = 'definition' | 'theorem' | 'lemma' | 'axiom' | 'remark' | 'example' | 'substatement' | 'proposition' | 'corollary';
 
 interface StatementVariantMeta {
   label: string;
@@ -44,6 +44,10 @@ const statementVariants: Record<StatementVariant, StatementVariantMeta> = {
     label: 'Proposition',
     className: 'proposition',
   },
+  corollary: {
+    label: 'Corollary',
+    className: 'corollary'
+  }
 };
 
 export interface StatementProps {
