@@ -10,3 +10,33 @@ import ReferenceLink from '../../components/ReferenceLink';
 import PreviewLink from '../../components/PreviewLink';
 
 Recall the <PreviewLink href="/sections/02-Rn#2.6">Cauchy-Schwarz Inequality</PreviewLink> from section 2.
+
+<Proposition id="3.1" label="Cauchy-Schwarz Inequality">
+    <Proof>
+        As before, the conclusion holds if $\vec x=\vec 0$ so below we assume $\vec x\neq\vec 0$. By
+        <PreviewLink href="/sections/02-Rn#2.2.3">Lemma 2.2.3</PreviewLink>, $\forall t\in \R, (t\vec x+\vec y)\cdot(t\vec x+\vec y)\geq 0$.
+        By <PreviewLink href="/sections/02-Rn#2.2.1">Lemma 2.2.1</PreviewLink> and
+        <PreviewLink href="/sections/02-Rn#2.2.2">Lemma 2.2.2</PreviewLink>, 
+        $$
+        \begin{aligned}
+            (t\vec x+\vec y)\cdot(t\vec x+\vec y)=t^2(\vec x\cdot\vec x)+2t(\vec x\cdot\vec y)+\vec y\cdot\vec y.
+        \end{aligned}
+        $$
+        This implies
+        $$
+        \begin{aligned}
+            &(\vec x\cdot\vec x)t^2\cdot 2(\vec x\cdot\vec y)+t(\vec y\cdot\vec y)\geq 0 \ \forall t\in \R\\
+            \implies &(\vec x\cdot\vec x)\left(t+\frac{\vec x\cdot\vec y}{\vec x\cdot\vec x}\right)^2+\left (\vec y\cdot\vec y-\frac{(\vec x\cdot\vec y)^2}{\vec x\cdot\vec x}\right)\geq 0 \ \text{by completing the square}\\
+            \implies &\vec y\cdot\vec y-\frac{(\vec x\cdot\vec y)^2}{\vec x\cdot\vec x}\geq 0\\
+            \implies &(\vec x\cdot\vec y)^2\leq (\vec x\cdot\vec x)(\vec y\cdot\vec y)\\
+            \implies &|\vec x\cdot\vec y|\leq (\vec x\cdot\vec x)^{1/2}(\vec y\cdot\vec y)^{1/2}
+        \end{aligned}
+        $$
+    </Proof>
+</Proposition>
+
+<Remark id="notes-on-cs-proof" showNumber={false}>
+    - It's easier to analyze the equality case in this proof (A1Q3)
+    - This proof generalizes to other "inner products"
+    - The proof last time generalizes in a different direction (Holder's Inequality)
+</Remark>
