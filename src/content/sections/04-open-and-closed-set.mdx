@@ -66,19 +66,80 @@ For $\vec x_0\in\R^n. r>0$, define
                 $$
                     \exists\vec x\in E\text{ s.t. }\forall\delta>0\text{ and } \delta\lt r, B_r(\vec x)\not\subseteq E.
                 $$
-                Let s
+                Let
+                $$
+                \vec x=\vec x_0+(r,0,\dots,0)=\vec x_0+r\vec e_1.
+                $$
+                Then $\vec x\in E$. Moreover, $\forall \  0\lt\delta\lt r$, consider $\vec x_0+(r+\delta/2)\vec e_1$. Then
+                $$
+                \begin{aligned}
+                    \|\vec x_0+(r-\delta/2)\vec e_1-\vec x_0\|&=\|(r-\delta/2)\vec e_1\|\\
+                    &=|r-\delta/2|\\
+                    &=r-\delta/2\\
+                    &< r
+                \end{aligned}
+                $$
+                $\implies\forall \ 0\lt\delta\lt r,B_\delta(\vec x)\not\subseteq E$.
             </Proof>
         </Example.Substatement.Item>
         <Example.Substatement.Item id="4.2.4">
             $\overline{B_r(\vec x_0)}$ is closed and not open.
             <Proof>
-
+                - Given $\vec x\in \R^n\backslash\overline{B_r(\vec x_0)}$, by definition of $\overline{B_r(\vec x_0)}$,
+                we have $\|\vec x-\vec x_0\|>r$, so choose $\delta\defeq\|\vec x-\vec x_0\|-r>0$. If $\vec y\in B_\delta(\vec x)$, then 
+                $$
+                \begin{aligned}
+                    \|\vec y-\vec x_0\|&\overset{\Delta}{\geq}\|\vec x-\vec x_0\|-\|\vec x-\vec y\|\\
+                    &>\|\vec x-\vec x_0\|-\delta\\
+                    &= r
+                \end{aligned}
+                $$
+                so $B_\delta(\vec x)\subseteq\R^n\backslash \overline{B_r(\vec x_0)}$.
+                Hence $\R^n\backslash \overline{B_r(\vec x_0)}$ is open and so $\overline{B_r(\vec x_0)}$ is closed.
+                - Let $\vec x_1=\vec x_0+r\vec e_1$. Then $\vec x_1\in \overline{B_r(\vec x_0)}$
+                (because $\vec x_1$ is right on the edge of the ball, which counts).
+                However, $\forall\delta >0$, consider $\vec x_0+(r+\delta/2)\vec e_1.$ Then
+                $$
+                \begin{aligned}
+                    \|&\vec x_0+(r+\delta/2)\vec e_1-\vec x_1\|=\delta/2\lt\delta\\
+                    \implies &\vec x_0+(r+\delta/2)\vec e_1\in B_\delta(\vec x_1)
+                \end{aligned}
+                $$
+                and
+                $$
+                \begin{aligned}
+                    \|&\vec x_0+(r+\delta/2)\vec e_1-\vec x_0\|=r+\delta/2\gt r\\
+                    \implies &\vec x_0+(r+\delta/2)\vec e_1\not\in \overline{B_r(\vec x_0)}
+                \end{aligned}
+                $$
+                Thus $B_\delta(\vec x_1)\not\subseteq\overline{B_r(\vec x_0)} \ \forall\delta>0$ so $\overline{B_r(\vec x_0)}$ is not open.
             </Proof>
         </Example.Substatement.Item>
         <Example.Substatement.Item id="4.2.5">
             $E=\{\vec x=(x_1,\dots,x_n)\in \R^n \ | \ x_1+\dots+x_n\lt 1\}$ is open.
             <Proof>
-
+                First observe that 
+                $$
+                |x_i-a_i|^2\leq \sum_{j=1}^n|x_j-a_j|^2=\|\vec x-\vec a\|^2.
+                $$
+                Since $|x_i-a_i|,\|\vec x-\vec a\|\geq 0$, we infer that $|x_i-a_i|\leq \|\vec x-\vec a\|$. 
+                Thus we get $\forall \vec x,\vec a\in\R^n, $ 
+                $$
+                |x_i-a_i|\leq \|\vec x-\vec a\| \ \forall \ i=1,\dots,n.
+                $$
+                This implies that if $\|\vec x-\vec a\|\lt\delta$, then
+                $$
+                x_1+\dots+x_n\lt a_1+\dots+a_n+n\delta.
+                $$
+                Now given $\vec a\in E$, we have
+                $$
+                \delta\defeq\frac{1-(a_1+\dots+a_n)}{n}\gt 0.
+                $$
+                If $\vec x\in B_\delta(\vec a)$, then by above, 
+                $$
+                x_1+\dots+x_n\lt a_1+\dots+a_n+n\delta=1.
+                $$
+                Thus $B_\delta(\vec a)\subseteq E$ and hence $E$ is open.
             </Proof>
         </Example.Substatement.Item>
         <Example.Substatement.Item id="4.2.6">
@@ -88,7 +149,25 @@ For $\vec x_0\in\R^n. r>0$, define
             $$
             Then $E$ is open.
             <Proof>
-
+                $\forall \vec x,\vec x_0\in\R^n$, by the <PreviewLink href="/sections/02-Rn#2.6">Cauchy-Schwarz Inequality</PreviewLink>,
+                $$
+                |\vec x\cdot\vec a-\vec x_0\cdot\vec a|=|(\vec x-\vec x_0)\cdot\vec a|\leq \|\vec x-\vec x_0\|\|\vec a\|.
+                $$
+                Now, given $\vec x_0\in E$ the above inequality suggest taking
+                $$
+                \delta\defeq\frac{c-\vec x_0\cdot\vec a}{\|\vec a\|}.
+                $$
+                Then $\forall \vec x\in B_\delta(\vec x_0)$,
+                $$
+                \begin{aligned}
+                    \vec x\cdot\vec a&\leq \vec x_0\cdot \vec a+|\vec x\cdot\vec a-\vec x_0\cdot\vec a|\\
+                    &\leq \vec x_0\cdot\vec a+\|\vec x-\vec x_0\|\|\vec a\|\\
+                    &\lt\vec x_0\cdot\vec a+\delta\|\vec a\|\\
+                    &=c\\
+                    \implies &B_\delta(\vec x_0)\subseteq E
+                \end{aligned}
+                $$
+                Hence $E$ is open.
             </Proof>
         </Example.Substatement.Item>
     </Example.Substatement>
