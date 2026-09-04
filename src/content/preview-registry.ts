@@ -216,6 +216,36 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     slug: '02-Rn',
     id: '2.10',
     title: 'Example 2.10',
-    previewText: 'Let $\\|\\vec x\\|_1=\\sum_{i=1}^n |x_i|$ and $\\|\\vec x\\|_\\infty=\\max_{1\\leq i\\leq n}|x_i|$. Then $\\|\\cdot\\|_1$ and $\\|\\cdot\\|_\\infty$ are <PreviewLink href="/sections/02-Rn#2.8">norms</PreviewLink> on $\\R^n$. (Proof left as an exercise for A1).',
+    previewText: 'Let $\\|\\vec x\\|_1=\\sum_{i=1}^n |x_i|$ and $\\|\\vec x\\|_\\infty=\\max\\limits_{1\\leq i\\leq n}|x_i|$. Then $\\|\\cdot\\|_1$ and $\\|\\cdot\\|_\\infty$ are <PreviewLink href="/sections/02-Rn#2.8">norms</PreviewLink> on $\\R^n$. (Proof left as an exercise for A1).',
+  },
+  '03-cauchy-schwarz#notes-on-cs-proof': {
+    slug: '03-cauchy-schwarz',
+    id: 'notes-on-cs-proof',
+    title: 'Remark notes-on-cs-proof',
+    previewText: '- It\'s easier to analyze the equality case in this proof (A1Q3) - This proof generalizes to other "inner products" - The proof last time generalizes in a different direction (Holder\'s Inequality)',
+  },
+  '04-open-and-closed-set#4.1.1': {
+    slug: '04-open-and-closed-set',
+    id: '4.1.1',
+    title: 'Definition 4.1.1',
+    previewText: 'A subset $E$ of $\\R^n$ is said to be open if $$ \\forall \\vec x_0\\in E, \\exists\\delta>0 \\ \\text{s.t.} \\ B_\\delta(\\vec x_0)\\subseteq E. $$',
+  },
+  '04-open-and-closed-set#4.1.2': {
+    slug: '04-open-and-closed-set',
+    id: '4.1.2',
+    title: 'Definition 4.1.2',
+    previewText: 'A subset $E$ of $\\R^n$ is said to be closed if $\\R^n\\backslash E$ is open.',
+  },
+  '04-open-and-closed-set#4.2.1': {
+    slug: '04-open-and-closed-set',
+    id: '4.2.1',
+    title: 'Example 4.2.1',
+    previewText: '$\\R^n$ and $\\varnothing$ are both <PreviewLink href="/sections/04-open-and-closed-set#4.1.1">open</PreviewLink>.',
+  },
+  '04-open-and-closed-set#4.2.2': {
+    slug: '04-open-and-closed-set',
+    id: '4.2.2',
+    title: 'Example 4.2.2',
+    previewText: '$\\forall \\vec a\\in\\R^n, \\{\\vec a\\}$ is closed.',
   },
 };

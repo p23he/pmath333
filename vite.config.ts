@@ -9,6 +9,8 @@ const katexMacros = {
   '\\N': '\\mathbb{N}',
   '\\Z': '\\mathbb{Z}',
   '\\Q': '\\mathbb{Q}',
+  '\\defeq': '\\stackrel{\\text{def}}{=}',
+  '\\emptyset': '\\varnothing',
 };
 
 export default defineConfig({

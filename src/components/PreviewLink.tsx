@@ -45,6 +45,14 @@ export default function PreviewLink({ href, children, className = '' }: PreviewL
       try {
         pieces.push(katex.renderToString(content, {
           displayMode,
+          macros: {
+            '\\R': '\\mathbb{R}',
+            '\\N': '\\mathbb{N}',
+            '\\Z': '\\mathbb{Z}',
+            '\\Q': '\\mathbb{Q}',
+            '\\defeq': '\\stackrel{\\text{def}}{=}',
+            '\\emptyset': '\\varnothing',
+          },
           throwOnError: false,
         }));
       } catch {

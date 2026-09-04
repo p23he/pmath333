@@ -1,0 +1,99 @@
+import Definition from '../../components/Definition';
+import Theorem from '../../components/Theorem';
+import Proof from '../../components/Proof';
+import Axiom from '../../components/Axiom';
+import Remark from '../../components/Remark';
+import Example from '../../components/Example';
+import Lemma from '../../components/Lemma';
+import Proposition from '../../components/Proposition';
+import ReferenceLink from '../../components/ReferenceLink';
+import PreviewLink from '../../components/PreviewLink';
+
+
+## Notation
+For $\vec x_0\in\R^n. r>0$, define
+1. $B_r(\vec x_0)=\{\vec x\in\R^n\ | \ \|\vec x-\vec x_0\|<r \}$ - an open ball centered at $\vec x_0$ with radius $r$.
+2. $\overline{B_r(\vec x_0)}=\{\vec x\in\R^n\ | \ \|\vec x-\vec x_0\|\leq r \}$ - a closed ball centered at $\vec x_0$ with radius $r$.
+
+<Definition id="4.1" label="Open and Closed Sets">
+    <Definition.Substatement>
+        <Definition.Substatement.Item id="4.1.1">
+            A subset $E$ of $\R^n$ is said to be open if 
+            $$
+                \forall \vec x_0\in E, \exists\delta>0 \ \text{s.t.} \ B_\delta(\vec x_0)\subseteq E.
+            $$
+        </Definition.Substatement.Item>
+        <Definition.Substatement.Item id="4.1.2">
+            A subset $E$ of $\R^n$ is said to be closed if $\R^n\backslash E$ is open.
+        </Definition.Substatement.Item>
+    </Definition.Substatement>
+</Definition>
+
+<Example id="4.2">
+    <Example.Substatement>
+        <Example.Substatement.Item id="4.2.1">
+            $\R^n$ and $\varnothing$ are both <PreviewLink href="/sections/04-open-and-closed-set#4.1.1">open</PreviewLink>.
+            Hence, both are <PreviewLink href="/sections/04-open-and-closed-set#4.1.2">closed</PreviewLink>
+            as $\R^n\backslash\R^n=\varnothing$ and $\R^n\backslash\varnothing=\R^n$.
+        </Example.Substatement.Item>
+        <Example.Substatement.Item id="4.2.2">
+            $\forall \vec a\in\R^n, \{\vec a\}$ is closed.
+            <Proof>
+                Given $\vec x\in \R^n\backslash\{\vec a\}$, choose $\delta \defeq\|\vec x-\vec a\|>0$. If $\vec y\in B_\delta(\vec x)$, then
+                using the <PreviewLink href="/sections/02-Rn#2.7">Triangle Inequality</PreviewLink>,
+                $$
+                \begin{aligned}
+                    \|\vec y-\vec a\|&=\|\vec x-\vec a-(\vec x-\vec y)\|\\
+                    &\geq \|\vec x-\vec a\|-\|\vec x-\vec y\|\\
+                    &\geq \|\vec x-\vec a\|-\delta\\
+                    &=0.
+                \end{aligned}
+                $$
+                This implies $\vec y\neq \vec a$ and thus $\vec y\in \R^n\backslash\{\vec a\}$. Therefore, 
+                $B_\delta(\vec x)\subseteq\R^n\backslash\{\vec a\}$, hence $\R^n\backslash\{\vec a\}$ is open so $\{\vec a\}$ is closed.
+            </Proof>
+        </Example.Substatement.Item>
+        <Example.Substatement.Item id="4.2.3">
+            $B_r(\vec x_0)$ is open and not closed.
+            <Proof>
+                - Given $\vec x\in B_r(\vec x_0)$, choose $\delta\defeq r-\|\vec x-\vec x_0\|>0$. If $\vec y\in B_\delta(\vec x)$ then
+                $$
+                    \|\vec y-\vec x_0\|\leq \|\vec y-\vec x\|+\|\vec x-\vec x_0\|\lt\delta +\|\vec x-\vec x_0\|=r.
+                $$
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;which implies $B_\delta(\vec x)\subseteq B_r(\vec x_0)$. Hence $B_r(\vec x_0)$ is open.
+                - $E=\R^n\backslash B_r(\vec x_0)=\{\vec x\in \R^n\ | \ \|\vec x-\vec x_0\|\geq r\}$. To prove that $E$ is not open, it
+                suffices to show that
+                $$
+                    \exists\vec x\in E\text{ s.t. }\forall\delta>0\text{ and } \delta\lt r, B_r(\vec x)\not\subseteq E.
+                $$
+                Let 
+            </Proof>
+        </Example.Substatement.Item>
+        <Example.Substatement.Item id="4.2.4">
+            $\overline{B_r(\vec x_0)}$ is closed and not open.
+            <Proof>
+
+            </Proof>
+        </Example.Substatement.Item>
+        <Example.Substatement.Item id="4.2.5">
+            $E=\{\vec x=(x_1,\dots,x_n)\in \R^n \ | \ x_1+\dots+x_n\lt 1\}$ is open.
+            <Proof>
+
+            </Proof>
+        </Example.Substatement.Item>
+        <Example.Substatement.Item id="4.2.6">
+            (Generalization of the previous one) Suppose $\vec a\in \R^n\backslash\{\vec 0\}$ and $c\in\R$. Define
+            $$
+            E\defeq \{\vec x\in \R^n\ | \ \vec x\cdot\vec a \lt c\}.
+            $$
+            Then $E$ is open.
+            <Proof>
+
+            </Proof>
+        </Example.Substatement.Item>
+    </Example.Substatement>
+</Example>
+
+<Remark id="4.3">
+    Closed does not imply not open and open does not imply not closed.
+</Remark>
