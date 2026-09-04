@@ -94,6 +94,10 @@ body {
   border-left: 0.375rem solid #2563eb;
 }
 
+.proof .note-content > .katex-display + p {
+  margin-left: 2.5rem;
+}
+
 .substatement-list {
   margin: 0;
   padding-left: 1.5rem;

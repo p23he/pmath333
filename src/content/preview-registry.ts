@@ -248,4 +248,34 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     title: 'Example 4.2.2',
     previewText: '$\\forall \\vec a\\in\\R^n, \\{\\vec a\\}$ is closed.',
   },
+  '04-open-and-closed-set#4.2.3': {
+    slug: '04-open-and-closed-set',
+    id: '4.2.3',
+    title: 'Example 4.2.3',
+    previewText: '$B_r(\\vec x_0)$ is open and not closed.',
+  },
+  '04-open-and-closed-set#4.2.4': {
+    slug: '04-open-and-closed-set',
+    id: '4.2.4',
+    title: 'Example 4.2.4',
+    previewText: '$\\overline{B_r(\\vec x_0)}$ is closed and not open.',
+  },
+  '04-open-and-closed-set#4.2.5': {
+    slug: '04-open-and-closed-set',
+    id: '4.2.5',
+    title: 'Example 4.2.5',
+    previewText: '$E=\\{\\vec x=(x_1,\\dots,x_n)\\in \\R^n \\ | \\ x_1+\\dots+x_n\\lt 1\\}$ is open.',
+  },
+  '04-open-and-closed-set#4.2.6': {
+    slug: '04-open-and-closed-set',
+    id: '4.2.6',
+    title: 'Example 4.2.6',
+    previewText: '(Generalization of the previous one) Suppose $\\vec a\\in \\R^n\\backslash\\{\\vec 0\\}$ and $c\\in\\R$. Define $$ E\\defeq \\{\\vec x\\in \\R^n\\ | \\ \\vec x\\cdot\\vec a \\lt c\\}. $$ Then $E$ is open.',
+  },
+  '04-open-and-closed-set#4.3': {
+    slug: '04-open-and-closed-set',
+    id: '4.3',
+    title: 'Remark 4.3',
+    previewText: 'Closed does not imply not open and open does not imply not closed.',
+  },
 };
