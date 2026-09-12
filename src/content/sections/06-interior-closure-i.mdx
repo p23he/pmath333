@@ -1,0 +1,80 @@
+import Definition from '../../components/Definition';
+import Theorem from '../../components/Theorem';
+import Proof from '../../components/Proof';
+import Axiom from '../../components/Axiom';
+import Remark from '../../components/Remark';
+import Example from '../../components/Example';
+import Lemma from '../../components/Lemma';
+import Proposition from '../../components/Proposition';
+import Corollary from '../../components/Corollary';
+import ReferenceLink from '../../components/ReferenceLink';
+import PreviewLink from '../../components/PreviewLink';
+import Problem from '../../components/Problem';
+
+<Definition>
+    <Definition.Substatement>
+        <Definition.Substatement.Item id="6.1.1" label="Interior">
+            $\vec x$ belongs to the interior of $E$, denoted $E^o$ if
+            $$
+                \exists\delta \gt 0 \ s.t. \ B_\delta(\vec x)\subseteq E.
+            $$
+        </Definition.Substatement.Item>
+        <Definition.Substatement.Item id="6.1.2" label="Closure">
+            $\vec x$ belongs to the closure of $E$, denoted $\overline E$ if
+            $$
+                \forall\delta \gt 0, B_\delta(\vec x)\cap E\neq\emptyset.
+            $$
+        </Definition.Substatement.Item>
+        <Definition.Substatement.Item id="6.1.3" label="Boundary">
+            $\vec x$ belongs to the boundary of $E$, denoted $\partial E$ if $\vec x\in\overline E\backslash E^o$. Equivalently,
+            $$
+                \forall\delta \gt 0, B_\delta(\vec x)\cap E\neq\emptyset\text{ and } B_\delta(\vec x)\backslash E\neq\emptyset.
+            $$
+        </Definition.Substatement.Item>
+    </Definition.Substatement>
+</Definition>
+
+<Remark id="6.2">
+    $E^o\subseteq E\subseteq \overline E$. Each inclusion can be proper.
+</Remark>
+
+<Proposition id="6.3">
+    Let $E\subseteq\R^n$.
+    <Proposition.Substatement>
+        <Proposition.Substatement.Item id="6.3.1">
+            The <PreviewLink label="Interior">interior</PreviewLink> is the union of all <PreviewLink label="Openness">open</PreviewLink>
+            subsets of $E: E^o=\cup\{A\subseteq E\ | \ A$ is open$\}$.
+            <Proof>
+                - First we prove that $E^o\subseteq\cup \{A\subseteq E\ | \ A$ is open$\}$. Given $\vec x\in E$, by definition of
+                the interior, $\exists\delta>0$ such that $B_\delta(\vec x)\subseteq E$. Since
+                <PreviewLink id="4.2.3">$B_\delta(\vec x)$ is open</PreviewLink>, we infer that
+                $$
+                    B_\delta(\vec x)\subseteq\cup \{A\subseteq E\ | \ A \text{ is open}\},
+                $$
+                but $\vec x\in B_\delta(\vec x)$ so $\vec x\in \cup \{A\subseteq E\ | \ A$ is open$\}$. Hence $E^o\subseteq\cup \{A\subseteq E\ | \ A$ is open$\}$
+                since $\vec x\in E^o$ is arbitrary.
+                - Next we prove that $\cup \{A\subseteq E\ | \ A$ is open$\}\subseteq E^o$. Given $\vec x\in \cup \{A\subseteq E\ | \ A$ is open$\}$,
+                $\exists A\subseteq E$, open, such that $\vec x\in A$. Since $A$ is open, $\exists\delta>0$ such that $B_\delta(\vec a)\subseteq A$.
+                But then $B_\delta(\vec x)\subseteq E$ since $A\subseteq E\implies x\in E^o$. Hence $\cup \{A\subseteq E\ | \ A$ is open$\}\subseteq E^o$.
+            </Proof>
+        </Proposition.Substatement.Item>
+        <Proposition.Substatement.Item id="6.3.2">
+            $E^o$ is open.
+            <Proof>
+                Follows from Propsition 6.3.1 and <PreviewLink id="5.1.1">Proposition 5.1.1</PreviewLink>.
+            </Proof>
+        </Proposition.Substatement.Item>
+        <Proposition.Substatement.Item id="6.3.3">
+            $E$ is open if and only if $E=E^o$.
+            <Proof>
+                The backwards direction follows directly from Propsition 6.3.2. As for the forward direction, since $E$ is open and
+                $E\subseteq E$, we have
+                $$ 
+                    E^o=\cup\{A\subseteq E\ | \ A \text{ is open}\}=E^o
+                $$
+                with the last equality from Proposition 6.3.1. By <PreviewLink id="6.2">Remark 6.2</PreviewLink>, $E^o\subseteq E$
+                and so $E^o=E$.
+            </Proof>
+        </Proposition.Substatement.Item>
+    </Proposition.Substatement>
+</Proposition>

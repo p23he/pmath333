@@ -3,6 +3,7 @@
 export interface PreviewEntry {
   slug: string;
   id: string;
+  label?: string;
   title: string;
   previewText: string;
 }
@@ -11,84 +12,98 @@ export const previewRegistry: Record<string, PreviewEntry> = {
   '01-axioms#a1': {
     slug: '01-axioms',
     id: 'a1',
+    label: 'Commutativity of addition',
     title: 'Commutativity of addition',
     previewText: '$x+y=y+x$',
   },
   '01-axioms#a2': {
     slug: '01-axioms',
     id: 'a2',
+    label: 'Associativity of addition',
     title: 'Associativity of addition',
     previewText: '$(x+y)+z=x+(y+z)$',
   },
   '01-axioms#a3': {
     slug: '01-axioms',
     id: 'a3',
+    label: 'Additive identity',
     title: 'Additive identity',
     previewText: 'There exists a real number $0$ such that $x+0=x$ for all $x\\in\\R$.',
   },
   '01-axioms#a4': {
     slug: '01-axioms',
     id: 'a4',
+    label: 'Additive inverse',
     title: 'Additive inverse',
     previewText: 'For every $x\\in\\R$, there exists a real number $-x$ such that $x+(-x)=0$.',
   },
   '01-axioms#m1': {
     slug: '01-axioms',
     id: 'm1',
+    label: 'Commutativity of multiplication',
     title: 'Commutativity of multiplication',
     previewText: '$x\\cdot y=y\\cdot x$',
   },
   '01-axioms#m2': {
     slug: '01-axioms',
     id: 'm2',
+    label: 'Associativity of multiplication',
     title: 'Associativity of multiplication',
     previewText: '$(x\\cdot y)\\cdot z=x\\cdot (y\\cdot z)$',
   },
   '01-axioms#m3': {
     slug: '01-axioms',
     id: 'm3',
+    label: 'Multiplicative identity',
     title: 'Multiplicative identity',
     previewText: 'There exists a real number $1$ such that $x\\cdot 1=x$ for all $x\\in\\R$.',
   },
   '01-axioms#m4': {
     slug: '01-axioms',
     id: 'm4',
+    label: 'Multiplicative inverse',
     title: 'Multiplicative inverse',
     previewText: 'For every $x\\in\\R$, $x\\neq 0$, there exists a real number $x^{-1}$ such that $x\\cdot x^{-1}=1$.',
   },
   '01-axioms#m5': {
     slug: '01-axioms',
     id: 'm5',
+    label: 'Distributivity',
     title: 'Distributivity',
     previewText: '$x\\cdot (y+z)=x\\cdot y+x\\cdot z$',
   },
   '01-axioms#o1': {
     slug: '01-axioms',
     id: 'o1',
+    label: 'Trichotomy',
     title: 'Trichotomy',
     previewText: 'For any $x, y\\in\\R$, exactly one of the following is true: $x\\lt y$, $x=y$, or $x\\gt y$.',
   },
   '01-axioms#o2': {
     slug: '01-axioms',
     id: 'o2',
+    label: 'Transitivity',
     title: 'Transitivity',
     previewText: 'If $x\\lt y$ and $y\\lt z$, then $x\\lt z$.',
   },
   '01-axioms#o3': {
     slug: '01-axioms',
     id: 'o3',
+    label: 'Addition preserves order',
     title: 'Addition preserves order',
     previewText: 'If $x\\lt y$, then $x+z\\lt y+z$ for all $z\\in\\R$.',
   },
   '01-axioms#o4': {
     slug: '01-axioms',
     id: 'o4',
+    label: 'Multiplication preserves order',
     title: 'Multiplication preserves order',
     previewText: 'If $x\\lt y$ and $z\\gt 0$, then $x\\cdot z\\lt y\\cdot z$.',
   },
   '01-axioms#completeness-axiom': {
     slug: '01-axioms',
     id: 'completeness-axiom',
+    label: 'Completeness',
     title: 'Completeness',
     previewText: 'Every non-empty subset of $\\R$ that is __bounded above__ has a __least upper bound (supremum)__ in $\\R$.',
   },
@@ -161,6 +176,7 @@ export const previewRegistry: Record<string, PreviewEntry> = {
   '02-Rn#2.3': {
     slug: '02-Rn',
     id: '2.3',
+    label: 'Euclidean Norm',
     title: 'Euclidean Norm',
     previewText: 'Given $\\vec x\\in\\R^n$, define $\\|\\vec x\\|=(\\vec x\\cdot \\vec x)^{1/2}$.',
   },
@@ -191,18 +207,21 @@ export const previewRegistry: Record<string, PreviewEntry> = {
   '02-Rn#2.6': {
     slug: '02-Rn',
     id: '2.6',
+    label: 'Cauchy-Schwarz Inequality',
     title: 'Cauchy-Schwarz Inequality',
     previewText: '$\\forall \\vec x,\\vec y\\in\\R^n,|\\vec x\\cdot\\vec y|\\leq \\|\\vec x\\|\\|\\vec y\\|$',
   },
   '02-Rn#2.7': {
     slug: '02-Rn',
     id: '2.7',
+    label: 'Triangle Inequality',
     title: 'Triangle Inequality',
     previewText: '1. $\\|\\vec x+\\vec y\\|\\leq \\|\\vec x\\|+\\|\\vec y\\|$.\n2. $|\\|\\vec x\\|-\\|\\vec y\\||\\leq \\|\\vec x-\\vec y\\|$.',
   },
   '02-Rn#2.8': {
     slug: '02-Rn',
     id: '2.8',
+    label: 'Norms',
     title: 'Norms',
     previewText: 'A function $\\rho:\\R^n\\to[0,\\infty)$ is called a norm if\n1. $\\rho(\\vec x)\\geq 0$ for all $\\vec x\\in\\R^n$, and $\\rho(\\vec x)=0$ if and only if $\\vec x=\\vec 0$.\n2. $\\rho(\\alpha\\vec x)=|\\alpha|\\rho(\\vec x)$ for all $\\alpha\\in\\R$ and $\\vec x\\in\\R^n$.\n3. $\\rho(\\vec x+\\vec y)\\leq \\rho(\\vec x)+\\rho(\\vec y)$ for all $\\vec x,\\vec y\\in\\R^n$.',
   },
@@ -227,13 +246,15 @@ export const previewRegistry: Record<string, PreviewEntry> = {
   '04-open-and-closed-set#4.1.1': {
     slug: '04-open-and-closed-set',
     id: '4.1.1',
-    title: 'Definition 4.1.1',
+    label: 'Openness',
+    title: 'Openness',
     previewText: 'A subset $E$ of $\\R^n$ is said to be open if\n$$\n\\forall \\vec x_0\\in E, \\exists\\delta>0 \\ \\text{s.t.} \\ B_\\delta(\\vec x_0)\\subseteq E.\n$$',
   },
   '04-open-and-closed-set#4.1.2': {
     slug: '04-open-and-closed-set',
     id: '4.1.2',
-    title: 'Definition 4.1.2',
+    label: 'Closedness',
+    title: 'Closedness',
     previewText: 'A subset $E$ of $\\R^n$ is said to be closed if $\\R^n\\backslash E$ is open.',
   },
   '04-open-and-closed-set#4.2.1': {
@@ -313,6 +334,45 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     id: '5.4',
     title: 'Proposition 5.4',
     previewText: 'Let $c\\in \\R\\backslash\\{0\\}$ and suppose $A\\subseteq\\R$ is open.\nLet $B=\\{cx \\ | \\ x\\in A\\}$. Then $B$ is open.',
+  },
+  '06-interior-closure-i#6.1.1': {
+    slug: '06-interior-closure-i',
+    id: '6.1.1',
+    label: 'Interior',
+    title: 'Interior',
+    previewText: '$\\vec x$ belongs to the interior of $E$, denoted $E^o$ if',
+  },
+  '06-interior-closure-i#6.1.2': {
+    slug: '06-interior-closure-i',
+    id: '6.1.2',
+    label: 'Closure',
+    title: 'Closure',
+    previewText: '$\\vec x$ belongs to the closure of $E$, denoted $\\overline E$ if',
+  },
+  '06-interior-closure-i#6.1.3': {
+    slug: '06-interior-closure-i',
+    id: '6.1.3',
+    label: 'Boundary',
+    title: 'Boundary',
+    previewText: '$\\vec x$ belongs to the boundary of $E$, denoted $\\partial E$ if $\\vec x\\in\\overline E\\backslash E^o$. Equivalently,',
+  },
+  '06-interior-closure-i#6.2': {
+    slug: '06-interior-closure-i',
+    id: '6.2',
+    title: 'Remark 6.2',
+    previewText: '$E^0\\subseteq E\\subseteq \\overline E$. Each inclusion can be proper.',
+  },
+  '06-interior-closure-i#6.3': {
+    slug: '06-interior-closure-i',
+    id: '6.3',
+    title: 'Proposition 6.3',
+    previewText: 'Let $E\\subseteq\\R^n$.',
+  },
+  '06-interior-closure-i#6.3.1': {
+    slug: '06-interior-closure-i',
+    id: '6.3.1',
+    title: 'Proposition 6.3.1',
+    previewText: 'The interior is the union of all open\nsubsets of $E: E^o=\\cup\\{A\\subseteq E\\ | \\ A$ is open$\\}$.',
   },
   'A1#A1.2.1': {
     slug: 'A1',

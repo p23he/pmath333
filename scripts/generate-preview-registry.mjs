@@ -50,7 +50,8 @@ async function buildEntries() {
       if (!idMatch) continue;
       const id = idMatch[1];
       const labelMatch = attrs.match(labelPattern);
-      const title = labelMatch ? labelMatch[1] : `${base} ${id}`;
+      const label = labelMatch ? labelMatch[1] : undefined;
+      const title = label || `${base} ${id}`;
 
       const contentLines = [];
       let foundContent = false;
@@ -112,7 +113,7 @@ async function buildEntries() {
 
       if (!contentLines.length) continue;
       const previewText = normalizePreviewText(contentLines);
-      entries.push({ slug, id, title, previewText });
+      entries.push({ slug, id, label, title, previewText });
     }
   }
 
@@ -126,6 +127,7 @@ function serialize(entries) {
     'export interface PreviewEntry {',
     '  slug: string;',
     '  id: string;',
+    '  label?: string;',
     '  title: string;',
     '  previewText: string;',
     '}',
@@ -137,6 +139,7 @@ function serialize(entries) {
     lines.push(`  '${entry.slug}#${entry.id}': {`);
     lines.push(`    slug: '${entry.slug}',`);
     lines.push(`    id: '${entry.id}',`);
+    if (entry.label) lines.push(`    label: '${entry.label}',`);
     lines.push(`    title: '${entry.title}',`);
     lines.push(`    previewText: '${entry.previewText}',`);
     lines.push('  },');

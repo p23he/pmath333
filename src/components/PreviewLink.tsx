@@ -10,8 +10,10 @@ type PreviewLinkProps = {
   color?: CSSProperties['color'];
   style?: CSSProperties;
 } & (
-  | { number: string; href?: never }
-  | { href: string; number?: never }
+  | { number: string; id?: never; label?: never; href?: never }
+  | { id: string; number?: never; label?: never; href?: never }
+  | { label: string; number?: never; id?: never; href?: never }
+  | { href: string; number?: never; id?: never; label?: never }
 );
 
 function resolveNumberHref(number: string, pathname: string) {
@@ -24,12 +26,24 @@ function resolveNumberHref(number: string, pathname: string) {
   return entry ? `/sections/${entry.slug}#${number}` : `#${number}`;
 }
 
-export default function PreviewLink({ number, href, children, className = '', color, style }: PreviewLinkProps) {
+function resolveLabelHref(label: string, pathname: string) {
+  const entries = Object.values(previewRegistry).filter((preview) => preview.label === label);
+  const currentSection = pathname.match(/^\/sections\/([^/]+)$/)?.[1];
+  const entry = entries.find((preview) => preview.slug === currentSection) || entries[0];
+  return entry ? `/sections/${entry.slug}#${entry.id}` : `#${label}`;
+}
+
+export default function PreviewLink({ number, id, label, href, children, className = '', color, style }: PreviewLinkProps) {
   const [hovered, setHovered] = useState(false);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [tooltipPos, setTooltipPos] = useState({ top: 0, left: 0 });
   const location = useLocation();
-  const targetHref = number ? resolveNumberHref(number, location.pathname) : href;
+  const targetNumber = number ?? id;
+  const targetHref = targetNumber
+    ? resolveNumberHref(targetNumber, location.pathname)
+    : label
+    ? resolveLabelHref(label, location.pathname)
+    : href;
   const [preview, setPreview] = useState<{ title: string; bodyHtml: string } | null>(null);
   const tooltipRef = useRef<HTMLDivElement | null>(null);
 
