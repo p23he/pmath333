@@ -12,10 +12,11 @@ function normalizePreviewText(lines) {
   return lines
     .map((line) => line.trim())
     .filter(Boolean)
-    .join(' ')
-    .replace(/\s+/g, ' ')
+    .join('\n')
+    .replace(/[ \t]+/g, ' ')
     .replace(/\\/g, '\\\\')
-    .replace(/'/g, "\\'");
+    .replace(/'/g, "\\'")
+    .replace(/\n/g, '\\n');
 }
 
 async function buildEntries() {

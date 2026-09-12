@@ -5,16 +5,29 @@ import type { ReactNode } from 'react';
 import { previewRegistry } from '../content/preview-registry';
 
 type PreviewLinkProps = {
-  href: string;
   children: ReactNode;
   className?: string;
-};
+} & (
+  | { number: string; href?: never }
+  | { href: string; number?: never }
+);
 
-export default function PreviewLink({ href, children, className = '' }: PreviewLinkProps) {
+function resolveNumberHref(number: string, pathname: string) {
+  const currentSection = pathname.match(/^\/sections\/([^/]+)$/)?.[1];
+  if (currentSection && previewRegistry[`${currentSection}#${number}`]) {
+    return `#${number}`;
+  }
+
+  const entry = Object.values(previewRegistry).find((preview) => preview.id === number);
+  return entry ? `/sections/${entry.slug}#${number}` : `#${number}`;
+}
+
+export default function PreviewLink({ number, href, children, className = '' }: PreviewLinkProps) {
   const [hovered, setHovered] = useState(false);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [tooltipPos, setTooltipPos] = useState({ top: 0, left: 0 });
   const location = useLocation();
+  const targetHref = number ? resolveNumberHref(number, location.pathname) : href;
   const [preview, setPreview] = useState<{ title: string; bodyHtml: string } | null>(null);
   const tooltipRef = useRef<HTMLDivElement | null>(null);
 
@@ -77,7 +90,7 @@ export default function PreviewLink({ href, children, className = '' }: PreviewL
     let url: URL;
 
     try {
-      url = new URL(href, window.location.href);
+      url = new URL(targetHref, window.location.href);
     } catch {
       setPreview(null);
       return;
@@ -130,7 +143,7 @@ export default function PreviewLink({ href, children, className = '' }: PreviewL
     }
 
     setPreview(null);
-  }, [hovered, href, location.pathname]);
+  }, [hovered, targetHref, location.pathname]);
 
   // Compute tooltip position and clamp to viewport
   useLayoutEffect(() => {
@@ -167,7 +180,7 @@ export default function PreviewLink({ href, children, className = '' }: PreviewL
   return (
     <>
       <a
-        href={href}
+        href={targetHref}
         className={`preview-link ${className}`.trim()}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}

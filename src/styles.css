@@ -164,5 +164,5 @@ body {
 .preview-link-tooltip-body {
   overflow-x: hidden;
   word-break: break-word;
-  white-space: normal;
+  white-space: pre-line;
 }

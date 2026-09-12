@@ -4,6 +4,7 @@ import SectionTwo from './sections/02-Rn.mdx';
 import SectionThree from './sections/03-cauchy-schwarz.mdx';
 import SectionFour from './sections/04-open-and-closed-set.mdx';
 import SectionFive from './sections/05-new-open-sets.mdx';
+import A1 from './sections/a1.mdx';
 
 export interface SectionMetadata {
   slug: string;
@@ -43,5 +44,11 @@ export const sections: SectionMetadata[] = [
     title: '5. New Open Sets from Old Ones',
     sectionNumber: '5',
     component: SectionFive,
+  },
+  {
+    slug: 'a1',
+    title: 'Assignment 1',
+    sectionNumber: 'A1',
+    component: A1,
   }
 ];
