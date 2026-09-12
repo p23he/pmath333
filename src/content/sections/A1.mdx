@@ -12,6 +12,336 @@ import PreviewLink from '../../components/PreviewLink';
 import Problem from '../../components/Problem';
 
 <Problem id="A1.1">
-    (6 points) Let $\rho$ be a <PreviewLink number="2.8">norm</PreviewLink>
+    (6 points) Let $\rho$ be a <PreviewLink number="2.8">norm</PreviewLink>. Prove that for all $\vec x,\vec y\in \R^n$, we have
+    $$
+        |\rho(\vec x)-\rho(\vec y)|\leq \rho(\vec x-\vec y).
+    $$
+    <Proof>
+        Let $\vec x,\vec y\in\R^n$.
+        $$
+            \begin{aligned}
+                \rho(\vec x)&=\rho(\vec x - \vec y+\vec y)\\
+                &\leq \rho(\vec x-\vec y)+\rho(\vec y) \ \text{Prop 3 of a norm}\\
+                \implies \rho(\vec x)-\rho(\vec y)&\leq \rho(\vec x-\vec y)
+            \end{aligned}
+        $$
+            Similarly, 
+        $$
+            \begin{aligned}
+                \rho(\vec y)&=\rho(\vec y - \vec x+\vec x)\\
+                &\leq \rho(\vec y-\vec x)+\rho(\vec x) \ \text{Prop 3 of a norm}\\
+                \implies \rho(\vec y)-\rho(\vec x)&\leq \rho(\vec y-\vec x)\\
+                &\leq \rho(\vec x-\vec y)\ \text{Prop 2 of a norm}
+            \end{aligned}
+        $$
+        Thus we conclude that 
+        $$
+        |\rho(\vec x)-\rho(\vec y)|\leq \rho(\vec x-\vec y).
+        $$
+    </Proof>
+</Problem>
+
+<Problem id="A1.2">
+    (12 points) Let $\vec x=(x_1,\dots,x_n)\in\R^n$, define 
+    $$
+    \|\vec x\|_1\defeq\sum_{i=1}^n|x_i|\text{ and }\|\vec x\|_\infty\defeq\underset{1\leq i\leq n}\max |x_i|.
+    $$
+    <Problem.Substatement>
+        <Problem.Substatement.Item id="A1.2.1">
+            Prove that $\|\cdot\|_1$ and $\|\cdot\|_\infty$ are indeed <PreviewLink number="2.8">norms</PreviewLink> on $\R^n$.
+            <Proof>
+                First we show that $\|\cdot\|_1$ is a norm. If $\vec x=\vec 0$ then 
+                $$
+                \|\vec x\|_1=\sum_{i=1}^n|x_i|=\sum_{i=1}^n0=0.
+                $$
+
+                If $\vec x\neq \vec 0$, then by definition, at least one of $x_i\neq 0$, which implies at least one of $|x_i|> 0$ 
+                for $1\leq i\leq n$. Thus it must be the case that 
+                $$
+                \|\vec x\|_1=\sum_{i=1}^n|x_i|>0,
+                $$
+
+                and so the first property of a norm is satisfied. 
+                Now let $\alpha\in\R$. Note that for any $a,b\in\R$, $|ab|=|a||b|$ since both sides must be non negative and 
+                have the same magnitude. We have
+
+                $$
+                \begin{aligned}
+                    \|\alpha \vec x\|_1&=\sum_{i=1}^n|\alpha x_i|\\
+                    &=\sum_{i=1}^n|\alpha||x_i|\\
+                    &\overset{(D)}=|\alpha|\sum_{i=1}^n|x_i|\\
+                    &=|\alpha|\|\vec x\|_1,
+                \end{aligned}
+                $$
+
+                so the second property of a norm is satisfied. Finally, let $\vec y\in\R^n$. We have
+
+                $$
+                \begin{aligned}
+                    \|\vec x+\vec y\|_1&=\sum_{i=1}^n|x_i+y_i|\\
+                    &\leq\sum_{i=1}^n|x_i|+|y_i| \ \text{by }\\
+                    &=\sum_{i=1}^n|x_i| + \sum_{i=1}^n|y_i|\\
+                    &=\|\vec x\|_1+\|\vec y\|_1
+                \end{aligned}
+                $$
+                and so the third property of a norm is satisfied. Thus $\|\cdot\|_1$ is indeed a norm.
+                
+                Now we show that $\|\cdot\|_\infty$ is a norm. If $\vec x=\vec 0$ then 
+
+                $$
+                \|\vec x\|_\infty=\underset{1\leq i\leq n}\max|x_i|=0.
+                $$
+
+                If $\vec x\neq \vec 0$, then by definition, at least one of $x_i\neq 0$, which implies at 
+                least one of $|x_i|> 0$ for $1\leq i\leq n$. Thus it must be the case that 
+
+                $$
+                \|\vec x\|_1=\underset{1\leq i\leq n}\max|x_i|>0,
+                $$
+                and so the first property of a norm is satisfied. Now let $\alpha\in\R$. We have
+
+                $$
+                \begin{aligned}
+                    \|\alpha \vec x\|_\infty&=\underset{1\leq i\leq n}\max|\alpha x_i|\\
+                    &=\underset{1\leq i\leq n}\max|\alpha||x_i|\\
+                    &\overset{(D)}=|\alpha|\underset{1\leq i\leq n}\max|x_i|\\
+                    &=|\alpha|\|\vec x\|_\infty,
+                \end{aligned}
+                $$
+                so the second property of a norm is satisfied. Finally, let $\vec y\in\R^n$. 
+                Note that since $|x_i|\leq \underset{1\leq i\leq n}\max|x_i|$ and $|y_i|\leq \underset{1\leq i\leq n}\max|y_i|$, 
+                so 
+                $$
+                |x_i+y_i|\leq |x_i|+|y_i|\leq \underset{1\leq i\leq n}\max|x_i| + \underset{1\leq i\leq n}\max|y_i|\\\implies \underset{1\leq i\leq n}\max|x_i+y_i|\leq \underset{1\leq i\leq n}\max|x_i| + \underset{1\leq i\leq n}\max|y_i|
+                $$
+                $$
+                \begin{aligned}
+                    \|\vec x+\vec y\|_\infty&=\underset{1\leq i\leq n}\max|x_i+y_i|\\
+                    &\leq\underset{1\leq i\leq n}\max|x_i| + \underset{1\leq i\leq n}\max|y_i|\\
+                    &=\|\vec x\|_\infty+\|\vec y\|_\infty
+                \end{aligned}
+                $$
+                and so the third property of a norm is satisfied. Thus $\|\cdot\|_\infty$ is indeed a norm.
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="A1.2.2">
+            Prove that $$\|\vec x\|\leq \|\vec x\|_1\leq \sqrt n\|\vec x\|.$$
+            <Proof>
+                $$
+                \begin{aligned}
+                    \|\vec x\|^2
+                    &=\sum_{i=1}^n|x_i|^2\\
+                    &=|x_1|^2+\dots+|x_n|^2\\
+                    &\leq (|x_1|+\dots+|x_n|)^2\\
+                    &= \left(\sum_{i=1}^n|x_i|\right)^2\\
+                    &=\|\vec x\|_1^2
+                \end{aligned}
+                $$
+                which implies $\|\vec x\|\leq \|\vec x\|_1$. For the other inequality, note that for $\vec 1=(1,\dots,1)\in\R^n$, we have
+                $$
+                \|\vec 1\|=\sqrt{\sum_{i=1}^n1^2}=\sqrt n.
+                $$
+                Now by using <PreviewLink number="2.6">Cauchy-Schwarz</PreviewLink> we have
+                $$
+                \begin{aligned}
+                    \sqrt n\|\vec x\|&=\|\vec 1\|\|\vec x\|\\
+                    &\geq|\vec 1\cdot \vec x|\\
+                    &=\left |\sum_{i=1}^n 1 \cdot x_i\right |\\
+                    &\geq \sum_{i=1}^n |x_i|\\
+                    &=\|\vec x\|_1
+                \end{aligned}
+                $$
+                and thus we have shown that 
+                $$
+                \|\vec x\|\leq \|\vec x\|_1\leq \sqrt n\|\vec x\|.
+                $$
+            </Proof>
+        </Problem.Substatement.Item>
+    </Problem.Substatement>
+</Problem>
+
+<Problem id="A1.3">
+    (10 points) Let $\vec x$ and $\vec y$ be two elements of $\R^n$ with $\vec x\neq \vec 0$. 
+    Prove that $|\vec x\cdot \vec y|=\|\vec x\|\|\vec y\|$ if and only if there exists an $\alpha\in\R$ such that $\vec y=\alpha\vec x$.
+    <Proof>
+        - $\underline\leftarrow$: Assume there exists an $\alpha\in\R$ such that $\vec y=\alpha\vec x$. Then we have
+        $$
+        \begin{aligned}
+            |\vec x\cdot\vec y|&=|\vec x\cdot \alpha\vec x|\\
+            &={\color{red}|\alpha||\vec x\cdot \vec x|}\\
+            &=|\alpha|\|\vec x\|^2\\
+            &=|\alpha|\|\vec x\|\|\vec x\|\\
+            &={\color{cyan}\|\alpha\vec x\|\|\vec x\|}\\
+            &=\|\vec y\|\|\vec x\|\\
+            &=\|\vec x\|\|\vec y\|
+        \end{aligned}
+        $$
+        by application of <PreviewLink number="2.2.1" color="crimson">linearity of inner products</PreviewLink> and the
+        <PreviewLink number="2.5.1" color="cyan">Euclidean norm</PreviewLink>.
+        - $\underline\rightarrow$: Assume that $|\vec x\cdot\vec y|=\|\vec x\|\|\vec y\|$. Because $\vec x\neq 0$, we have
+        $$
+        \begin{aligned}
+            \|\vec y\|&=\frac{|\vec x\cdot\vec y|}{\|\vec x\|}\\
+            &=\frac{|\vec x\cdot\vec y|}{|\vec x\cdot\vec x|^{1/2}}\\
+            &=\frac{|\vec x\cdot\vec y|}{|\vec x\cdot\vec x|}|\vec x\cdot\vec x|^{1/2}\\
+            &=\frac{|\vec x\cdot\vec y|}{|\vec x\cdot\vec x|}\|\vec x\|
+        \end{aligned}
+        $$
+        Letting 
+        $$
+        \alpha=\frac{\vec x\cdot\vec y}{\vec x\cdot\vec x},
+        $$
+        we get that $\|\vec y\|=|\alpha|\|\vec x\|=\|\alpha\vec x\|$. 
+        Now let 
+        $$
+        \vec z = \vec y-\alpha\vec x.
+        $$
+        Taking the <PreviewLink number="2.1.3">inner product</PreviewLink> of $\vec x$ and $\vec z$,
+        $$
+        \begin{aligned}
+            \vec x\cdot\vec z&=\vec x\cdot\left(\vec y-\frac{\vec x\cdot\vec y}{\vec x\cdot\vec x}\vec x\right)\\
+            &=\vec x\cdot \vec y-\frac{\vec x \cdot \vec y}{\vec x\cdot\vec x}(\vec x\cdot\vec x)\\
+            &=0
+        \end{aligned}
+        $$
+        Now we show that the inner product of $\vec y$ and $\vec z$ is also 0, noting that $(\vec x\cdot\vec y)^2$ 
+        and $\vec x\cdot\vec x$ being non negative implies $\alpha(\vec x\cdot\vec y)$ is always non negative:
+        $$
+        \begin{aligned}
+            \|\vec y\|^2&=\|\vec y\|\|\vec y\|\\
+            &=\|\alpha\vec x\|\|\vec y\|\\
+            &=|\alpha|\|\vec x\|\|\vec y\|\\
+            &=|\alpha||\vec x\cdot\vec y|\\
+            &=\alpha(\vec x\cdot\vec y)\\\\
+            \vec y\cdot\vec z&=\vec y\cdot(\vec y-\alpha\vec x)\\
+            &=\vec y\cdot\vec y-\vec y\cdot\alpha\vec x\\
+            &=\|\vec y\|^2-\alpha(\vec x\cdot\vec y)\\
+            &=0.
+        \end{aligned}
+        $$
+        Now we show that $\vec z\cdot\vec z=0$, which implies that $\|\vec z\|=0$.
+        $$
+        \begin{aligned}
+            \vec z\cdot\vec z&=\vec z\cdot\left(\vec y-\frac{\vec x\cdot\vec y}{\vec x\cdot\vec x}\vec x\right)\\
+            &=\vec z\cdot \vec y-\frac{\vec x \cdot \vec y}{\vec x\cdot\vec x}(\vec z\cdot\vec x)\\
+            &=0
+        \end{aligned}
+        $$
+        Since $\|\vec z\|=0$, that implies $\vec y-\alpha\vec x=\vec 0$. Thus we can conclude that there exists
+        $$
+        \alpha=\frac{\vec x\cdot\vec y}{\vec x\cdot\vec x}\in\R
+        $$
+        such that $\vec y=\alpha\vec x$.
+    </Proof>
+</Problem>
+
+<Problem id="A1.4">
+    (10 points) Let $a_1, \dots, a_n$ be non-zero numbers and suppose $A$ is an <PreviewLink number="4.1.1">open</PreviewLink>
+    subset on $\R^n$. Define
+    $$
+        B = \big\{ (a_1 x_1, \cdots, a_n x_n) \in \R^n\ |\ (x_1, \cdots, x_n) \in A \big\}.
+    $$
+    Prove that $B$ is open.
+    <Proof>
+        Given $\vec y=(y_1,\dots,y_n)\in B$, by definition of $B$, there exists $\vec x=(x_1,\dots,x_n)\in A$
+        such that $\vec y=(a_1x_1,\dots,a_nx_n)$. Observe that
+        $$
+        \vec x =\frac{y_1}{a_1}\vec e_1+\dots+\frac{y_n}{a_n}\vec e_n.
+        $$
+        Since $A$ is open, by definition there exists $r \gt 0$ such that $B_r(\vec x)\subseteq A$. 
+        Now, note that if $\forall\vec z=(z_1,\dots,z_n)\in B_\delta(\vec y), \delta\gt 0$, if
+        $$
+        \vec z'=(z_1/a_1, \dots, z_n/a_n)\in A
+        $$
+        then $\vec z\in B$, since 
+        $$
+        \vec z=(a_1(z_1/a_1),\dots, a_n(z_n/a_n)).
+        $$
+        Also by definition of $\vec z\in B_\delta(\vec y)$,
+        $$
+        \begin{aligned}
+            \delta&\gt\|\vec z-\vec y\|\\
+            &=\left((\vec z-\vec y)\cdot(\vec z-\vec y)\right)^{1/2}\\
+            &=\left(\sum_{i=1}^n(z_i-y_i)^2\right)^{1/2}\\
+            \implies &\sum_{i=1}^n(z_i-y_i)^2\lt \delta^2
+        \end{aligned}
+        $$
+        Let 
+        $$
+        \delta=\frac{r}{\min\limits_{1\leq i\leq n}|a_i|}.
+        $$
+        Then $\forall \ \vec z \in B_\delta(\vec y)$, we have 
+        $$
+        \begin{aligned}
+            \|\vec z'-\vec x\|^2&=\sum_{i=1}^n\left(\frac{z_i-y_i}{a_i}\right)^2\\
+            &=\sum_{i=1}^n\frac{1}{a_i^2}(z_i-y_i)^2\\
+            &\leq\sum_{i=1}^n\frac{1}{(\min\limits_{1\leq j\leq n}|a_j|)^2}(z_i-y_i)^2\\
+            &\leq\frac{1}{(\min\limits_{1\leq i\leq n}|a_i|)^2}\sum_{i=1}^n(z_i-y_i)^2\\
+            &\lt\frac{\delta^2}{(\min\limits_{1\leq i\leq n}|a_i|)^2}\text{ since }\vec z\in B_\delta(\vec y)\\
+            &=r^2
+        \end{aligned}
+        $$
+        which shows $\|\vec z'-\vec x\|\lt r$. 
+        As noted before, this implies that $\vec z\in B$. Since $\vec z\in B_\delta(\vec y)$ was chosen arbitrarily, 
+        we have shown that $B_\delta(\vec y)\subseteq B$, hence $B$ is open.
+    </Proof>
+</Problem>
+
+<Problem id="A1.5">
+    Let $A_1$ and $A_2$ be subsets of $\R$ and consider their Cartesian product 
+    $$
+    A_1\times A_2=\{(x_1,x_2)\in \R^2 \ | \ x_i\in A_i \text{ for }i=1,2\}.
+    $$
+    <Problem.Substatement>
+        <Problem.Substatement.Item id="A1.5.1">
+            (6 points) Prove that $A_1\times A_2$ is <PreviewLink number="4.1.1">open</PreviewLink> in $\R^2$ if $A_1$ and $A_2$ 
+            are open in $\R$ (i.e. Cartesian products of sets open in $\R$ are open in $\R^2$).
+            <Proof>
+                Assume that $A_1$ and $A_2$ are open in $\R$. By definition of openness,
+                $\forall x_i\in A_i \ \exists\delta_i > 0$ such that $B_{\delta_i}(x_i)\subseteq A_i$ for $i=1,2$.
+                Given $\vec x\in A_1\times A_2$, choose $\delta=\min\{\delta_1,\delta_2\}$. If $\vec y\in B_\delta(\vec x)$, then 
+                $$
+                \begin{aligned}
+                    \|\vec y - \vec x\|=\sqrt{(y_1-x_1)^2 + (y_2-x_2)^2}&\lt\delta\\
+                    \implies (y_1-x_1)^2 + (y_2-x_2)^2 &\lt\delta^2
+                \end{aligned}
+                $$
+                Since $(y_1-x_1)^2$ and $(y_2-x_2)^2$ are non-negative, we must have
+                1. $(y_1-x_1)^2 \lt \delta^2\implies |y_1-x_1|\lt\delta\leq \delta_1$ and
+                2. $(y_2-x_2)^2 \lt \delta^2\implies |y_2-x_2|\lt\delta\leq\delta_2$.
+
+                Hence, $y_1\in B_\delta(x_1)\subseteq A_1$ and $y_2\in B_\delta(x_2)\subseteq A_2$. 
+                By definition of the Cartesian product, we have that 
+                $$
+                \vec y\in A_1\times A_2.
+                $$
+                Thus we have shown $B_\delta(\vec x)\subseteq A_1\times A_2$, and therefore $A_1\times A_2$ is open.
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="A1.5.2">
+            (6 points) Prove that $A_1\times A_2$ is <PreviewLink number="4.1.2">closed</PreviewLink> 
+            in $\R^2$ if $A_1$ and $A_2$ are closed in $\R$ (i.e. Cartesian products of sets closed in $\R$ are closed in $\R^2$).
+            <Proof>
+                Assume that $A_1$ and $A_2$ are closed. in $\R$. By definition of being closed, 
+                $\R\backslash A_i$ is open for $i=1,2$. Now consider 
+                $$
+                A_1'=\{(x_1,x_2)\ | \ x_1\in \R\backslash A_1, x_2\in\R\}.
+                $$
+                Notice that $A_1'=\R\backslash A_1\times \R$. Since both are open sets, by part a,
+                $A_1'$ is open as well. By the same logic, we can construct a similar set 
+                $$
+                A_2'=\{(x_1,x_2) \ | \ x_1\in \R, x_2\in\R\backslash A_2\}
+                $$
+                that is also open. Since <PreviewLink number="5.1.1">unions of open sets are also open</PreviewLink>,
+                we get that $A_1'\cup A_2'$ is open. By definition $(x_1,x_2)\in A_1\times A_2$ iff $x_1\in A_1$ and $x_2\in A_2$,
+                so $(x_1,x_2)\in \R^2\backslash (A_1\times A_2)$ iff at least one of $x_1\not \in A_1$ and $x_1\not\in A_2$ are true.
+                $(x_1,x_2)\in A_1'\cup A_2'$ is true iff at least one of those conditions are true, thus 
+                $$
+                \R^2\backslash (A_1\times A_2)=A_1'\cup A_2'.
+                $$
+                So $\R^2\backslash (A_1\times A_2)$ is open, and by definition, $A_1\times A_2$ is closed.
+            </Proof>
+        </Problem.Substatement.Item>
+    </Problem.Substatement>
 </Problem>
 

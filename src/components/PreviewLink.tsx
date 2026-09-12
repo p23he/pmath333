@@ -1,12 +1,14 @@
 import { useEffect, useState, useRef, useLayoutEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import katex from 'katex';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { previewRegistry } from '../content/preview-registry';
 
 type PreviewLinkProps = {
   children: ReactNode;
   className?: string;
+  color?: CSSProperties['color'];
+  style?: CSSProperties;
 } & (
   | { number: string; href?: never }
   | { href: string; number?: never }
@@ -22,7 +24,7 @@ function resolveNumberHref(number: string, pathname: string) {
   return entry ? `/sections/${entry.slug}#${number}` : `#${number}`;
 }
 
-export default function PreviewLink({ number, href, children, className = '' }: PreviewLinkProps) {
+export default function PreviewLink({ number, href, children, className = '', color, style }: PreviewLinkProps) {
   const [hovered, setHovered] = useState(false);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [tooltipPos, setTooltipPos] = useState({ top: 0, left: 0 });
@@ -182,6 +184,7 @@ export default function PreviewLink({ number, href, children, className = '' }: 
       <a
         href={targetHref}
         className={`preview-link ${className}`.trim()}
+        style={{ ...style, ...(color ? { color } : {}) }}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
         onMouseMove={(event) => setMousePosition({ x: event.clientX, y: event.clientY })}

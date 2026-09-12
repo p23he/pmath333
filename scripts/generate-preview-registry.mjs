@@ -7,10 +7,11 @@ const outputFile = path.resolve('src/content/preview-registry.ts');
 const statementPatterns = /<([A-Za-z0-9_\.]+)(?:\s+([^>]*?))?>/;
 const idPattern = /id=["']([^"']+)["']/;
 const labelPattern = /label=["']([^"']+)["']/;
+const previewLinkPattern = /<\/?PreviewLink\b[^>]*\/?\s*>/g;
 
 function normalizePreviewText(lines) {
   return lines
-    .map((line) => line.trim())
+    .map((line) => line.replace(previewLinkPattern, '').trim())
     .filter(Boolean)
     .join('\n')
     .replace(/[ \t]+/g, ' ')
@@ -72,12 +73,12 @@ async function buildEntries() {
           continue;
         }
 
-        // Start of a math block (display math)
-        if (!foundContent && trimmed.startsWith('$$')) {
+        // Start of a math block (display or standalone single-dollar math)
+        if (!foundContent && (trimmed === '$' || trimmed.startsWith('$$'))) {
           foundContent = true;
           inMathBlock = true;
           contentLines.push(trimmed);
-          if (trimmed.endsWith('$$') && trimmed !== '$$') break;
+          if (trimmed.startsWith('$$') && trimmed.endsWith('$$') && trimmed !== '$$') break;
           continue;
         }
 
@@ -97,10 +98,10 @@ async function buildEntries() {
         }
 
         // If we're collecting a math block, keep going until we find the
-        // terminating $$ line.
+        // terminating delimiter.
         if (inMathBlock) {
           contentLines.push(trimmed);
-          if (trimmed.endsWith('$$')) break;
+          if (trimmed === '$' || trimmed === '$$' || trimmed.endsWith('$$')) break;
           continue;
         }
 
