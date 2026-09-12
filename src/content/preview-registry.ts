@@ -386,6 +386,12 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     title: 'Proposition 6.3.3',
     previewText: '$E$ is open if and only if $E=E^o$.',
   },
+  '07-interior-closure-ii#7.0': {
+    slug: '07-interior-closure-ii',
+    id: '7.0',
+    title: 'Lemma 7.0',
+    previewText: 'Let $E\\subseteq\\R^n$. Then $\\R^n\\backslash\\overline E=(\\R^n\\backslash E)^o$.',
+  },
   '07-interior-closure-ii#7.1': {
     slug: '07-interior-closure-ii',
     id: '7.1',
@@ -409,6 +415,18 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     id: '7.1.3',
     title: 'Proposition 7.1.3',
     previewText: '$E$ is closed if and only if $E=\\overline E$.',
+  },
+  '07-interior-closure-ii#7.2.2': {
+    slug: '07-interior-closure-ii',
+    id: '7.2.2',
+    title: 'Remark 7.2.2',
+    previewText: 'Recall that $\\partial E=\\overline E\\backslash E=\\overline E\\cap(\\R^n\\backslash E^o)$. By Proposition 7.1.3\nand Proposition 6.3.2 respectively, $\\overline E$ and $\\R^n\\backslash E^o$ are closed.\nHence, $\\partial E$ is closed by Corollary 5.2.1.',
+  },
+  '08-interior-closure-examples-i#8.1': {
+    slug: '08-interior-closure-examples-i',
+    id: '8.1',
+    title: 'Example 8.1',
+    previewText: '$\\{\\vec x_0\\},\\vec x_0\\in\\R^n$.\n- $\\{\\vec x_0\\}$ is closed , so $\\overline{\\{\\vec x_0\\}}=\\{\\vec x_0\\}$.>',
   },
   'A1#A1.2.1': {
     slug: 'A1',

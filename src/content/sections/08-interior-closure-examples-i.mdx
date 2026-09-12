@@ -1,0 +1,59 @@
+import Definition from '../../components/Definition';
+import Theorem from '../../components/Theorem';
+import Proof from '../../components/Proof';
+import Axiom from '../../components/Axiom';
+import Remark from '../../components/Remark';
+import Example from '../../components/Example';
+import Lemma from '../../components/Lemma';
+import Proposition from '../../components/Proposition';
+import Corollary from '../../components/Corollary';
+import ReferenceLink from '../../components/ReferenceLink';
+import PreviewLink from '../../components/PreviewLink';
+import Problem from '../../components/Problem';
+
+<Example id="8.1">
+    $\{\vec x_0\},\vec x_0\in\R^n$.
+    - <PreviewLink id="4.2.2"> $\{\vec x_0\}$ is closed </PreviewLink>, so $\overline{\{\vec x_0\}}=\{\vec x_0\}$.
+    - $\forall\delta>0, B_\delta(\vec x_0)\not\subseteq\{\vec x_0\}$. Hence $\vec x_0\notin\{\vec x_0\}^o$, so $\{\vec x_0\}^o=\emptyset$
+    since $\{\vec x_0\}^o\subseteq\{\vec x_0\}$ to begin with.
+    - $\partial\{\vec x_0\}=\overline{\{\vec x_0\}}\backslash\{\vec x_0\}^o=\{\vec x_0\}\backslash\emptyset=\{\vec x_0\}$.
+</Example>
+
+<Example id="8.2">
+    $E=(a,b]$ where $a\lt b$.
+    - <PreviewLink id="4.2.3">(a,b) is open</PreviewLink> and contained on $E$, so by <PreviewLink id="6.3.1">Proposition 6.3.1</PreviewLink>,
+    $(a,b)\subseteq E^o (\subseteq E)$. Moreover, $\forall\delta>0,$
+    $$
+    b+\frac{\delta}{2}\in B_\delta(b)\backslash E\implies b\notin E^o\implies E^o\subseteq E\backslash\{b\}=(a,b).
+    $$
+    Hence $(a,b)\subseteq E^o$ and $E^o\subseteq(a,b)$ so $E^o=(a,b)$.
+    - <PreviewLink id="4.2.4"> $[a,b]$ is closed </PreviewLink> and contains $E$, so by <PreviewLink id="7.1.1">Proposition 7.1.1</PreviewLink>,
+    $[a,b]\subseteq\overline E(\supseteq E)$. Moreover, 
+    $$
+        \forall\delta>0, (a-\delta,a+\delta)\cap E=\begin{cases}(a,a+\delta) & \text{if }a+\delta\leq b\\E&\text{if }a+\delta > b\end{cases}.
+    $$
+    In both cases, the resulting set is non-empty. Hence $a\in\overline E$ and $\overline E\supseteq[a,b]$. So $[a,b]\subseteq\overline E$ and $\overline E\subseteq[a,b]$, so $\overline E=[a,b]$.
+    - $\partial E=\overline E\backslash E^o=[a,b]\backslash(a,b)=\{a,b\}$.
+</Example>
+
+<Example id="8.3">
+    $E=\Z\subseteq\R$.
+    - $\R\backslash\Z=\bigcup_{n\in\Z}(n,n+1)$ is open by <PreviewLink id="5.1.1">Proposition 5.1.1</PreviewLink> and the fact that
+    each of $(n,n+1)$ are open. This implies $\Z$ to be <PreviewLink label="Closedness">closed</PreviewLink>.
+    - $\forall x\in Z$ and $\delta>0$, let $r=\min\{\delta/2, 1/2\}$. Then $x+r\in B_\delta(x)\backslash\Z$ so $B\delta(x)\not\subseteq\Z$. 
+    Hence $\forall\delta>0, B_\delta(x)\backslash\Z\not\subseteq\Z\implies x\notin\Z^o$. Since $x\notin\Z^o\forall x\in\Z$, we have $\Z^o=\emptyset$.
+    - $\partial\Z=\overline\Z\backslash\Z^o=\Z\backslash\emptyset=\Z$.
+</Example>
+
+<Example id="8.4">
+    $E=\Q\subseteq\R$.
+    $$
+    \begin{align}
+        &\forall x\in \Q\text{ and } \delta>0, B_\delta(x)\cap(\R\backslash\Q)\neq \emptyset\\
+        &\forall x\in\R\text{ and }\delta>0, B_\delta(x)\cap\Q\neq \emptyset
+    \end{align}
+    $$
+    - $(1)\implies x\notin\Q^o$ so $\Q^o=\emptyset$.
+    - $(2)\implies x\in\overline\Q$ so $\overline\Q=\R$.
+    - $\partial\Q=\overline\Q\backslash\Q^o=\R\backslash\emptyset=\R$.
+</Example>
