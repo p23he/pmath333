@@ -18,7 +18,9 @@ function Lemma({
 }) {
   const numbering = useStatementNumbering();
   const shouldNumber = numbered && showNumber !== false;
-  const statementNumber = numbering?.getNumber({ id, explicit: number, numbered: shouldNumber });
+  const statementNumber = shouldNumber
+    ? numbering?.getNumber({ id, explicit: number })
+    : undefined;
 
   return (
     <Statement

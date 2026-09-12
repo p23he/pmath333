@@ -1,0 +1,77 @@
+import Definition from '../../components/Definition';
+import Theorem from '../../components/Theorem';
+import Proof from '../../components/Proof';
+import Axiom from '../../components/Axiom';
+import Remark from '../../components/Remark';
+import Example from '../../components/Example';
+import Lemma from '../../components/Lemma';
+import Proposition from '../../components/Proposition';
+import Corollary from '../../components/Corollary';
+import ReferenceLink from '../../components/ReferenceLink';
+import PreviewLink from '../../components/PreviewLink';
+import Problem from '../../components/Problem';
+
+<Lemma showNumber={false} id="7.0">
+    Let $E\subseteq\R^n$. Then $\R^n\backslash\overline E=(\R^n\backslash E)^o$.
+</Lemma>
+
+<Proposition id="7.1" number="7.1">
+    Let $E\subseteq\R^n$.
+    <Proposition.Substatement>
+        <Proposition.Substatement.Item id="7.1.1">
+            The <PreviewLink label="Closure">closure</PreviewLink> is the smallest <PreviewLink label="Closedness">closed</PreviewLink> 
+            containing $E$. I.e., $\overline E=\cap\{A\subseteq\R^n\ | \ E\subseteq A$ and $A$ is closed$\}$.
+            <Proof>
+                By <PreviewLink id="7.0">our previous lemma</PreviewLink>,
+                $$
+                \begin{aligned}
+                    \R^n\backslash\overline E&=(\R^n\backslash E)^o\\
+                    &=\cup\{A\subseteq \R^n\backslash E\ | \ A \text{ is open}\}\\
+                    \implies \overline E&=\cap \{\R^n\backslash A\ | \ A\subseteq \R^n\backslash E \text{ and } A \text{ is open}\}.
+                \end{aligned}
+                $$
+                Now $A\subseteq \R^n\backslash E\iff \R^n\backslash A\supseteq E$ and $A$ is
+                <PreviewLink label="Openness">open</PreviewLink> $\iff \R^n\backslash A$ is closed. So,
+                for some $B\subseteq\R^n$,
+                $$
+                    \overline E=\cap \{B\subseteq\R^n\ | \ B\supseteq E \text{ and } B \text{ is closed}\}.
+                $$
+            </Proof>
+        </Proposition.Substatement.Item>
+        <Proposition.Substatement.Item id="7.1.2">
+            $\overline E$ is closed.
+            <Proof>
+                By <PreviewLink id="7.0">our previous lemma</PreviewLink>, $\R^n\backslash\overline E=(\R^n\backslash E)^o$, which
+                is open by <PreviewLink id="6.3.2">Proposition 6.3.2</PreviewLink>. Hence, $\overline E$ is closed.
+            </Proof>
+        </Proposition.Substatement.Item>
+        <Proposition.Substatement.Item id="7.1.3">
+            $E$ is closed if and only if $E=\overline E$.
+            <Proof>
+                $$
+                \begin{aligned}
+                    E \text{ is closed } &\iff \R^n\backslash E \text{ is open }\\
+                    &{\color{cyan}\iff} (\R^n\backslash E)^o=\R^n\backslash E\\
+                    &{\color{#2563eb}\iff} \R^n\backslash\overline E=\R^n\backslash E\\
+                    &\iff \overline E=E.
+                \end{aligned}
+                $$
+                by <PreviewLink id="6.3.3" color="cyan">Proposition 6.3.3</PreviewLink> and <PreviewLink id="7.0" color="#2563eb">our previous lemma</PreviewLink>.
+            </Proof>
+        </Proposition.Substatement.Item>
+    </Proposition.Substatement>
+</Proposition>
+
+<Remark id="7.2">
+    <Remark.Substatement>
+        <Remark.Substatement.Item id="7.2.1">
+            <PreviewLink id="7.1.1">Proposition 7.1.1</PreviewLink> gives an alternative way to prove closedness which we'll (quite often)
+            use later.
+        </Remark.Substatement.Item>
+        <Remark.Substatement.Item id="7.2.2">
+            Recall that $\partial E=\overline E\backslash E=\overline E\cap(\R^n\backslash E^o)$. By <PreviewLink id="7.1.3">Proposition 7.1.3</PreviewLink>
+            and <PreviewLink id="6.3.2">Proposition 6.3.2</PreviewLink> respectively, $\overline E$ and $\R^n\backslash E^o$ are closed. 
+            Hence, $\partial E$ is closed by <PreviewLink id="5.2.1">Corollary 5.2.1</PreviewLink>.
+        </Remark.Substatement.Item> 
+    </Remark.Substatement>
+</Remark>

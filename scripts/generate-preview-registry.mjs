@@ -87,7 +87,7 @@ async function buildEntries() {
         if (!foundContent && (trimmed.startsWith('$') && !trimmed.startsWith('$$'))) {
           foundContent = true;
           contentLines.push(trimmed);
-          break;
+          continue;
         }
 
         // If a new JSX-like tag starts on its own line, stop collecting

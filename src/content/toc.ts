@@ -6,6 +6,7 @@ import SectionFour from './sections/04-open-and-closed-set.mdx';
 import SectionFive from './sections/05-new-open-sets.mdx';
 import A1 from './sections/a1.mdx';
 import SectionSix from './sections/06-interior-closure-i.mdx';
+import SectionSeven from './sections/07-interior-closure-ii.mdx';
 
 export interface SectionMetadata {
   slug: string;
@@ -57,5 +58,11 @@ export const sections: SectionMetadata[] = [
     title: '6. Interior and Closure (I)',
     sectionNumber: '6',
     component: SectionSix,
+  },
+  {
+    slug: '07-interior-closure-ii',
+    title: '7. Interior and Closure (II)',
+    sectionNumber: '7',
+    component: SectionSeven,
   }
 ];
