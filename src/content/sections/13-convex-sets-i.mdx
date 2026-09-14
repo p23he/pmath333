@@ -1,0 +1,141 @@
+import Definition from '../../components/Definition';
+import Example from '../../components/Example';
+import Proposition from '../../components/Proposition';
+import Proof from '../../components/Proof';
+import PreviewLink from '../../components/PreviewLink';
+
+<Definition id="13.1" label="Convexity">
+    $A\subseteq\R^n$ is said to be <strong>convex</strong> if
+    $
+    \forall\vec x,\vec y\in A\text{ and }t\in[0,1],$ we have $t\vec x+(1-t)\vec y\in A.
+    $
+    (Intuitively, a set is convex if for any two points in the set, the set also contains the line segment connecting the two points.)
+</Definition>
+
+<Example id="13.2">
+    <Example.Substatement>
+        <Example.Substatement.Item id="13.2.1">
+            $B_r(\vec x_0)$ is <PreviewLink id="13.1">convex</PreviewLink>.
+            <Proof>
+                Given $\vec x,\vec y\in B_r(\vec x_0)$ and $t\in[0,1]$, we have
+                $$
+                \|\vec x-\vec x_0\|<r\implies t\|\vec x-\vec x_0\|\leq tr
+                $$
+                and
+                $$
+                \|\vec y-\vec x_0\|<r\implies (1-t)\|\vec y-\vec x_0\|\leq(1-t)r.
+                $$
+                Note that one of these two are strict inequalities, since at least one of $t,1-t$ is positive. Now
+                $$
+                \begin{aligned}
+                t\vec x+(1-t)\vec y-\vec x_0
+                    &=t(\vec x-\vec x_0)+(1-t)(\vec y-\vec x_0)\\
+                \implies\|t\vec x+(1-t)\vec y-\vec x_0\|
+                    &\leq\|t(\vec x-\vec x_0)\|+\|(1-t)(\vec y-\vec x_0)\|\\
+                    &=t\|\vec x-\vec x_0\|+(1-t)\|\vec y-\vec x_0\|<r\\
+                \implies&t\vec x+(1-t)\vec y\in B_r(\vec x_0).
+                \end{aligned}
+                $$
+            </Proof>
+        </Example.Substatement.Item>
+        <Example.Substatement.Item id="13.2.2">
+            Let $\vec a\in\R^n\backslash\{\vec0\}$ and $c\in\R$. Then
+            $$
+            E=\{\vec x\in\R^n\mid \vec x\cdot\vec a<c\}
+            $$
+            is <PreviewLink id="13.1">convex</PreviewLink>.
+            <Proof>
+                Given $\vec x,\vec y\in E$ and $t\in[0,1]$, we have
+                $$
+                \begin{aligned}
+                \vec x\cdot\vec a<c&\implies t(\vec x\cdot\vec a)\leq tc,\\
+                \vec y\cdot\vec a<c&\implies(1-t)(\vec y\cdot\vec a)\leq(1-t)c,
+                \end{aligned}
+                $$
+                where at least one of the above is strict. Therefore,
+                $$
+                [t\vec x+(1-t)\vec y]\cdot\vec a
+                =t(\vec x\cdot\vec a)+(1-t)(\vec y\cdot\vec a)<c,
+                $$
+                and thus $t\vec x+(1-t)\vec y\in E$.
+            </Proof>
+        </Example.Substatement.Item>
+        <Example.Substatement.Item id="13.2.3">
+            $E=\R^n\backslash\{\vec0\}$ is not <PreviewLink id="13.1">convex</PreviewLink>.
+            <Proof>
+                Let $\vec x=\vec e_1$, $\vec y=-\vec e_1$, and $t=\frac12$. Then $\vec x,\vec y\in E$, but
+                $$
+                t\vec x+(1-t)\vec y=\vec0\notin E,
+                $$
+                hence $E$ is not convex.
+            </Proof>
+        </Example.Substatement.Item>
+    </Example.Substatement>
+</Example>
+
+<Proposition id="13.3">
+    The intersection of an arbitrary collection of <PreviewLink id="13.1">convex</PreviewLink> sets is convex.
+    <Proof>
+        Let $\{A_i\}_{i\in I}$ be a collection of convex sets and define
+        $$
+        A=\bigcap_{i\in I}A_i.
+        $$
+        Given $\vec x,\vec y\in A$ and $t\in[0,1]$, to prove that $t\vec x+(1-t)\vec y\in A$, we need to prove that
+        $$
+        t\vec x+(1-t)\vec y\in A_i\qquad\forall i\in I.
+        $$
+        This follows because $\vec x,\vec y\in A_i$ for every $i\in I$ and each $A_i$ is convex.
+    </Proof>
+</Proposition>
+
+<Proposition id="13.4">
+    <PreviewLink label="Closure">$\overline E$</PreviewLink> is <PreviewLink id="13.1">convex</PreviewLink> if $E$ is convex.
+    <Proof>
+        Given $\vec x,\vec y\in\overline E$ and $t\in[0,1]$, let $\vec z=t\vec x+(1-t)\vec y$. We want to prove that $\vec z\in\overline E$.
+
+        For every $\delta>0$, since $\vec x,\vec y\in\overline E$, we have
+        $$
+        B_\delta(\vec x)\cap E\neq\emptyset
+        \qquad\text{and}\qquad
+        B_\delta(\vec y)\cap E\neq\emptyset.
+        $$
+        That is, there exist $\vec a,\vec b\in E$ such that
+        $$
+        \|\vec x-\vec a\|<\delta\qquad\text{and}\qquad\|\vec y-\vec b\|<\delta.
+        $$
+        Since $E$ is convex, define $\vec c=t\vec a+(1-t)\vec b\in E$. Next note that
+        $$
+        \begin{aligned}
+        \vec z-\vec c&=t(\vec x-\vec a)+(1-t)(\vec y-\vec b),\\
+        \|\vec z-\vec c\|&\leq\|t(\vec x-\vec a)\|+\|(1-t)(\vec y-\vec b)\|\\
+        &=t\|\vec x-\vec a\|+(1-t)\|\vec y-\vec b\|<\delta.
+        \end{aligned}
+        $$
+        Consequently, $\vec c\in B_\delta(\vec z)\cap E$, so $B_\delta(\vec z)\cap E\neq\emptyset$. Thus $\vec z\in\overline E$, and $\overline E$ is convex.
+    </Proof>
+</Proposition>
+
+<Proposition id="13.5">
+    <PreviewLink label="Interior">$E^o$</PreviewLink> is <PreviewLink id="13.1">convex</PreviewLink> if $E$ is convex.
+    <Proof>
+        Suppose $\vec x,\vec y\in E^o$ and $t\in[0,1]$. Let $\vec z=t\vec x+(1-t)\vec y$. We want to find $\delta>0$ such that $B_\delta(\vec z)\subseteq E$.
+
+        By definition of interior, there exist $\delta_1,\delta_2>0$ such that
+        $$
+        B_{\delta_1}(\vec x)\subseteq E
+        \qquad\text{and}\qquad
+        B_{\delta_2}(\vec y)\subseteq E.
+        $$
+        Let $\delta=\min\{\delta_1,\delta_2\}$. We will prove that $B_\delta(\vec z)\subseteq E$. To that end, note that
+        $$
+        B_\delta(\vec z)=\{\vec z+\vec w\mid \vec w\in\R^n,\ \|\vec w\|\lt\delta\}.
+        $$
+        This is because $\forall\vec w\in \R^n$ with $\|\vec w\|\lt\delta$, we have $\|(\vec z+\vec w)-\vec z\|=\|\vec w\|\lt\delta$ so
+        $\vec z+\vec w\in B_\delta(\vec z)$. Furthermore $\forall\vec z'\in B_\delta(\vec z)$ we have $\|\vec z'-\vec z\|\lt\delta$. 
+        Letting $\vec w=\vec z'-\vec z$ we get $\vec z'=\vec z+\vec w$ with $\|\vec w\|\lt\delta$.
+        
+        Moving on, $\forall \vec w\in\R^n$ such that $\|\vec w\|\lt\delta$ note that $\vec z+\vec w=t(\vec x+\vec w)+(1-t)(\vec y+\vec w)$.
+        Since $\|\vec w\|\lt\delta$ we have $\vec x+\vec w\in B_\delta(\vec x)\subseteq E$ and $\vec y+\vec w\in B_\delta(\vec y)\subseteq E$.
+        This implies, by the convexity of $E$, that $z+w\in E$. Hence we have shown that $B_\delta(\vec z)\subseteq E$ so $\vec z\in E^o$.
+    </Proof>
+</Proposition>
