@@ -8,6 +8,7 @@ import A1 from './sections/a1.mdx';
 import SectionSix from './sections/06-interior-closure-i.mdx';
 import SectionSeven from './sections/07-interior-closure-ii.mdx';
 import SectionEight from './sections/08-interior-closure-examples-i.mdx';
+import SectionNine from './sections/09-interior-closure-examples-ii.mdx';
 
 export interface SectionMetadata {
   slug: string;
@@ -71,5 +72,11 @@ export const sections: SectionMetadata[] = [
     title: '8. Examples of Interior, Closure, and Boundary (I)',
     sectionNumber: '8',
     component: SectionEight,
+  },
+  {
+    slug: '09-interior-closure-examples-ii',
+    title: '9. Examples of Interior, Closure, and Boundary (II)',
+    sectionNumber: '9',
+    component: SectionNine,
   }
 ];

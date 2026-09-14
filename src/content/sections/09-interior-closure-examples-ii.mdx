@@ -1,0 +1,109 @@
+import Definition from '../../components/Definition';
+import Theorem from '../../components/Theorem';
+import Proof from '../../components/Proof';
+import Axiom from '../../components/Axiom';
+import Remark from '../../components/Remark';
+import Example from '../../components/Example';
+import Lemma from '../../components/Lemma';
+import Proposition from '../../components/Proposition';
+import Corollary from '../../components/Corollary';
+import ReferenceLink from '../../components/ReferenceLink';
+import PreviewLink from '../../components/PreviewLink';
+import Problem from '../../components/Problem';
+
+Recall the definitions of <PreviewLink id="6.1.1">interior</PreviewLink> and <PreviewLink id="6.1.2">closure</PreviewLink>.
+
+<Example id="9.1">
+    $E=\{\vec x\in\R^n\mid x_1+\cdots+x_n\le 1\}$.
+    - $\R^n\setminus E=\{\vec x\in\R^n\mid x_1+\cdots+x_n>1\}$ is open
+    (as in <PreviewLink id="4.2.5">Example 4.2.5</PreviewLink>), so $E$ is closed and hence $\overline E=E$.
+    - Suppose $\vec x\in\R^n$ satisfies $x_1+\cdots+x_n=1$. Then for every $\delta>0$, we have $B_\delta(\vec x)\not\subseteq E$; for instance,
+      $$
+      \vec x+\frac{\delta}{2}\vec e_1\in B_\delta(\vec x)\quad\text{but}\quad \vec x+\frac{\delta}{2}\vec e_1\notin E.
+      $$
+      Hence $\vec x\notin E^o$ whenever $x_1+\cdots+x_n=1$. Since $E^o\subseteq E$ to begin with, we obtain
+      $$
+      E^o\subseteq E\setminus\{\vec x\in\R^n\mid x_1+\cdots+x_n=1\}=\{\vec x\in\R^n\mid x_1+\cdots+x_n\lt1\}.
+      $$
+      The set $\{\vec x\in\R^n\mid x_1+\cdots+x_n\lt 1\}$ is open and contained in $E$, so by <PreviewLink id="6.3.1">Proposition 6.3.1</PreviewLink>,
+      $$
+      \{\vec x\in\R^n\mid x_1+\cdots+x_n\lt 1\}\subseteq E^o.
+      $$
+      Therefore,
+      $$
+      E^o=\{\vec x\in\R^n\mid x_1+\cdots+x_n\lt 1\}.
+      $$
+    - $\partial E=\{\vec x\in\R^n\mid x_1+\cdots+x_n=1\}$.
+</Example>
+
+<Example id="9.2">
+    $E=\{\vec x\in\R^n\mid x_1+\cdots+x_n\lt 1\}$.
+    - $E$ is open, so $E^o=E$ by <PreviewLink id="6.3.3">Proposition 6.3.3</PreviewLink>.
+    - Arguing as in <PreviewLink id="9.1">Example 9.1</PreviewLink>,
+      $$
+      (\R^n\setminus E)^o=\{\vec x\in\R^n\mid x_1+\cdots+x_n\ge 1\}^o
+      =\{\vec x\in\R^n\mid x_1+\cdots+x_n>1\}.
+      $$
+      Since $(\R^n\setminus E)^o=\R^n\setminus\overline E$, we deduce that
+      $$
+      \overline E=\{\vec x\in\R^n\mid x_1+\cdots+x_n\le 1\}.
+      $$
+    - $\partial E=\overline E\setminus E^o=\{\vec x\in\R^n\mid x_1+\cdots+x_n=1\}$.
+</Example>
+
+<Example id="9.3">
+    $B_r(\vec x_0)$, where $\vec x_0\in\R^n$.
+    - $B_r(\vec x_0)$ is open, so $B_r(\vec x_0)^o=B_r(\vec x_0)$.
+    - We claim that the closure of $B_r(\vec x_0)$ is
+      $$
+      \{\vec x\in\R^n\mid \|\vec x-\vec x_0\|\le r\}.
+      $$
+      <Proof>
+          For this proof,
+          $$
+          \overline{B_r(\vec x_0)}:=\{\vec x\in\R^n\mid \|\vec x-\vec x_0\|\le r\}.
+          $$
+          Since $\overline{B_r(\vec x_0)}$ is closed and contains $B_r(\vec x_0)$, by <PreviewLink id="7.1.1">Proposition 7.1.1</PreviewLink>,
+          $
+          \overline{B_r(\vec x_0)}\supseteq$ closure of ${B_r(\vec x_0)}.
+          $
+          
+          To prove the $\overline{B_r(\vec x_0)}\subseteq$ closure of $B_r(\vec x_0)$, take $\vec x\in\R^n$ such that $\|\vec x-\vec x_0\|\le r$. If $\|\vec x-\vec x_0\|\lt r$, then
+          $$
+          \vec x\in B_r(\vec x_0)\subseteq\overline{B_r(\vec x_0)},
+          $$
+          so we are done. Thus, assume $\|\vec x-\vec x_0\|=r$.
+
+          To show $\vec x$ belongs to the closure of $B_r(\vec x_0)$, it suffices to show that for every $0\lt \delta\lt r$,
+          $$
+          {\color{cyan}B_\delta(\vec x)}\cap B_r(\vec x_0)\neq\emptyset.
+          $$
+          Let
+          $$
+          {\color{LimeGreen}\vec y=\vec x_0+t(\vec x-\vec x_0)},\qquad t=1-\frac{\delta}{2r}.
+          $$
+
+          <hr />
+          <img src="/resources/ball-closure-geometry.png" alt="Ball closure geometry" style={{ width: '100%', maxWidth: '900px', display: 'block', margin: '1rem auto' }} />
+          <hr />
+
+          Then $t\in(0,1)$, and by the calculations above,
+          $$
+          \begin{aligned}
+          \|\vec y-\vec x_0\| &= \|t(\vec x-\vec x_0)\| = |t|\|\vec x-\vec x_0\| = tr < r,\\
+          \|\vec y-\vec x\| &= \|(1-t)(\vec x-\vec x_0)\| = |1-t|\|\vec x-\vec x_0\| = (1-t)r = \frac{\delta}{2}\lt\delta.
+          \end{aligned}
+          $$
+          Hence $\vec y\in B_\delta(\vec x)\cap B_r(\vec x_0)$.
+
+          Therefore, every $\vec x$ with $\|\vec x-\vec x_0\|=r$ belongs to the closure of $B_r(\vec x_0)$. Combining this with the case $\|\vec x-\vec x_0\|\lt r$, we obtain
+          $$
+          \text{closure of }{B_r(\vec x_0)}\subseteq\overline{B_r(\vec x_0)}.
+          $$
+          So the closure of the ball is exactly the closed ball:
+          $$
+          \overline{B_r(\vec x_0)}=\{\vec x\in\R^n\mid \|\vec x-\vec x_0\|\le r\}.
+          $$
+      </Proof>
+    - $\partial B_r(\vec x_0)=\{\vec x\in\R^n\mid \|\vec x-\vec x_0\|=r\}$.
+</Example>
