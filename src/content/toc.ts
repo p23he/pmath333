@@ -14,6 +14,7 @@ import SectionEleven from './sections/11-connected-sets.mdx';
 import SectionTwelve from './sections/12-new-connected-sets.mdx';
 import A2 from './sections/A2.mdx';
 import SectionThirteen from './sections/13-convex-sets-i.mdx';
+import SectionFourteen from './sections/14-convex-sets-ii.mdx';
 
 export interface SectionMetadata {
   slug: string;
@@ -113,5 +114,11 @@ export const sections: SectionMetadata[] = [
     title: '13. Convex Sets (I)',
     sectionNumber: '13',
     component: SectionThirteen,
+  },
+  {
+    slug: '14-convex-sets-ii',
+    title: '14. Convex Sets (II)',
+    sectionNumber: '14',
+    component: SectionFourteen,
   }
 ];

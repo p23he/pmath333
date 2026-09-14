@@ -1,0 +1,83 @@
+import Proposition from '../../components/Proposition';
+import Example from '../../components/Example';
+import Proof from '../../components/Proof';
+import PreviewLink from '../../components/PreviewLink';
+
+<Proposition id="14.1">
+    $A\subseteq\R^n$ is <PreviewLink id="13.1">convex</PreviewLink> $\implies$ $A$ is <PreviewLink id="11.3">connected</PreviewLink>.
+    <Proof>
+        (Assuming the <PreviewLink id="11.4.2">connectedness of intervals</PreviewLink>.) Suppose to the contrary that $A$ is <PreviewLink id="11.1">disconnected</PreviewLink>. Then there are non-empty sets $E,F\subseteq A$ <PreviewLink id="10.1.1">open in $A$</PreviewLink> such that $E\cap F=\emptyset$ and $E\cup F=A$. Since they are non empty, we can choose $\vec x_0\in E$ and $\vec x_1\in F$. Since the sets are disjoint, $\vec x_0\neq\vec x_1\implies\|\vec x_0-\vec x_1\|>0$. For all $t\in[0,1]$, let
+        $$
+        \vec x_t=t\vec x_1+(1-t)\vec x_0=\vec x_0+t(\vec x_1-\vec x_0).
+        $$
+        Since $A$ is convex and $\vec x_0,\vec x_1\in A$, we have $\vec x_t\in A$ for all $t\in[0,1]$. Now define
+        $$
+        I=\{t\in[0,1]\mid\vec x_t\in E\}
+        \qquad\text{and}\qquad
+        J=\{t\in[0,1]\mid\vec x_t\in F\}.
+        $$
+        Then $I,J\neq\emptyset$, $I\cap J=\emptyset$, and $I\cup J=[0,1]$. We'll finally show that $I,J$ are both open in $[0,1]$.
+
+        Given $t_0\in I$, by definition of $I$, $\vec x_{t_0}\in E$. Since $E$ is open in $A$, there exists $\delta>0$ such that
+        $$
+        B_\delta(\vec x_{t_0})\cap A\subseteq E.
+        $$
+        Now note that for all $t\in[0,1]$,
+        $$
+        \vec x_t-\vec x_{t_0}=(t-t_0)(\vec x_1-\vec x_0)
+        $$
+        and hence
+        $$
+        \|\vec x_t-\vec x_{t_0}\|=|t-t_0|\|\vec x_1-\vec x_0\|. \tag{*}
+        $$
+        Letting
+        $$
+        r=\frac{\delta}{\|\vec x_1-\vec x_0\|},
+        $$
+        then for all $t\in(t_0-r,t_0+r)\cap[0,1]$ we have by (*) that
+        $$
+        \|\vec x_t-\vec x_{t_0}\|<r\|\vec x_1-\vec x_0\|=\delta.
+        $$
+        Therefore,
+        $$
+        \begin{aligned}
+        &\implies \vec x_t\in B_\delta(\vec x_{t_0})\cap A\subseteq E
+        &&\forall t\in(t_0-r,t_0+r)\cap[0,1]\\
+        &\implies (t_0-r,t_0+r)\cap[0,1]\subseteq I.
+        \end{aligned}
+        $$
+        Hence $I$ is open in $[0,1]$. Similarly, $J$ is open in $[0,1]$. This finally implies $[0,1]$ is disconnected, which is the desired contradiction.
+    </Proof>
+</Proposition>
+
+<Example id="14.2">
+    Let
+    $$
+    E=\R^2\backslash\{(x_1,0)\mid x_1\geq0\}
+    $$
+    is <PreviewLink id="11.3">connected</PreviewLink>. (Note that $E$ is not <PreviewLink id="13.1">convex</PreviewLink>.)
+    <Proof>
+        Define
+        $$
+        A_1=\{\vec x\in\R^2\mid x_2>0\},\qquad
+        A_2=\{\vec x\in\R^2\mid x_1\lt0\},\qquad
+        A_3=\{\vec x\in\R^2\mid x_2\lt0\}.
+        $$
+        All three are convex so they are also connected by <PreviewLink id="14.1">Proposition 14.1</PreviewLink>. Since $A_1,A_2$ are connected and $A_1\cap A_2\neq\emptyset$ by <PreviewLink id="12.3">Proposition 12.3</PreviewLink>, $A_1\cup A_2$ is connected. Similarly, $A_1\cup A_2\cup A_3=E$ is also connected.
+    </Proof>
+</Example>
+
+<Example id="14.3">
+    $E=\R^2\backslash\{\vec0\}$ is <PreviewLink id="11.3">connected</PreviewLink>. Note that $E$ is not <PreviewLink id="13.1">convex</PreviewLink> by <PreviewLink id="13.2.3">Example 13.2.3</PreviewLink>.
+    <Proof>
+        Let $A_1,A_2,A_3$ be as in the previous example. Define
+        $$
+        A_4=\{\vec x\in\R^2\mid x_1>0\}.
+        $$
+        Then $A_4$ is convex, so it is connected by <PreviewLink id="14.1">Proposition 14.1</PreviewLink>. Moreover,
+        $$
+        (A_1\cup A_2\cup A_3)\cap A_4\neq\emptyset,
+        $$
+        so $E$ is connected.
+    </Proof>
+</Example>

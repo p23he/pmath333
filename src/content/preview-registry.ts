@@ -677,7 +677,7 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     id: '13.1',
     label: 'Convexity',
     title: 'Convexity',
-    previewText: '$A\\subseteq\\R^n$ is said to be <strong>convex</strong> if\n$$\n\\forall\\vec x,\\vec y\\in A\\text{ and }t\\in[0,1],\\qquad t\\vec x+(1-t)\\vec y\\in A.\n$$\n(Intuitively, a set is convex if for any two points in the set, the set also contains the line segment connecting the two points.)',
+    previewText: '$A\\subseteq\\R^n$ is said to be <strong>convex</strong> if\n$\n\\forall\\vec x,\\vec y\\in A\\text{ and }t\\in[0,1],$ we have $t\\vec x+(1-t)\\vec y\\in A.\n$\n(Intuitively, a set is convex if for any two points in the set, the set also contains the line segment connecting the two points.)',
   },
   '13-convex-sets-i#13.2': {
     slug: '13-convex-sets-i',
@@ -709,17 +709,23 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     title: 'Proposition 13.3',
     previewText: 'The intersection of an arbitrary collection of convex sets is convex.',
   },
-  '13-convex-sets-i#13.4': {
-    slug: '13-convex-sets-i',
-    id: '13.4',
-    title: 'Proposition 13.4',
-    previewText: '$\\overline E$ is convex if $E$ is convex.',
+  '14-convex-sets-ii#14.1': {
+    slug: '14-convex-sets-ii',
+    id: '14.1',
+    title: 'Proposition 14.1',
+    previewText: '$A\\subseteq\\R^n$ is convex $\\implies$ $A$ is connected.',
   },
-  '13-convex-sets-i#13.5': {
-    slug: '13-convex-sets-i',
-    id: '13.5',
-    title: 'Proposition 13.5',
-    previewText: '$E^o$ is convex if $E$ is convex.',
+  '14-convex-sets-ii#14.2': {
+    slug: '14-convex-sets-ii',
+    id: '14.2',
+    title: 'Example 14.2',
+    previewText: 'Let\n$$\nE=\\R^2\\backslash\\{(x_1,0)\\mid x_1\\geq0\\}\n$$\nis connected. (Note that $E$ is not convex.)',
+  },
+  '14-convex-sets-ii#14.3': {
+    slug: '14-convex-sets-ii',
+    id: '14.3',
+    title: 'Example 14.3',
+    previewText: '$E=\\R^2\\backslash\\{\\vec0\\}$ is connected. Note that $E$ is not convex by Example 13.2.3.',
   },
   'A1#A1.2.1': {
     slug: 'A1',
