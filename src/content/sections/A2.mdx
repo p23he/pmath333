@@ -112,7 +112,7 @@ import PreviewLink from '../../components/PreviewLink';
 <Problem id="A2.4">
     (10 points) Let $E\subseteq\R^n$ be <PreviewLink id="11.3">connected</PreviewLink> and suppose $E\subseteq A\subseteq\overline E$. Prove that $A$ is connected.
     <Proof>
-        It was shown in <PreviewLink id="12.2">Proposition 12.2</PreviewLink>, that closures of connected sets are connected (i.e. $\overline E$). Now suppose for the sake of contradiction that $A$ is <PreviewLink id="11.1">disconnected</PreviewLink>. Then there exists non-empty sets $X,Y\subseteq A$ <PreviewLink id="10.1.1">open in $A$</PreviewLink> such that $X\cap Y=\emptyset$ and $X\cup Y=A$. By <PreviewLink id="12.1">Lemma 12.1</PreviewLink>, $X\cap E$ and $Y\cap E$ are open in $E$. Moreover, $(X\cap E)\cap(Y\cap E)=\emptyset$ and $(X\cap E)\cup(Y\cap E)=E$, but $E$ is connected, so one of $X\cap E=\emptyset$ or $Y\cap E=\emptyset$ must be true.
+        It was shown in <PreviewLink id="12.2">Proposition 12.2</PreviewLink> that $\overline E$ is also connected. Now suppose for the sake of contradiction that $A$ is <PreviewLink id="11.1">disconnected</PreviewLink>. Then there exists non-empty sets $X,Y\subseteq A$ <PreviewLink id="10.1.1">open in $A$</PreviewLink> such that $X\cap Y=\emptyset$ and $X\cup Y=A$. By <PreviewLink id="12.1">Lemma 12.1</PreviewLink>, $X\cap E$ and $Y\cap E$ are open in $E$. Moreover, $(X\cap E)\cap(Y\cap E)=\emptyset$ and $(X\cap E)\cup(Y\cap E)=E$, but $E$ is connected, so one of $X\cap E=\emptyset$ or $Y\cap E=\emptyset$ must be true.
 
         Assume $X\cap E=\emptyset$. Since $E\subseteq X\cup Y$, we get
         $$
