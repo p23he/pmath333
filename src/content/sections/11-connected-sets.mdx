@@ -1,0 +1,134 @@
+import Definition from '../../components/Definition';
+import Theorem from '../../components/Theorem';
+import Proof from '../../components/Proof';
+import Axiom from '../../components/Axiom';
+import Remark from '../../components/Remark';
+import Example from '../../components/Example';
+import Lemma from '../../components/Lemma';
+import Proposition from '../../components/Proposition';
+import Corollary from '../../components/Corollary';
+import ReferenceLink from '../../components/ReferenceLink';
+import PreviewLink from '../../components/PreviewLink';
+import Problem from '../../components/Problem';
+
+<Definition id="11.1" label="Disconnected">
+    Let $A\subseteq\R^n$. We say that $A$ is disconnected if there exist subsets $E,F\subseteq A$ such that
+    <Definition.Substatement>
+        <Definition.Substatement.Item id="11.1.1">
+            - $E$ and $F$ are both non-empty.
+            - $E\cap F=\varnothing$ and $E\cup F=A$.
+            - $E$ and $F$ are both <PreviewLink id="10.1.1">open in $A$</PreviewLink>.
+        </Definition.Substatement.Item>
+        Equivalently, $A$ is disconnected if there exists a subset $E\subseteq A$ such that
+        <Definition.Substatement.Item id="11.1.2">
+            - $E\neq\varnothing$ and $E\neq A$.
+            - $E$ is both open and <PreviewLink id="10.1.2">closed in $A$</PreviewLink>.
+        </Definition.Substatement.Item>
+    </Definition.Substatement>
+</Definition>
+
+<Example id="11.2">
+    <Example.Substatement>
+        <Example.Substatement.Item id="11.2.1">
+            Let $\vec a,\vec b\in\R^n$ with $\vec a\ne\vec b$. Then $A=\{\vec a,\vec b\}$ is <PreviewLink id="11.1">disconnected</PreviewLink>.
+            <Proof>
+                Let
+                $$
+                \delta=\frac12\|\vec a-\vec b\|>0.
+                $$
+                Then $\vec b\notin B_\delta(\vec a)$ and $\vec a\in B_\delta(\vec a)$, so
+                $$
+                B_\delta(\vec a)\cap A=\{\vec a\}.
+                $$
+                In particular, $\{\vec a\}$ is <PreviewLink id="10.1.1">open in $A$</PreviewLink> by <PreviewLink id="10.3">Proposition 10.3</PreviewLink>. Similarly,
+                $$
+                B_\delta(\vec b)\cap A=\{\vec b\},
+                $$
+                so $\{\vec b\}$ is also open in $A$.
+
+                Let $E=\{\vec a\}$ and $F=\{\vec b\}$. Then $E$ and $F$ are non-empty, disjoint, and both open in $A$, and $E\cup F=A$. Hence $A$ is disconnected.
+            </Proof>
+        </Example.Substatement.Item>
+        <Example.Substatement.Item id="11.2.2">
+            $A=[0,1)\cup(1,2]$ is <PreviewLink id="11.1">disconnected</PreviewLink>.
+            <Proof>
+                Let $E=[0,1)$ and $F=(1,2]$. Then $E$ and $F$ are non-empty, disjoint, and
+                $$
+                E\cup F=A.
+                $$
+                Also,
+                $$
+                E=(-1,1)\cap A,
+                \qquad
+                F=(1,3)\cap A.
+                $$
+                Since $(-1,1)$ and $(1,3)$ are <PreviewLink id="10.1.1">open in $\R^n$</PreviewLink>, 
+                both $E$ and $F$ are open in $A$. Hence $A$ is disconnected.
+            </Proof>
+        </Example.Substatement.Item>
+        <Example.Substatement.Item id="11.2.3">
+            $A=\{\vec x\in\R^n\mid \|\vec x\|\ne 1\}$ is <PreviewLink id="11.1">disconnected</PreviewLink>.
+            <Proof>
+                Let
+                $$
+                E=\{\vec x\in\R^n\mid \|\vec x\|\lt 1\},
+                \qquad
+                F=\{\vec x\in\R^n\mid \|\vec x\|\gt 1\}.
+                $$
+                Then $E$ and $F$ are non-empty, disjoint, and $E\cup F=A$. Moreover,
+                $$
+                E=A\cap E,
+                \qquad
+                F=A\cap F,
+                $$
+                and both $E$ and $F$ are <PreviewLink id="10.1.1">open in $\R^n$</PreviewLink>. Hence $E$ and $F$ are open in $A$, so $A$ is disconnected.
+            </Proof>
+        </Example.Substatement.Item>
+        <Example.Substatement.Item id="11.2.4">
+            $A=\Z$ is <PreviewLink id="11.1">disconnected</PreviewLink>.
+            <Proof>
+                Let $E=\{0\}$. By <PreviewLink id="10.7">Example 10.7</PreviewLink>, $E$ is both <PreviewLink id="10.1.1">open</PreviewLink> and <PreviewLink id="10.1.2">closed in $\Z$</PreviewLink>.
+                Also $E\neq\varnothing$ and $E\ne\Z$. Hence $\Z$ is disconnected.
+            </Proof>
+        </Example.Substatement.Item>
+    </Example.Substatement>
+</Example>
+
+<Definition id="11.3" label="Connected">
+    Let $A\subseteq\R^n$. We say that $A$ is connected if $A$ is not <PreviewLink id="11.1">disconnected</PreviewLink>.
+    Equivalently, if $E=\varnothing$ or $F=\varnothing$ whenever $E,F\subseteq A$ satisfy
+    $$
+    E\cap F=\varnothing,
+    \quad
+    E\cup F=A,
+    $$
+    and both $E$ and $F$ are <PreviewLink id="10.1.1">open in $A$</PreviewLink>.
+</Definition>
+
+<Example id="11.4">
+    <Example.Substatement>
+        <Example.Substatement.Item id="11.4.1">
+            $\{\vec x_0\}$ is <PreviewLink id="11.3">connected</PreviewLink>.
+            <Proof>
+                If $E,F\subseteq\{\vec x_0\}$ satisfy $E\cap F=\varnothing$, then either $E=\varnothing$ or $F=\varnothing$, since $\{\vec x_0\}$ has only one element.
+            </Proof>
+        </Example.Substatement.Item>
+        <Example.Substatement.Item id="11.4.2">
+            The intervals
+            $$
+            [a,b],\ [a,b),\ (a,b],\ (a,b),\ [a,\infty),\ (a,\infty),\ (-\infty,b),\ (-\infty,b],\ \R
+            $$
+            are all connected, as a consequence of the completeness axiom.
+            <Proof>
+                Coming eventually.
+            </Proof>
+        </Example.Substatement.Item>
+        <Example.Substatement.Item id="11.4.3">
+            Convex sets in $\R^n$ are connected; this follows from the connectedness of intervals.
+            <Proof>
+                Coming next week.
+            </Proof>
+        </Example.Substatement.Item>
+    </Example.Substatement>
+</Example>
+

@@ -10,6 +10,7 @@ import SectionSeven from './sections/07-interior-closure-ii.mdx';
 import SectionEight from './sections/08-interior-closure-examples-i.mdx';
 import SectionNine from './sections/09-interior-closure-examples-ii.mdx';
 import SectionTen from './sections/10-relative-openness-and-closedness.mdx';
+import SectionEleven from './sections/11-connected-sets.mdx';
 
 export interface SectionMetadata {
   slug: string;
@@ -85,5 +86,11 @@ export const sections: SectionMetadata[] = [
     title: '10. Relative Openness and Closedness',
     sectionNumber: '10',
     component: SectionTen,
+  },
+  {
+    slug: '11-connected-sets',
+    title: '11. Connected Sets',
+    sectionNumber: '11',
+    component: SectionEleven,
   }
 ];
