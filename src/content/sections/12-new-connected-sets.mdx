@@ -1,0 +1,60 @@
+import Lemma from '../../components/Lemma';
+import Proposition from '../../components/Proposition';
+import Problem from '../../components/Problem';
+import Proof from '../../components/Proof';
+import PreviewLink from '../../components/PreviewLink';
+
+<Lemma id="12.1" label="Open subsets inherit relative openness">
+    Let $B\subseteq\R^n$. If $E\subseteq B$ is <PreviewLink id="10.1.1">open in $B$</PreviewLink>, then $E\cap A$ is open in $A$ for every $A\subseteq B$.
+    <Proof>
+        By <PreviewLink id="10.3">Proposition 10.3</PreviewLink>, $E=B\cap G$ for some open set $G\subseteq\R^n$. Therefore,
+        $$
+        E\cap A=B\cap A\cap G=A\cap G,
+        $$
+        since $A\subseteq B$. Another application of Proposition 10.3 shows that $E\cap A$ is open in $A$.
+    </Proof>
+</Lemma>
+
+<Proposition id="12.2" label="Closure of a connected set is connected">
+    Let $A\subseteq\R^n$ be a <PreviewLink id="11.3">connected</PreviewLink> set. Then $\overline A$ is connected.
+    <Proof>
+        Suppose $E,F\subseteq\overline A$ are such that $E\cap F=\emptyset$, $E\cup F=\overline A$ and $E,F$ are <PreviewLink id="10.1.1">open in $\overline A$</PreviewLink>. We want to prove that $E=\emptyset$ or $F=\emptyset$. To begin, by <PreviewLink id="12.1">Lemma 12.1</PreviewLink>, $E\cap A$ and $F\cap A$ are open in $A$. Moreover,
+        $$
+        (E\cap A)\cap(F\cap A)=\emptyset
+        \qquad\text{and}\qquad
+        (E\cap A)\cup(F\cap A)=A.
+        $$
+        By the <PreviewLink id="11.3">connectedness</PreviewLink> of $A$, $E\cap A=\emptyset$ or $F\cap A=\emptyset$. If $E\cap A=\emptyset$, then $F\cap A=A\implies A\subseteq F$. We next prove that in fact $\overline A\subseteq F$ (so that $E=\emptyset$).
+
+        Assume towards a contradiction that $\overline A\not\subseteq F$, in other words, $\overline A\backslash F\neq\emptyset$. Take $\vec x\in\overline A\backslash F$. Then by definition of <PreviewLink id="6.1.2">closure</PreviewLink>,
+        $$
+        \forall\delta>0,\quad B_\delta(\vec x)\cap A\neq\emptyset
+        \underset{\text{since }A\subseteq F}\implies
+        \forall\delta>0,\quad B_\delta(\vec x)\cap F\neq\emptyset.
+        $$
+        On the other hand, since $\vec x\in\overline A\backslash F=E$ and $E$ is open in $\overline A$, there exists $r>0$ such that
+        $$
+        B_r(\vec x)\cap\overline A\subseteq E
+        \implies
+        B_r(\vec x)\cap F\subseteq E\cap F=\emptyset.
+        $$
+        This contradicts what we claimed before, hence $\overline A\subseteq F$ so $E=\overline A\backslash F=\emptyset$. Similarly, if $F\cap A=\emptyset$ then $F=\emptyset$ so indeed $E=\emptyset$ or $F=\emptyset$.
+    </Proof>
+</Proposition>
+
+<Proposition id="12.3" label="Union of connected sets with non-empty intersection is connected">
+    If $A_1,A_2\subseteq\R^n$ are connected and $A_1\cap A_2\ne\varnothing$, then $A=A_1\cup A_2$ is connected.
+    <Proof>
+        Suppose $A=E\cup F$, where $E\cap F=\varnothing$ and $E,F$ are open in $A$. Set
+        $$
+        E_i=E\cap A_i,\qquad F_i=F\cap A_i,\qquad i=1,2.
+        $$
+        By <PreviewLink id="12.1">Lemma 12.1</PreviewLink>, $E_i$ and $F_i$ are open in $A_i$. They are disjoint and satisfy $A_i=E_i\cup F_i$. Since $A_i$ is connected, for each $i$ either $E_i=\varnothing$ or $F_i=\varnothing$.
+
+        Suppose $E_1=\varnothing$. Then $A_1\subseteq F$, so
+        $$
+        F_2\supseteq A_1\cap A_2\ne\varnothing.
+        $$
+        Therefore $E_2=\varnothing$, and hence $E=\varnothing$. If instead $F_1=\varnothing$, the same argument shows that $F=\varnothing$. Thus $A$ is connected.
+    </Proof>
+</Proposition>
