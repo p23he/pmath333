@@ -16,6 +16,7 @@ import A2 from './sections/A2.mdx';
 import SectionThirteen from './sections/13-convex-sets-i.mdx';
 import SectionFourteen from './sections/14-convex-sets-ii.mdx';
 import SectionFifteen from './sections/15-least-upper-bounds.mdx';
+import SectionSixteen from './sections/16-completeness-axiom.mdx';
 
 export interface SectionMetadata {
   slug: string;
@@ -127,5 +128,11 @@ export const sections: SectionMetadata[] = [
     title: '15. Least Upper Bounds',
     sectionNumber: '15',
     component: SectionFifteen,
+  },
+  {
+    slug: '16-completeness-axiom',
+    title: '16. The Completeness Axiom',
+    sectionNumber: '16',
+    component: SectionSixteen,
   }
 ];

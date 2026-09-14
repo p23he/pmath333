@@ -1,0 +1,56 @@
+import Definition from '../../components/Definition';
+import Lemma from '../../components/Lemma';
+import Proof from '../../components/Proof';
+import PreviewLink from '../../components/PreviewLink';
+
+<Definition id="16.1" label="Completeness">
+    Let $E\subseteq\R$ be non-empty and <PreviewLink id="15.1.2">bounded from above</PreviewLink>. Then $E$ has a <PreviewLink id="15.2">least upper bound</PreviewLink>. (Completeness axiom + <PreviewLink id="15.3">Lemma 15.3</PreviewLink> &amp; Remarks after it: If $E\subseteq\R$ is non-empty and bounded above then $\sup E$ exists).
+</Definition>
+
+<Lemma id="16.2">
+    <Lemma.Substatement>
+        <Lemma.Substatement.Item id="16.2.1">
+            Let $A\subseteq B\subseteq\R$. Suppose $B$ is <PreviewLink id="15.1.2">bounded from above</PreviewLink>. Then so is $A$, and $\sup A\leq\sup B$.
+        </Lemma.Substatement.Item>
+        <Lemma.Substatement.Item id="16.2.2">
+            Let $A,B\subseteq\R$ be non-empty and bounded above. Then so is
+            $$
+            A+B=\{a+b\mid a\in A,\ b\in B\}.
+            $$
+            Moreover, $\sup(A+B)=\sup A+\sup B$.
+        </Lemma.Substatement.Item>
+    </Lemma.Substatement>
+    <Proof>
+        <ol>
+            <li>
+                $B$ is bounded above and non-empty $\implies$ $\sup B$ exists. Since $A\subseteq B$, $\sup B$ is an upper bound of $A$. In particular $A$ is bounded above. Since $A$ is also non-empty, $\sup A$ exists. And since $\sup B$ is an upper bound of $A$, we have that $\sup A\leq\sup B$.
+            </li>
+            <li>
+                By assumption and the <PreviewLink id="16.1">completeness axiom</PreviewLink>, $\sup A$ and $\sup B$ exist. Next $\forall a\in A,b\in B$ we have $a\leq\sup A$ and $b\leq\sup B\implies a+b\leq\sup A+\sup B$. Hence $\sup A+\sup B$ is an upper bound of $A+B$. In particular, $A+B$ is bounded above. Since also $A+B\neq\emptyset$, $\sup(A+B)$ exists. Moreover,
+                $$
+                \sup(A+B)\leq\sup A+\sup B
+                $$
+                as the latter is an upper bound of $A+B$.
+
+                Next $\forall\delta>0$, by <PreviewLink id="15.5">Proposition 15.5</PreviewLink>, $\exists a\in A,b\in B$ such that
+                $$
+                \sup A-\frac{\delta}{2}<a\leq\sup A
+                \qquad\text{and}\qquad
+                \sup B-\frac{\delta}{2}<b\leq\sup B.
+                $$
+                $$
+                \implies\sup A+\sup B-\delta<a+b\leq\sup(A+B).
+                $$
+                Suppose towards a contradiction that $\sup(A+B)<\sup A+\sup B$. Then we let
+                $$
+                \delta=\frac{\sup A+\sup B-\sup(A+B)}{2}
+                $$
+                to find $\sup A+\sup B-\delta>\sup(A+B)$, contradicting what we deduced before. Hence
+                $$
+                \sup(A+B)\geq\sup A+\sup B,
+                $$
+                and thus equality is achieved.
+            </li>
+        </ol>
+    </Proof>
+</Lemma>

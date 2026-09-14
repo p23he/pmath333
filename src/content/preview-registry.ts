@@ -814,6 +814,31 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     title: 'Proposition 15.6',
     previewText: 'Let $E\\subseteq\\Z$ and suppose $\\sup E$ exists. Then $\\sup E\\in E$ (in particular, $\\sup E\\in\\Z$).',
   },
+  '16-completeness-axiom#16.1': {
+    slug: '16-completeness-axiom',
+    id: '16.1',
+    label: 'The Completeness Axiom',
+    title: 'The Completeness Axiom',
+    previewText: 'Let $E\\subseteq\\R$ be non-empty and bounded from above. Then $E$ has a least upper bound. (Completeness axiom + Lemma 15.3 &amp; Remarks after it: If $E\\subseteq\\R$ is non-empty and bounded above then $\\sup E$ exists).',
+  },
+  '16-completeness-axiom#16.2': {
+    slug: '16-completeness-axiom',
+    id: '16.2',
+    title: 'Lemma 16.2',
+    previewText: 'Let $A\\subseteq B\\subseteq\\R$. Suppose $B$ is bounded from above. Then so is $A$, and $\\sup A\\leq\\sup B$.\nLet $A,B\\subseteq\\R$ be non-empty and bounded above. Then so is\n$$\nA+B=\\{a+b\\mid a\\in A,\\ b\\in B\\}.\n$$\nMoreover, $\\sup(A+B)=\\sup A+\\sup B$.',
+  },
+  '16-completeness-axiom#16.2.1': {
+    slug: '16-completeness-axiom',
+    id: '16.2.1',
+    title: 'Lemma 16.2.1',
+    previewText: 'Let $A\\subseteq B\\subseteq\\R$. Suppose $B$ is bounded from above. Then so is $A$, and $\\sup A\\leq\\sup B$.',
+  },
+  '16-completeness-axiom#16.2.2': {
+    slug: '16-completeness-axiom',
+    id: '16.2.2',
+    title: 'Lemma 16.2.2',
+    previewText: 'Let $A,B\\subseteq\\R$ be non-empty and bounded above. Then so is\n$$\nA+B=\\{a+b\\mid a\\in A,\\ b\\in B\\}.\n$$\nMoreover, $\\sup(A+B)=\\sup A+\\sup B$.',
+  },
   'A1#A1.2.1': {
     slug: 'A1',
     id: 'A1.2.1',
