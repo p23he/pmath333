@@ -9,6 +9,13 @@ export interface PreviewEntry {
 }
 
 export const previewRegistry: Record<string, PreviewEntry> = {
+  '01-axioms#add-mult-axioms': {
+    slug: '01-axioms',
+    id: 'add-mult-axioms',
+    label: 'Addition',
+    title: 'Addition',
+    previewText: '$x+y=y+x$\n$(x+y)+z=x+(y+z)$\nThere exists a real number $0$ such that $x+0=x$ for all $x\\in\\R$.\nFor every $x\\in\\R$, there exists a real number $-x$ such that $x+(-x)=0$.\n$x\\cdot y=y\\cdot x$\n$(x\\cdot y)\\cdot z=x\\cdot (y\\cdot z)$\nThere exists a real number $1$ such that $x\\cdot 1=x$ for all $x\\in\\R$.\nFor every $x\\in\\R$, $x\\neq 0$, there exists a real number $x^{-1}$ such that $x\\cdot x^{-1}=1$.\n$x\\cdot (y+z)=x\\cdot y+x\\cdot z$',
+  },
   '01-axioms#a1': {
     slug: '01-axioms',
     id: 'a1',
@@ -72,6 +79,13 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     title: 'Distributivity',
     previewText: '$x\\cdot (y+z)=x\\cdot y+x\\cdot z$',
   },
+  '01-axioms#order-axioms': {
+    slug: '01-axioms',
+    id: 'order-axioms',
+    label: 'Order',
+    title: 'Order',
+    previewText: 'For any $x, y\\in\\R$, exactly one of the following is true: $x\\lt y$, $x=y$, or $x\\gt y$.\nIf $x\\lt y$ and $y\\lt z$, then $x\\lt z$.\nIf $x\\lt y$, then $x+z\\lt y+z$ for all $z\\in\\R$.\nIf $x\\lt y$ and $z\\gt 0$, then $x\\cdot z\\lt y\\cdot z$.',
+  },
   '01-axioms#o1': {
     slug: '01-axioms',
     id: 'o1',
@@ -131,6 +145,13 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     title: 'Example 1.2',
     previewText: '$x\\cdot y=0$ if and only if $x=0$ or $y=0$.',
   },
+  '02-Rn#2.1': {
+    slug: '02-Rn',
+    id: '2.1',
+    label: 'The n-dimensional Euclidean Space',
+    title: 'The n-dimensional Euclidean Space',
+    previewText: '$\n\\R^n = \\{\\vec x = (x_1, x_2, \\ldots, x_n) \\mid x_i \\in \\R \\text{ for } i=1,2,\\ldots,n\\}.\n$',
+  },
   '02-Rn#2.1.1': {
     slug: '02-Rn',
     id: '2.1.1',
@@ -153,7 +174,7 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     slug: '02-Rn',
     id: '2.2',
     title: 'Lemma 2.2',
-    previewText: 'The following properties of the inner product are easy to check:',
+    previewText: 'The following properties of the inner product are easy to check:\n$(\\alpha\\vec x +\\beta\\vec y)\\cdot \\vec x=\\alpha(\\vec x\\cdot \\vec x)+\\beta(\\vec y\\cdot \\vec x)$.\n$\\vec x\\cdot \\vec y=\\vec y\\cdot \\vec x$.\n$\\vec x\\cdot \\vec x\\ge 0$ and $\\vec x\\cdot \\vec x=0$ if and only if $\\vec x=\\vec 0=(0,0,\\ldots,0)$.',
   },
   '02-Rn#2.2.1': {
     slug: '02-Rn',
@@ -190,7 +211,7 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     slug: '02-Rn',
     id: '2.5',
     title: 'Lemma 2.5',
-    previewText: '$\\forall \\vec x\\in \\R^n,\\alpha\\in\\R$, we have',
+    previewText: '$\\forall \\vec x\\in \\R^n,\\alpha\\in\\R$, we have\n$\\|\\alpha\\vec x\\|=|\\alpha|\\|\\vec x\\|$.\n$\\|\\vec x\\|\\geq 0$ with equality if and only if $\\vec x=\\vec 0$.',
   },
   '02-Rn#2.5.1': {
     slug: '02-Rn',
@@ -243,6 +264,12 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     title: 'Remark notes-on-cs-proof',
     previewText: '- It\'s easier to analyze the equality case in this proof (A1Q3)\n- This proof generalizes to other "inner products"\n- The proof last time generalizes in a different direction (Holder\'s Inequality)',
   },
+  '04-open-and-closed-set#4.1': {
+    slug: '04-open-and-closed-set',
+    id: '4.1',
+    title: 'Definition 4.1',
+    previewText: 'A subset $E$ of $\\R^n$ is said to be open if\n$$\n\\forall \\vec x_0\\in E, \\exists\\delta>0 \\ \\text{s.t.} \\ B_\\delta(\\vec x_0)\\subseteq E.\n$$\nA subset $E$ of $\\R^n$ is said to be closed if $\\R^n\\backslash E$ is open.',
+  },
   '04-open-and-closed-set#4.1.1': {
     slug: '04-open-and-closed-set',
     id: '4.1.1',
@@ -256,6 +283,12 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     label: 'Closedness',
     title: 'Closedness',
     previewText: 'A subset $E$ of $\\R^n$ is said to be closed if $\\R^n\\backslash E$ is open.',
+  },
+  '04-open-and-closed-set#4.2': {
+    slug: '04-open-and-closed-set',
+    id: '4.2',
+    title: 'Example 4.2',
+    previewText: '$\\R^n$ and $\\varnothing$ are both open.\nHence, both are closed\nas $\\R^n\\backslash\\R^n=\\varnothing$ and $\\R^n\\backslash\\varnothing=\\R^n$.\n$\\forall \\vec a\\in\\R^n, \\{\\vec a\\}$ is closed.',
   },
   '04-open-and-closed-set#4.2.1': {
     slug: '04-open-and-closed-set',
@@ -298,6 +331,12 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     id: '4.3',
     title: 'Remark 4.3',
     previewText: 'Closed does not imply not open and open does not imply not closed.',
+  },
+  '05-new-open-sets#5.1': {
+    slug: '05-new-open-sets',
+    id: '5.1',
+    title: 'Proposition 5.1',
+    previewText: 'The union of an arbitrary collection of open sets in $\\R^n$ is open.',
   },
   '05-new-open-sets#5.1.1': {
     slug: '05-new-open-sets',
@@ -366,7 +405,7 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     slug: '06-interior-closure-i',
     id: '6.3',
     title: 'Proposition 6.3',
-    previewText: 'Let $E\\subseteq\\R^n$.',
+    previewText: 'Let $E\\subseteq\\R^n$.\nThe interior is the union of all open\nsubsets of $E: E^o=\\cup\\{A\\subseteq E\\ | \\ A$ is open$\\}$.',
   },
   '06-interior-closure-i#6.3.1': {
     slug: '06-interior-closure-i',
@@ -396,7 +435,7 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     slug: '07-interior-closure-ii',
     id: '7.1',
     title: 'Proposition 7.1',
-    previewText: 'Let $E\\subseteq\\R^n$.',
+    previewText: 'Let $E\\subseteq\\R^n$.\nThe closure is the smallest closed\ncontaining $E$. I.e., $\\overline E=\\cap\\{A\\subseteq\\R^n\\ | \\ E\\subseteq A$ and $A$ is closed$\\}$.',
   },
   '07-interior-closure-ii#7.1.1': {
     slug: '07-interior-closure-ii',
@@ -415,6 +454,18 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     id: '7.1.3',
     title: 'Proposition 7.1.3',
     previewText: '$E$ is closed if and only if $E=\\overline E$.',
+  },
+  '07-interior-closure-ii#7.2': {
+    slug: '07-interior-closure-ii',
+    id: '7.2',
+    title: 'Remark 7.2',
+    previewText: 'use later.\nRecall that $\\partial E=\\overline E\\backslash E=\\overline E\\cap(\\R^n\\backslash E^o)$. By Proposition 7.1.3\nand Proposition 6.3.2 respectively, $\\overline E$ and $\\R^n\\backslash E^o$ are closed.\nHence, $\\partial E$ is closed by Corollary 5.2.1.',
+  },
+  '07-interior-closure-ii#7.2.1': {
+    slug: '07-interior-closure-ii',
+    id: '7.2.1',
+    title: 'Remark 7.2.1',
+    previewText: 'use later.',
   },
   '07-interior-closure-ii#7.2.2': {
     slug: '07-interior-closure-ii',
@@ -478,6 +529,12 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     title: 'Relative Closedness',
     previewText: '$E$ is closed relative to $A$, or closed in $A$, if\n$A\\setminus E$ is open relative to $A$.',
   },
+  '10-relative-openness-and-closedness#10.2': {
+    slug: '10-relative-openness-and-closedness',
+    id: '10.2',
+    title: 'Remark 10.2',
+    previewText: 'Unless otherwise stated, "$E$ is open" and "$E$ is closed" means open and closed relative to $\\R^n$.',
+  },
   '10-relative-openness-and-closedness#10.2.2': {
     slug: '10-relative-openness-and-closedness',
     id: '10.2.2',
@@ -519,7 +576,7 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     id: '11.1',
     label: 'Disconnected',
     title: 'Disconnected',
-    previewText: 'Let $A\\subseteq\\R^n$. We say that $A$ is disconnected if there exist subsets $E,F\\subseteq A$ such that',
+    previewText: 'Let $A\\subseteq\\R^n$. We say that $A$ is disconnected if there exist subsets $E,F\\subseteq A$ such that\n- $E$ and $F$ are both non-empty.\n- $E\\cap F=\\varnothing$ and $E\\cup F=A$.\n- $E$ and $F$ are both open in $A$.\nEquivalently, $A$ is disconnected if there exists a subset $E\\subseteq A$ such that\n- $E\\neq\\varnothing$ and $E\\neq A$.\n- $E$ is both open and closed in $A$.',
   },
   '11-connected-sets#11.1.1': {
     slug: '11-connected-sets',
@@ -532,6 +589,12 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     id: '11.1.2',
     title: 'Definition 11.1.2',
     previewText: '- $E\\neq\\varnothing$ and $E\\neq A$.\n- $E$ is both open and closed in $A$.',
+  },
+  '11-connected-sets#11.2': {
+    slug: '11-connected-sets',
+    id: '11.2',
+    title: 'Example 11.2',
+    previewText: 'Let $\\vec a,\\vec b\\in\\R^n$ with $\\vec a\\ne\\vec b$. Then $A=\\{\\vec a,\\vec b\\}$ is disconnected.',
   },
   '11-connected-sets#11.2.1': {
     slug: '11-connected-sets',
@@ -564,6 +627,12 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     title: 'Connected',
     previewText: 'Let $A\\subseteq\\R^n$. We say that $A$ is connected if $A$ is not disconnected.\nEquivalently, if $E=\\varnothing$ or $F=\\varnothing$ whenever $E,F\\subseteq A$ satisfy\n$$\nE\\cap F=\\varnothing,\n\\quad\nE\\cup F=A,\n$$\nand both $E$ and $F$ are open in $A$.',
   },
+  '11-connected-sets#11.4': {
+    slug: '11-connected-sets',
+    id: '11.4',
+    title: 'Example 11.4',
+    previewText: '$\\{\\vec x_0\\}$ is connected.',
+  },
   '11-connected-sets#11.4.1': {
     slug: '11-connected-sets',
     id: '11.4.1',
@@ -594,7 +663,7 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     id: '12.2',
     label: 'Closure of a connected set is connected',
     title: 'Closure of a connected set is connected',
-    previewText: 'Let $A\\subseteq\\R^n$ be connected. Then $\\overline A$ is connected.',
+    previewText: 'Let $A\\subseteq\\R^n$ be a connected set. Then $\\overline A$ is connected.',
   },
   '12-new-connected-sets#12.3': {
     slug: '12-new-connected-sets',
@@ -626,5 +695,29 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     id: 'A1.5.2',
     title: 'Problem A1.5.2',
     previewText: '(6 points) Prove that $A_1\\times A_2$ is closed\nin $\\R^2$ if $A_1$ and $A_2$ are closed in $\\R$ (i.e. Cartesian products of sets closed in $\\R$ are closed in $\\R^2$).',
+  },
+  'A2#A2.2.1': {
+    slug: 'A2',
+    id: 'A2.2.1',
+    title: 'Problem A2.2.1',
+    previewText: 'Prove that $A^o\\cup B^o\\subseteq(A\\cup B)^o$ and that $A^o\\cap B^o=(A\\cap B)^o$.',
+  },
+  'A2#A2.2.2': {
+    slug: 'A2',
+    id: 'A2.2.2',
+    title: 'Problem A2.2.2',
+    previewText: 'Let $n=1$ and find, with proof, examples of $A,B$ such that $A^o\\cup B^o\\ne(A\\cup B)^o$.',
+  },
+  'A2#A2.3.1': {
+    slug: 'A2',
+    id: 'A2.3.1',
+    title: 'Problem A2.3.1',
+    previewText: 'Prove that $\\{\\vec a_1,\\dots,\\vec a_k\\}$ is disconnected, for all $k\\in\\N$ larger than 1 and distinct elements $\\vec a_1,\\dots,\\vec a_k\\in\\R^n$ (i.e., finite sets are always disconnected).',
+  },
+  'A2#A2.3.2': {
+    slug: 'A2',
+    id: 'A2.3.2',
+    title: 'Problem A2.3.2',
+    previewText: 'Prove that $A=\\{\\vec x\\in\\R^n\\mid |x_1|=1\\}$ is disconnected.',
   },
 };

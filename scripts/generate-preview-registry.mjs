@@ -90,12 +90,13 @@ async function buildEntries() {
           continue;
         }
 
-        // If a new JSX-like tag starts on its own line, stop collecting
-        // content for this statement (this includes closing tags and
-        // subsequent siblings). This preserves substatement item bodies
-        // which are usually plain text or math lines.
+        // Nested substatement containers are part of the preview. Proofs and
+        // closing tags mark the end of the preview content.
         if (!inMathBlock && trimmed.startsWith('<')) {
-          break;
+          if (trimmed === `</${tagName}>` || /^<(Proof|[A-Za-z]+WithSubresults)\b/.test(trimmed)) {
+            break;
+          }
+          continue;
         }
 
         // If we're collecting a math block, keep going until we find the

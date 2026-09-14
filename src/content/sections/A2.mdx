@@ -1,0 +1,144 @@
+import Problem from '../../components/Problem';
+import Proof from '../../components/Proof';
+import PreviewLink from '../../components/PreviewLink';
+
+<Problem id="A2.1">
+    (10 points) Define
+    $$
+    E=\{\vec x\in\R^2\mid \|\vec x\|\lt 1,\ x_2>0\}.
+    $$
+    Find, with proof, the <PreviewLink id="6.1.1">interior</PreviewLink>, <PreviewLink id="6.1.2">closure</PreviewLink>, and <PreviewLink id="6.1.3">boundary</PreviewLink> of $E$.
+    <Proof>
+        Note that
+        $$
+        E=B_1(0)\cap\{\vec x\in\R^2\mid x_2>0\}=B_1(0)\cap(\R\times(0,\infty))
+        $$
+        (imagine the top half of the unit disk).
+        Since <PreviewLink id="4.2.1">$\R$ and $(0,\infty)$ are open</PreviewLink>, their <PreviewLink id="A1.5.1">Cartesian product is open</PreviewLink>.
+        Hence $E$ is open and $E^o=E$ by <PreviewLink id="6.3.3">Proposition 6.3.3</PreviewLink>.
+
+        Consider the set $C=\{\vec x\in\R^n\ | \ \|\vec x\|\leq 1,x_2\geq 0\}.$ If $\vec x\in\overline E$, then $B_\delta(\vec x)\cap E\neq\emptyset$ for any $\delta>0$. 
+        If it were the case that $\|\vec x\|>1$, then we can choose $\delta=\frac{\|\vec x-1\|}{2}$
+        which forces the intersection to be empty. Likewise, if it were the case that $x_2\lt 0$, 
+        then we can choose $\delta=\frac{-x_2}{2}$, also forcing the intersection to be empty. 
+        So it must be the case that $\vec x\in C\implies \overline E\subseteq C$.
+
+        Now assume that $\vec x\in C$ instead i.e. $\|\vec x\|\leq 1$ and $x_2\geq 0$.
+        - If $x_2>0$ and $\|\vec x\|\lt 1$ then $\vec x\in E\subseteq\overline E$
+        - If $x_2=0$ and $\|\vec x\|\lt 1$, then for any $\delta>0$ take $\vec y=(x_1, \delta/2)\in E$ and $\vec y\in B_\delta(\vec x)$
+        - If $\|\vec x\|=1$ and $x_2\geq 0$, then for any $\delta>0$ take $\vec y=(1-\frac{\delta}{2})\vec x$, same as the previous point.
+        
+        So $C\subseteq \overline E$ as well and so we have $\overline E=C$.
+
+        $\partial E=\overline E\backslash E^o=\{\vec x\in \R^n\ | \ \|\vec x\|=1,x_2\geq 0 \text{ OR } \|\vec x\|\leq 1, x_2=0\}$.
+    </Proof>
+</Problem>
+
+<Problem id="A2.2">
+    (12 points) Let $A$ and $B$ be two subsets of $\R^n$.
+    <Problem.Substatement>
+        <Problem.Substatement.Item id="A2.2.1">
+            Prove that $A^o\cup B^o\subseteq(A\cup B)^o$ and that $A^o\cap B^o=(A\cap B)^o$.
+            <Proof>
+                Note that $A^o\subseteq A\subseteq A\cup B$ and $B^o\subseteq B\subseteq A\cup B$. By <PreviewLink id="6.3.1">Proposition 6.3.1</PreviewLink>, $(A\cup B)^o$ is the union of all the <PreviewLink id="4.1.1">open</PreviewLink> of $A\cup B$. Furthermore $A^o$ and $B^o$ are open so $A^o\cup B^o$ is open. Hence $A^o\cup B^o\subseteq(A\cup B)^o$.
+
+                As noted before, $A^o\subseteq A$ and $B^o\subseteq B$, so it must be that $A^o\cap B^o\subseteq A\cap B$. Since <PreviewLink id="5.1.2">the intersection of open sets is open</PreviewLink>, we have that $A^o\cap B^o$ is open.
+                Furthermore, <PreviewLink id="6.3.1">$(A\cap B)^o$ is the union of all open subsets of $A\cap B$</PreviewLink>, so therefore $A^o\cap B^o\subseteq(A\cap B)^o$.
+
+                Note that $(A\cap B)^o\subseteq A\cap B\subseteq A$. Since $A^o$ contains all open subsets of $A$, and we know that $(A\cap B)^o$ is open, we conclude that $(A\cap B)^o\subseteq A^o$. Likewise with $B$, we can conclude that $(A\cap B)^o\subseteq B^o$. Thus it must be the case that $(A\cap B)^o\subseteq A^o\cap B^o$.
+
+                Since both sets are subsets of each other, we conclude that $A^o\cap B^o=(A\cap B)^o$.
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="A2.2.2">
+            Let $n=1$ and find, with proof, examples of $A,B$ such that $A^o\cup B^o\ne(A\cup B)^o$.
+            <Proof>
+                Let $A=[-1,0]$ and $B=[0,1]$. Note that $A=\{-1\}\cup\{0\}\cup B_1(-1/2)$.
+                Since <PreviewLink id="4.2.2">$\{-1\}$ and $\{0\}$ are closed</PreviewLink> and <PreviewLink id="4.2.3">$B_1(-1/2)$ is open</PreviewLink>, we have that $A^o=B_1(-1/2)=(-1,0)$. Similarly, $B^o=(0,1)$ and $[-1,1]^o=(-1,1)$.
+                $$
+                \begin{aligned}
+                    A^o\cup B^o&=A\cup B\\
+                    &=[-1,0]^o\cup[0,1]^o\\
+                    &=(-1,0)\cup(0,1)\\
+                    &=(-1,1)\backslash\{0\}
+                \end{aligned}
+                $$
+                but
+                $$
+                \begin{aligned}
+                    (A\cup B)^o&=([-1,0]\cup[0,1])^o\\
+                    &=[-1,1]^o\\
+                    &=(-1,1).
+                \end{aligned}
+                $$
+                Thus we have a counter example.
+            </Proof>
+        </Problem.Substatement.Item>
+    </Problem.Substatement>
+</Problem>
+
+<Problem id="A2.3">
+    (8 points)
+    <Problem.Substatement>
+        <Problem.Substatement.Item id="A2.3.1">
+            Prove that $\{\vec a_1,\dots,\vec a_k\}$ is <PreviewLink id="11.1">disconnected</PreviewLink>, for all $k\in\N$ larger than 1 and distinct elements $\vec a_1,\dots,\vec a_k\in\R^n$ (i.e., finite sets are always disconnected).
+            <Proof>
+                Proceed by induction. The base case is for $k=2$, in which $\{\vec a_1,\vec a_2\}$ being disconnected was proven in <PreviewLink id="11.2.1">Example 11.2.1</PreviewLink>. Now assume $\{\vec a_1,\dots,\vec a_k\}$ is disconnected. The proof concludes when we have shown that $A=\{\vec a_1,\dots,\vec a_{k+1}\}$ is also disconnected. Let
+                $$
+                \delta=\frac{1}{2}\min_{1\leq i\leq k}\|\vec a_{k+1}-\vec a_i\|.
+                $$
+                Then $\vec a_i\notin B_\delta(\vec a_{k+1})$ and $\vec a_{k+1}\in B_\delta(\vec a_{k+1})$. This implies
+                $$
+                B_\delta(\vec a_{k+1})\cap A=\{\vec a_{k+1}\}.
+                $$
+                In particular, $\{\vec a_{k+1}\}$ is <PreviewLink id="10.1.1">open in $A$</PreviewLink>. By our inductive assumption, $\{\vec a_1,\dots,\vec a_k\}$ is disconnected, and thus is a union of two sets open in $A$. Since the union of open sets in $A$ is also open in $A$ (indeed $(A\cap G_1)\cup(A\cap G_2)=A\cap(G_1\cup G_2)$ for some open sets $G_1,G_2$), we conclude that $\{\vec a_1,\dots,\vec a_k\}$ is also open in $A$.
+
+                So, let $E=\{\vec a_{k+1}\}$ and $F=\{\vec a_1,\dots,\vec a_k\}$. Then $E,F\ne\emptyset$, $E\cap F=\emptyset$ and $E,F$ are both open in $A$. Hence $A$ is disconnected.
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="A2.3.2">
+            Prove that $A=\{\vec x\in\R^n\mid |x_1|=1\}$ is <PreviewLink id="11.1">disconnected</PreviewLink>.
+            <Proof>
+                Let $E=\{1\}\times\R^{n-1}$ and $F=\{-1\}\times\R^{n-1}$. Then $E,F\ne\emptyset$, $E\cap F=\emptyset$, and $E\cup F=A$. Now,
+                $$
+                E=A\cap\{\vec x\in\R^n\mid x_1>0\},
+                $$
+                and $\{\vec x\in\R^n\mid x_1>0\}=(0,\infty)\times\R^{n-1}$. Since $(0,\infty)$ and $\R^{n-1}$ are open sets, <PreviewLink id="A1.5.1">so is their Cartesian product</PreviewLink>. Thus $E$ is <PreviewLink id="10.1.1">open in $A$</PreviewLink>. By similar logic, $F=A\cap\{\vec x\in\R^n\mid x_1\lt 0\}$ is also open in $A$. Thus $A$ is disconnected.
+            </Proof>
+        </Problem.Substatement.Item>
+    </Problem.Substatement>
+</Problem>
+
+<Problem id="A2.4">
+    (10 points) Let $E\subseteq\R^n$ be <PreviewLink id="11.3">connected</PreviewLink> and suppose $E\subseteq A\subseteq\overline E$. Prove that $A$ is connected.
+    <Proof>
+        It was shown in <PreviewLink id="12.2">Proposition 12.2</PreviewLink>, that closures of connected sets are connected (i.e. $\overline E$). Now suppose for the sake of contradiction that $A$ is <PreviewLink id="11.1">disconnected</PreviewLink>. Then there exists non-empty sets $X,Y\subseteq A$ <PreviewLink id="10.1.1">open in $A$</PreviewLink> such that $X\cap Y=\emptyset$ and $X\cup Y=A$. By <PreviewLink id="12.1">Lemma 12.1</PreviewLink>, $X\cap E$ and $Y\cap E$ are open in $E$. Moreover, $(X\cap E)\cap(Y\cap E)=\emptyset$ and $(X\cap E)\cup(Y\cap E)=E$, but $E$ is connected, so one of $X\cap E=\emptyset$ or $Y\cap E=\emptyset$ must be true.
+
+        Assume $X\cap E=\emptyset$. Since $E\subseteq X\cup Y$, we get
+        $$
+        E\subseteq Y\implies\overline E\subseteq\overline Y\implies A\subseteq\overline Y\implies X\subseteq\overline Y.
+        $$
+        Note that since $X\cap Y=\emptyset$, we can write $Y=A\backslash X$. Since $X$ is open in $A$, by definition $Y$ is closed in $A$ - and equivalently <PreviewLink id="10.4">$Y=A\cap F$ for some closed set $F$</PreviewLink>. This directly shows $Y\subseteq F$, and by properties of the <PreviewLink id="7.1.1">closure</PreviewLink>, $\overline Y\subseteq F$. Subsequently,
+        $$
+        A\cap\overline Y\subseteq A\cap F=Y.
+        $$
+        It is obvious that $Y\subseteq A\cap\overline Y$ since $Y\subseteq A$ and $Y\subseteq\overline Y$, and so actually $A\cap\overline Y=Y$.
+
+        Since $X\subseteq A\subseteq\overline Y$, then $X\subseteq A\cap\overline Y=Y$, and finally since $X\cap Y=\emptyset$, we must have $X=\emptyset$. Likewise if we assumed $Y\cap E=\emptyset$ then we would similarly get that $Y=\emptyset$, contradicting our hypothesis that $A$ is disconnected.
+    </Proof>
+</Problem>
+
+<Problem id="A2.5">
+    (10 points) Let $E$ be a subset of $\R^n$ and suppose $\vec x\in E$. Define
+    $$
+    C_{\vec x}=\bigcup\{A\subseteq E\mid A\text{ is connected and contains }\vec x\}.
+    $$
+    Prove that $C_{\vec x}$ is <PreviewLink id="11.3">connected</PreviewLink>. (I.e., the union of all connected sets that share a point is connected).
+    <Proof>
+        For the sake of contradiction assume $C_{\vec x}$ is <PreviewLink id="11.1">disconnected</PreviewLink>. Then there exists non-empty sets $X,Y\subseteq C_{\vec x}$ such that $X,Y$ are <PreviewLink id="10.1.1">open in $C_{\vec x}$</PreviewLink>, $X\cap Y=\emptyset$ and $X\cup Y=C_{\vec x}$. We will show that one of these sets must be empty. Let $A\subseteq C_{\vec x}$ be one of the sets that is a part of the union that makes up $C_{\vec x}$. By <PreviewLink id="12.1">Lemma 12.1</PreviewLink>, $X\cap A$ and $Y\cap A$ are open in $A$. Moreover, $(X\cap A)\cap(Y\cap A)=\emptyset$ and $(X\cap A)\cup(Y\cap A)=A$.
+
+        By connectedness of $A$, either $X\cap A=\emptyset$ or $Y\cap A=\emptyset$. Now by definition of $A$, $\vec x\in A$ and so either $\vec x\in X\cap A$ or $\vec x\in Y\cap A$. Without loss of generality, if it is the former then it immediately follows that $\vec x\in X$ (meaning $A\subseteq X$) and $Y\cap A=\emptyset$. This applies to any $A$ that makes up a part of $C_{\vec x}$, so we get $C_{\vec x}\subseteq X$.
+
+        We have shown that $C_{\vec x}=X$ - but since $X\cup Y=C_{\vec x}$ and $X\cap Y=\emptyset$ it must be that $Y=\emptyset$, which is our desired contradiction.
+    </Proof>
+</Problem>

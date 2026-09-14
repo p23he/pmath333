@@ -12,6 +12,7 @@ import SectionNine from './sections/09-interior-closure-examples-ii.mdx';
 import SectionTen from './sections/10-relative-openness-and-closedness.mdx';
 import SectionEleven from './sections/11-connected-sets.mdx';
 import SectionTwelve from './sections/12-new-connected-sets.mdx';
+import A2 from './sections/A2.mdx';
 
 export interface SectionMetadata {
   slug: string;
@@ -99,5 +100,11 @@ export const sections: SectionMetadata[] = [
     title: '12. New Connected Sets From Old Ones',
     sectionNumber: '12',
     component: SectionTwelve,
+  },
+  {
+    slug: 'A2',
+    title: 'Assignment 2',
+    sectionNumber: 'A2',
+    component: A2,
   }
 ];
