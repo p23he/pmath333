@@ -105,8 +105,13 @@ export default function PreviewLink({ number, id, label, href, children, classNa
 
     let url: URL;
 
+    if (!targetHref) {
+      setPreview(null);
+      return;
+    }
+
     try {
-      url = new URL(targetHref, window.location.href);
+      url = new URL(String(targetHref), window.location.href);
     } catch {
       setPreview(null);
       return;
@@ -122,8 +127,14 @@ export default function PreviewLink({ number, id, label, href, children, classNa
     if (samePage) {
       const targetElement = document.getElementById(targetId);
       if (targetElement) {
-        const headingElement = targetElement.querySelector('.note-heading, .substatement-heading');
-        const contentElement = targetElement.querySelector('.note-content, .substatement-content');
+        const directHeading = targetElement.firstElementChild;
+        const headingElement = directHeading?.classList.contains('note-heading') || directHeading?.classList.contains('substatement-heading')
+          ? directHeading
+          : targetElement.querySelector(':scope > .note-heading, :scope > .substatement-heading');
+        const directContent = targetElement.children[1];
+        const contentElement = directContent?.classList.contains('note-content') || directContent?.classList.contains('substatement-content')
+          ? directContent
+          : targetElement.querySelector(':scope > .note-content, :scope > .substatement-content');
 
         let title = headingElement?.textContent?.trim() ?? '';
         if (targetElement.classList.contains('substatement-item')) {
@@ -131,8 +142,10 @@ export default function PreviewLink({ number, id, label, href, children, classNa
           const parentHeading = parentNote?.firstElementChild?.classList.contains('note-heading')
             ? parentNote.firstElementChild.textContent?.trim()
             : undefined;
-          const statementType = parentHeading?.replace(/\s+\d+(?:\.\d+)*:?$/, '').trim();
+          const statementType = parentHeading?.match(/^(Definition|Example|Lemma|Proposition|Theorem|Remark|Axiom)\b/)?.[1];
           title = `${statementType || 'Statement'} ${targetId}`;
+        } else {
+          title = title.replace(/\s+(?:Definition|Example|Lemma|Proposition|Theorem|Remark|Axiom)\s+\d+(?:\.\d+)+:?$/, '');
         }
         let bodyHtml = '';
 
@@ -140,6 +153,7 @@ export default function PreviewLink({ number, id, label, href, children, classNa
           const clonedContent = contentElement.cloneNode(true) as HTMLElement;
           const proofBlock = clonedContent.querySelector('.proof');
           if (proofBlock) proofBlock.remove();
+          clonedContent.querySelectorAll('.substatement-heading').forEach((heading) => heading.remove());
           bodyHtml = clonedContent.innerHTML.trim();
         }
 

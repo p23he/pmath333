@@ -1,0 +1,83 @@
+import Definition from '../../components/Definition';
+import Lemma from '../../components/Lemma';
+import Remark from '../../components/Remark';
+import Example from '../../components/Example';
+import Proposition from '../../components/Proposition';
+import Proof from '../../components/Proof';
+import PreviewLink from '../../components/PreviewLink';
+
+<Definition id="15.1" label="Upper bounds and bounded above">
+    Let $E\subseteq\R$.
+    <Definition.Substatement>
+        <Definition.Substatement.Item id="15.1.1">
+            We say that $a\in\R$ is an upper bound of $E$ if $x\leq a$ for all $x\in E$.
+        </Definition.Substatement.Item>
+        <Definition.Substatement.Item id="15.1.2">
+            $E$ is said to be bounded from above if it has an upper bound.
+        </Definition.Substatement.Item>
+    </Definition.Substatement>
+</Definition>
+
+<Definition id="15.2" label="Least upper bound">
+    Let $E\subseteq\R$. We say that $a\in\R$ is a least upper bound of $E$ if
+    <Definition.Substatement>
+        <Definition.Substatement.Item id="15.2.1">
+            $a$ is an <PreviewLink id="15.1.1">upper bound</PreviewLink> of $E$.
+        </Definition.Substatement.Item>
+        <Definition.Substatement.Item id="15.2.2">
+            $a\leq b$ for all upper bounds $b$ of $E$. (Equivalently, if $b\lt a$ then $b$ is not an upper bound of $E$.)
+        </Definition.Substatement.Item>
+    </Definition.Substatement>
+</Definition>
+
+<Lemma id="15.3">
+    Let $E\subseteq\R$. $E$ can only have at most one least upper bound.
+    <Proof>
+        Suppose $a,a'$ are both least upper bounds of $E$. Then $a\leq a'$ by definition. Similarly, $a'\leq a\implies a=a'$.
+    </Proof>
+</Lemma>
+
+<Remark id="15.3b" label="Supremum notation" numbered={false}>
+    By <PreviewLink id="15.3">Lemma 15.3</PreviewLink>, if $E$ has a least upper bound, it is actually "the" least upper bound, and we denote it by $\sup E$ (supremum of $E$).
+</Remark>
+
+<Example id="15.4" number="15.4">
+    <Example.Substatement>
+        <Example.Substatement.Item id="15.4.1">
+            $E=\{a_1,\dots,a_n\}$ finite subset of $\R$. Then
+            $\sup E=\max(a_1,\dots,a_n).$
+        </Example.Substatement.Item>
+        <Example.Substatement.Item id="15.4.2">
+            $E=[0,1]$. Then $\sup E=1$. For all $x\in[0,1]$ we have $x\leq1$ so $1$ is an upper bound. If $a$ is an upper bound of $E$ then $1\leq a$ since $1\in E$.
+        </Example.Substatement.Item>
+        <Example.Substatement.Item id="15.4.3">
+            $E=(0,1)$. Then $\sup E=1$. For all $x\in[0,1]$ we have $x\lt 1$ so $1$ is an upper bound. If $0\lt a\lt 1$ then $\frac{1+a}{2}\in E$ and $\frac{1+a}{2}\gt a$ so $a$ is not an upper bound. From this we deduce that $a$ is not an upper bound if $a\lt 1$.
+        </Example.Substatement.Item>
+    </Example.Substatement>
+</Example>
+
+<Proposition id="15.5">
+    Let $E\subseteq\R$ and suppose <PreviewLink id="15.2">$\sup E$ exists</PreviewLink>. Then for all $\delta>0$, there exists $x\in E$ such that
+    $$
+    \sup E-\delta\lt x\leq\sup E.
+    $$
+    (In particular, $\sup E\in\overline E$.)
+    <Proof>
+        Given $\delta\gt 0$, $\sup E-\delta\lt \sup E$ so $\sup E-\delta$ is not an <PreviewLink id="15.1.1">upper bound</PreviewLink> of $E$ $\implies$ there exists $x\in E$ such that $\sup E-\delta\lt x$. Since $\sup E$ is an upper bound of $E$, we also have $x\leq\sup E$.
+    </Proof>
+</Proposition>
+
+<Proposition id="15.6">
+    Let $E\subseteq\Z$ and suppose <PreviewLink id="15.2">$\sup E$ exists</PreviewLink>. Then $\sup E\in E$ (in particular, $\sup E\in\Z$).
+    <Proof>
+        Let $\alpha=\sup E$. By <PreviewLink id="15.5">Proposition 15.5</PreviewLink>, setting $\delta=1$, there exists $x\in E$ such that
+        $$
+        \alpha-1\lt x\leq\alpha.
+        $$
+        If $x\lt\alpha$, by Proposition 15.6 again, with $\delta=\alpha-x$, there exists $y\in E$ such that $x\lt y\leq\alpha$. From
+        $$
+            \alpha-1\lt x\lt y\leq\alpha
+        $$
+        we deduce that $0\lt y-x\lt1$, which is a contradiction since $x,y\in\Z$. Hence we must have $x=\alpha$ and in particular, $\alpha\in E$.
+    </Proof>
+</Proposition>

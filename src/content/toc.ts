@@ -15,6 +15,7 @@ import SectionTwelve from './sections/12-new-connected-sets.mdx';
 import A2 from './sections/A2.mdx';
 import SectionThirteen from './sections/13-convex-sets-i.mdx';
 import SectionFourteen from './sections/14-convex-sets-ii.mdx';
+import SectionFifteen from './sections/15-least-upper-bounds.mdx';
 
 export interface SectionMetadata {
   slug: string;
@@ -120,5 +121,11 @@ export const sections: SectionMetadata[] = [
     title: '14. Convex Sets (II)',
     sectionNumber: '14',
     component: SectionFourteen,
+  },
+  {
+    slug: '15-least-upper-bounds',
+    title: '15. Least Upper Bounds',
+    sectionNumber: '15',
+    component: SectionFifteen,
   }
 ];

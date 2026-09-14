@@ -1,7 +1,7 @@
 import { useContext } from 'react';
 import Statement from './Statement';
 import { ParentStatementNumberContext } from './Statement';
-import { useStatementNumbering } from './StatementNumbering';
+import { StatementNumberingGroup, useStatementNumbering } from './StatementNumbering';
 import type { ReactNode } from 'react';
 
 function Theorem({
