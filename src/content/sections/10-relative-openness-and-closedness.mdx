@@ -1,0 +1,142 @@
+import Definition from '../../components/Definition';
+import Theorem from '../../components/Theorem';
+import Proof from '../../components/Proof';
+import Axiom from '../../components/Axiom';
+import Remark from '../../components/Remark';
+import Example from '../../components/Example';
+import Lemma from '../../components/Lemma';
+import Proposition from '../../components/Proposition';
+import Corollary from '../../components/Corollary';
+import ReferenceLink from '../../components/ReferenceLink';
+import PreviewLink from '../../components/PreviewLink';
+import Problem from '../../components/Problem';
+
+<Definition>
+    Let $E\subseteq A\subseteq\R^n$.
+    <Definition.Substatement>
+        <Definition.Substatement.Item id="10.1.1" label="Relative Openness">
+            $E$ is open relative to $A$, or open in $A$, if
+            $
+            \forall\vec x\in E,\ \exists\delta>0$ such that $B_\delta(\vec x)\cap A\subseteq E.
+            $
+        </Definition.Substatement.Item>
+        <Definition.Substatement.Item id="10.1.2" label="Relative Closedness">
+            $E$ is closed relative to $A$, or closed in $A$, if
+            $A\setminus E$ is open relative to $A$.
+        </Definition.Substatement.Item>
+    </Definition.Substatement>
+</Definition>
+
+<Remark id="10.2">
+    <Remark.Substatement>
+        <Remark.Substatement.Item id="10.2.1">
+            <PreviewLink id="4.1.1">Openness</PreviewLink> and <PreviewLink id="4.1.2">closedness</PreviewLink> in Lecture 4 are, strictly speaking, openness and closedness relative to $\R^n$.
+        </Remark.Substatement.Item>
+        <Remark.Substatement.Item id="10.2.2">
+            Unless otherwise stated, "$E$ is open" and "$E$ is closed" means open and closed relative to $\R^n$.
+        </Remark.Substatement.Item>
+    </Remark.Substatement>
+</Remark>
+
+<Proposition id="10.3">
+    Let $E\subseteq A\subseteq\R^n$. Then $E$ is open in $A$ exactly when $E=A\cap G$ for some open set $G\subseteq\R^n$.
+    <Proof>
+        $(\Leftarrow)$: Let $\vec x\in E\subseteq G$. Since $G$ is open in $\R^n$, there exists $\delta>0$ such that $B_\delta(\vec x)\subseteq G$. Therefore,
+        $$
+        B_\delta(\vec x)\cap A\subseteq A\cap G=E.
+        $$
+        Hence $E$ is open in $A$.
+
+        $(\Rightarrow)$: Fix $\vec x\in E$. Since $E$ is open in $A$, there exists $\delta_{\vec x}>0$ such that
+        $$
+        B_{\delta_{\vec x}}(\vec x)\cap A\subseteq E.
+        $$
+        Define
+        $$
+        G:=\bigcup_{\vec x\in E} B_{\delta_{\vec x}}(\vec x).
+        $$
+        Then $G$ is open in $\R^n$ and $E\subseteq G$. Since $E\subseteq A$, we also have $E\subseteq G\cap A$. On the other hand,
+        $$
+        G\cap A = \bigcup_{\vec x\in E}(B_{\delta_{\vec x}}(\vec x)\cap A)\subseteq E.
+        $$
+        Therefore $E=A\cap G$.
+    </Proof>
+</Proposition>
+
+<Proposition id="10.4">
+    Let $E\subseteq A\subseteq\R^n$. Then $E$ is closed in $A$ exactly when $E=A\cap F$ for some closed set $F\subseteq\R^n$.
+    <Proof>
+        $(\Rightarrow)$: By definition of being closed in $A$, the set $A\setminus E$ is open in $A$. By <PreviewLink id="10.3">Proposition 10.3</PreviewLink>, there exists an open set $G\subseteq\R^n$ such that
+        $$
+        A\setminus E=A\cap G.
+        $$
+        Then
+        $$
+        \begin{aligned}
+        E &= A\setminus(A\setminus E) \\
+        &= A\setminus(A\cap G) \\
+        &= A\setminus G \\
+        &= A\cap(\R^n\setminus G).
+        \end{aligned}
+        $$
+        Let $F=\R^n\setminus G$. Since $G$ is open, $F$ is closed in $\R^n$, and $E=A\cap F$.
+
+        $(\Leftarrow)$: Suppose $E=A\cap F$ for some closed set $F\subseteq\R^n$. Then
+        $$
+        A\setminus E=A\setminus(A\cap F)=A\setminus F=A\cap(\R^n\setminus F).
+        $$
+        Since $F$ is closed, $\R^n\setminus F$ is open. Using <PreviewLink id="10.3">Proposition 10.3</PreviewLink> again, we conclude that $A\setminus E$ is open in $A$. Hence $E$ is closed in $A$.
+    </Proof>
+</Proposition>
+
+<Example id="10.5">
+    $A=\{\vec x\in\R^n\mid x_n\ge 0\}$ and $E=\{\vec x\in\R^n\mid \|\vec x\|\lt 1,\ x_n\ge 0\}$.
+    Then $E=B_1(0)\cap A$, so $E$ is <PreviewLink id="10.1.1">open in $A$</PreviewLink>. However, $E$ is not open in $\R^n$.
+
+    Indeed, take any $\vec x\in B_1(0)\cap\{x_n=0\}$. Then $\vec x\in E$, but for every $\delta>0$,
+    $$
+    B_\delta(\vec x)\not\subseteq E,
+    $$
+    since for example
+    $$
+    \vec x-\frac{\delta}{2}\vec e_n\in B_\delta(\vec x)\quad\text{but}\quad \vec x-\frac{\delta}{2}\vec e_n\notin E.
+    $$
+</Example>
+
+<Example id="10.6">
+    $A=[0,1)\cup(1,2]$ and $E=[0,1)$.
+    Then
+    $$
+    E=(-1,1)\cap A,
+    $$
+    so $E$ is <PreviewLink id="10.1.1">open in $A$</PreviewLink> because $(-1,1)$ is open in $\R^n$. Also,
+    $$
+    A\setminus E=(1,2]=(1,3)\cap A,
+    $$
+    so $A\setminus E$ is open in $A$, and hence $E$ is <PreviewLink id="10.1.2">closed in $A$</PreviewLink>.
+
+    But $E$ is neither open nor closed in $\R^n$. In fact, as in <PreviewLink id="8.2">Example 8.2</PreviewLink>,
+    $$
+    E^o=(0,1)\neq E,
+    $$
+    so $E$ is not open. Similarly,
+    $$
+    \overline E=[0,1]\neq E,
+    $$
+    so $E$ is not closed.
+</Example>
+
+<Example id="10.7">
+    $A=\Z$ and $E=\{0\}$.
+    Then
+    $$
+    E=\{0\}\cap\Z,
+    $$
+    and since $\{0\}$ is closed in $\R$, $E$ is closed in $\Z$. Also,
+    $$
+    E=(-\tfrac12,\tfrac12)\cap\Z,
+    $$
+    and since $(-\tfrac12,\tfrac12)$ is open in $\R$, $E$ is open in $\Z$.
+
+    On the other hand, relative to $\R$, the set $E$ is closed and not open.
+</Example>

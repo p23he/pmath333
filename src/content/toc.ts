@@ -9,6 +9,7 @@ import SectionSix from './sections/06-interior-closure-i.mdx';
 import SectionSeven from './sections/07-interior-closure-ii.mdx';
 import SectionEight from './sections/08-interior-closure-examples-i.mdx';
 import SectionNine from './sections/09-interior-closure-examples-ii.mdx';
+import SectionTen from './sections/10-relative-openness-and-closedness.mdx';
 
 export interface SectionMetadata {
   slug: string;
@@ -78,5 +79,11 @@ export const sections: SectionMetadata[] = [
     title: '9. Examples of Interior, Closure, and Boundary (II)',
     sectionNumber: '9',
     component: SectionNine,
+  },
+  {
+    slug: '10-relative-openness-and-closedness',
+    title: '10. Relative Openness and Closedness',
+    sectionNumber: '10',
+    component: SectionTen,
   }
 ];
