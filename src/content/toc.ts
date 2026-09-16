@@ -19,6 +19,7 @@ import SectionFifteen from './sections/15-least-upper-bounds.mdx';
 import SectionSixteen from './sections/16-completeness-axiom.mdx';
 import SectionSeventeen from './sections/17-completeness-consequences-i.mdx';
 import SectionEighteen from './sections/18-completeness-consequences-ii.mdx';
+import SectionNineteen from './sections/19-completeness-consequences-iii.mdx';
 
 export interface SectionMetadata {
   slug: string;
@@ -148,5 +149,11 @@ export const sections: SectionMetadata[] = [
     title: '18. Some Consequences of Completeness (II)',
     sectionNumber: '18',
     component: SectionEighteen,
+  },
+  {
+    slug: '19-completeness-consequences-iii',
+    title: '19. Some Consequences of Completeness (III)',
+    sectionNumber: '19',
+    component: SectionNineteen,
   }
 ];

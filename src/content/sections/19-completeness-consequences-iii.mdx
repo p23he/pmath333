@@ -1,0 +1,85 @@
+import Definition from '../../components/Definition';
+import Lemma from '../../components/Lemma';
+import Proof from '../../components/Proof';
+import PreviewLink from '../../components/PreviewLink';
+import Proposition from '../../components/Proposition';
+import Corollary from '../../components/Corollary';
+import Remark from '../../components/Remark';
+
+<Proposition id="19.1" label="square-root-exists" title="Existence of Square Roots">
+    Given $x\gt 0$, there exists a unique $y\gt 0$ denoted $x^{1/2}$ or $\sqrt x$ such that $y^2=x$.
+    <Proof>
+        (Uniqueness) If $y_1,y_2\gt 0$ and $y_1^2=x=xy_2^2$ then
+        $$
+            0=y_1^2-y_2^2=(y_1+y_2)(y_1-y_2)\implies y_1=y_2.
+        $$
+        (Existence) We go by three cases: (1) $x=1$, (2) $x\gt 1$, (3) $x\lt 1$.
+        1. Take $y=1$.
+        2. Let $E=\{a\in\Q\ | a\gt 0, a^2\lt x\}$. Then $E\neq \emptyset$ since $1\in E$. Moreover since $x\gt 1$, we have
+        $x^2\gt x$ so $ \forall a\in E$ we have
+        $$
+            a^2\lt x\lt x^2\implies 0\lt x^2-a^2=(x+a)(x-a)\implies a\lt x.
+        $$
+        Hence $E$ is <PreviewLink id="15.1">bounded above</PreviewLink> by $x$. By <PreviewLink id="16.1">completeness</PreviewLink>,
+        $\sup E$ exists, call it $y$. Note that $y\geq 1$ since $1\in E$ and $y$ is an upper bound of $E$. We'll next prove that 
+        $y^2=x$. Given $\varepsilon\in(0,1)$, by <PreviewLink id="18.1">density of the rationals</PreviewLink>, $\exists r\in Q$ such that
+        $y\lt r\lt y+\varepsilon$. In particular $r\notin E$. Since $r\gt 0$ and $r\in\Q$ this could only mean $r^2\geq x\implies (y+\varepsilon)^2\gt r^2\geq x^2$.
+
+        On the other hand, $y-\varepsilon$ is not an upper bound of $E$ so $\exists s\in E$ such that $y-\varepsilon\lt s$, but since
+        $y-\varepsilon\gt 0$, we deduce that $(y-\varepsilon)^2\lt s^2$. Since $s\in E$, we also have $s^2\lt x$, so in fact
+        $(y-\varepsilon)^\lt x$. 
+
+        Thus we have
+        $$
+            (y-\varepsilon)^2\lt x\lt (y+\varepsilon)^2.
+        $$
+        Moreover, since $0\lt y-\varepsilon\lt y\lt y+\varepsilon$ we also have $(y-\varepsilon)^2\lt y^2\lt (y+\varepsilon)^2
+        $$
+        \begin{rcases}
+                y^2-x\lt (y+\epsilon)^2-(y-\epsilon)^2\\
+                x-y^2\lt (y+\epsilon)^2-(y-\epsilon)^2
+        \end{rcases}
+        \implies |x-y^2|\lt (y+\epsilon)^2-(y-\epsilon)^2=4\epsilon y.
+        $$
+        Since the above holds $\forall \varepsilon\in(0,1)$, we must have that $y^2=x$ for if not, then we can choose
+        $$
+            \varepsilon=\frac{1}{2}\min\left\{1,\frac{|x-y^2|}{8y}\right\}
+        $$
+        to see that $4\varepsilon y\leq\frac{|x-y^2|}{2}\lt |x-y^2|$, contradicting the fact that the above holds $\forall \varepsilon\in(0,1)$.
+        Hence $y^2=x$ amd we are done with the case in (2).
+
+        3. In this case $\frac{1}{x}\gt 1$. By (2), $\exists z\gt 0$ such that $z^2=\frac{1}{x}$. Let $y=\frac{1}{z}$. Then $y^2=x$.
+    </Proof>
+</Proposition>
+
+<Remark id="19.2">
+    The above proof can be adapted to prove the existence of the $n$-th root $\forall n\geq 2$, generalizing
+    <PreviewLink id="19.1">Proposition 19.1</PreviewLink>. Specifically,
+    $$
+        \forall b\in\N \text{ with } n\geq 2 \text{ and } \forall x\gt 0,\exists\text{ unqiue }y\gt 0\text{ s.t. }y^n=x.
+    $$
+    The existence of the $n$-th root allows us to raise $x\gt 0$ to any rational power by setting $x^{m/n}=(x^{1/n})^m$.
+    We'll talk more about the exponential function later.
+</Remark>
+
+<Remark id="19.3">
+    <Remark.Substatement>
+        <Remark.Substatement.Item id="19.3.1">
+            $\sqrt 2\notin\Q$.
+            <Proof>
+                Indeed, if $r=\frac{p}{q}$ with $p,q\in\N$ in lowest terms satifies $r^2=2$ then $p^2=2q^2\implies p$ is divisible by 2. So
+                $p=2m$ for some $m\in\N\implies q^2=2m^2$\implies q$ is divisible by 2 as well, which is a contradiction.
+            </Proof>
+        </Remark.Substatement.Item>
+                <Remark.Substatement.Item id="19.3.2">
+            $E=\{a\in\Q \ | \ a\gt 0, a^2\lt 2\}$ has no least upper bound in $\Q$. That is, there exists no $r\in\Q$ such that
+            1. $r\geq x \ \forall x\in E$,
+            2. $r\leq s$ $\forall $ upper bounds $s\in \Q$ of $E$.
+            <Proof>
+                Indeed it can be proved (just using the properties of $\Q$) that such $r$ must satisfy $r^2=2$,
+                but then by (1) no such $r$ exists. Hence $\Q$ is not complete (there are non-empty subsets of $\Q$ which are bounded from
+                above but have no least upper bound).
+            </Proof>
+        </Remark.Substatement.Item>
+    </Remark.Substatement>
+</Remark>
