@@ -40,11 +40,43 @@ body {
   margin-top: 0.75rem;
 }
 
-.section-list a,
+.section-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.35);
+  flex-wrap: wrap;
+}
+
+.section-nav-link,
 .section-nav a,
 .reference-link {
   color: #2563eb;
   text-decoration: none;
+}
+
+.section-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.section-nav-link--prev,
+.section-nav-link--home {
+  margin-right: auto;
+}
+
+.section-nav-link--next {
+  margin-left: auto;
+}
+
+.section-nav-placeholder {
+  visibility: hidden;
+  width: 11rem;
 }
 
 .section-list a:hover,

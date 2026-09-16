@@ -846,6 +846,13 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     title: 'Archimedean Property',
     previewText: 'Given $a,b\\in\\R$ with $a\\gt 0$ and $b\\geq 0, \\exists n\\in\\N$ such that $(n-1)a\\leq b\\lt na$.',
   },
+  '18-completeness-consequences-ii#18.1': {
+    slug: '18-completeness-consequences-ii',
+    id: '18.1',
+    label: 'Rationals are Dense in the Reals',
+    title: 'Rationals are Dense in the Reals',
+    previewText: 'Given $a,b\\in\\R$ with $a\\gt 0$ and $b\\geq 0, \\exists n\\in\\N$ such that $(n-1)a\\leq b\\lt na$.',
+  },
   'A1#A1.2.1': {
     slug: 'A1',
     id: 'A1.2.1',

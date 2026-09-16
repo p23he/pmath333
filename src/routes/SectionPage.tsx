@@ -19,6 +19,9 @@ export default function SectionPage() {
     );
   }
 
+  const currentIndex = sections.findIndex((item) => item.slug === slug);
+  const previousSection = currentIndex > 0 ? sections[currentIndex - 1] : undefined;
+  const nextSection = currentIndex < sections.length - 1 ? sections[currentIndex + 1] : undefined;
   const SectionContent = section.component;
 
   return (
@@ -34,8 +37,24 @@ export default function SectionPage() {
         </StatementNumberingProvider>
       </section>
 
-      <nav className="section-nav">
-        <Link to="/">Back to sections</Link>
+      <nav className="section-nav" aria-label="Lecture navigation">
+        {previousSection ? (
+          <Link className="section-nav-link section-nav-link--prev" to={`/sections/${previousSection.slug}`} aria-label={`Previous lecture: ${previousSection.title}`}>
+            ← Previous lecture
+          </Link>
+        ) : (
+          <span className="section-nav-placeholder" aria-hidden="true" />
+        )}
+
+        <Link className="section-nav-link section-nav-link--home" to="/">Back to sections</Link>
+
+        {nextSection ? (
+          <Link className="section-nav-link section-nav-link--next" to={`/sections/${nextSection.slug}`} aria-label={`Next lecture: ${nextSection.title}`}>
+            Next lecture →
+          </Link>
+        ) : (
+          <span className="section-nav-placeholder" aria-hidden="true" />
+        )}
       </nav>
     </main>
   );
