@@ -817,8 +817,8 @@ export const previewRegistry: Record<string, PreviewEntry> = {
   '16-completeness-axiom#16.1': {
     slug: '16-completeness-axiom',
     id: '16.1',
-    label: 'The Completeness Axiom',
-    title: 'The Completeness Axiom',
+    label: 'Completeness',
+    title: 'Completeness',
     previewText: 'Let $E\\subseteq\\R$ be non-empty and bounded from above. Then $E$ has a least upper bound. (Completeness axiom + Lemma 15.3 &amp; Remarks after it: If $E\\subseteq\\R$ is non-empty and bounded above then $\\sup E$ exists).',
   },
   '16-completeness-axiom#16.2': {
@@ -838,6 +838,13 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     id: '16.2.2',
     title: 'Lemma 16.2.2',
     previewText: 'Let $A,B\\subseteq\\R$ be non-empty and bounded above. Then so is\n$$\nA+B=\\{a+b\\mid a\\in A,\\ b\\in B\\}.\n$$\nMoreover, $\\sup(A+B)=\\sup A+\\sup B$.',
+  },
+  '17-completeness-consequences-i#17.1': {
+    slug: '17-completeness-consequences-i',
+    id: '17.1',
+    label: 'Archimedean Property',
+    title: 'Archimedean Property',
+    previewText: 'Given $a,b\\in\\R$ with $a\\gt 0$ and $b\\geq 0, \\exists n\\in\\N$ such that $(n-1)a\\leq b\\lt na$.',
   },
   'A1#A1.2.1': {
     slug: 'A1',

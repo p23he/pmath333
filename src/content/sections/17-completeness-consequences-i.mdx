@@ -1,0 +1,50 @@
+import Definition from '../../components/Definition';
+import Lemma from '../../components/Lemma';
+import Proof from '../../components/Proof';
+import PreviewLink from '../../components/PreviewLink';
+import Proposition from '../../components/Proposition';
+import Corollary from '../../components/Corollary';
+
+<Proposition id="17.1" label="Archimedean Property">
+    Given $a,b\in\R$ with $a\gt 0$ and $b\geq 0, \exists n\in\N$ such that $(n-1)a\leq b\lt na$.
+    <Proof>
+        Let $E\defeq \{k\in\N\ | \ (k-1)a\leq b\}$. Then $E\neq\emptyset$ since $1\in E$. Next, $\forall k\in E$, since $(k-1)a\leq b$,
+        and $a\gt 0$, we have
+        $$
+            k-1\leq \frac{b}{a}\implies k\leq \frac{b}{a}+1.
+        $$
+        Hence $E$ is <PreviewLink id="15.1.2">bounded from above</PreviewLink> by $\frac{b}{a}+1$. By the <PreviewLink id="16.1">completeness axiom</PreviewLink>, $\sup E$ exists.
+        Also, since $E\subseteq \Z$, by <PreviewLink id="15.6">Proposition 15.6</PreviewLink>, $\sup E\in E\in\N$. Let $n\defeq \sup E$. Then $(n-1)a\leq b$ since $n\in E$. 
+        Next, if $b\geq na$, then $b\geq na\implies b\geq (n+1-1)a\implies n+1\in E$ (since $n$ is an upper bound of $E$), contradicting the fact that $n=\sup E$. Hence $b\lt na$.
+    </Proof>
+</Proposition>
+
+<Corollary id ="17.2">
+    Let $E=\{1-\frac{1}{n}\ | \ n\in\N\}$. Then $\sup E=1$.
+    <Proof>
+        $1-\frac{1}{n}\lt 1 \ \forall n\in \N\implies E$ is <PreviewLink id="15.1">bounded from above</PreviewLink> by 1. Given $x\lt 1$,
+        we want to find $n\in\N$ such that $1-\frac{1}{n}\gt x$. Accordingly, we will use the <PreviewLink id="17.1">Archimedean property</PreviewLink> with $a=1, b=\frac{1}{1-x}$
+        to get $n\in\N$ such that
+        $$
+            n\gt \frac{1}{1-x}\implies 1-x\gt\frac{1}{n}\implies 1-\frac{1}{n}\gt x.
+        $$
+        Since $1-\frac{1}{n}\in E$, this shows that $x$ is not an upper bound of $E$. Hence $\sup E=1$.
+    </Proof>
+</Corollary>
+
+<Corollary id="17.3">
+    Let $V_k=(-\frac{1}{k},\frac{1}{k})$ for $k\in\N$. Then $$\bigcap_{k=1}^{\infty}V_k=\{0\}$$.
+    <Proof>
+        $0\in V_k \ \forall k\in\N\implies \{0\}\subseteq\bigcap_{k=1}^\infty V_k$. To prove that $\bigcap_{k=1}^\infty V_k\subseteq\{0\}$,
+        we will prove that if $x\neq 0$ then $x\notin \bigcap_{k=1}^\infty V_k$.
+
+        Given $x\neq 0$, by the <PreviewLink id="17.1">Archimedean property</PreviewLink> with $a=1$ and $b=\frac{1}{|x|}$,
+        $$
+            \exists n\in\N\text{ s.t. } n\gt\frac{1}{|x|}\implies |x|\gt\frac{1}{n}\implies x\gt\frac{1}{n}\text{ or }x\lt -\frac{1}{n}.
+        $$
+        In either case, $x\notin V_n$. Hence $x\notin \bigcap_{k=1}^\infty V_k$. Thus we have shown that
+        $$
+            \bigcap_{k=1}^\infty V_k\subseteq\{0\}.
+        $$
+    </Proof>
+</Corollary>
