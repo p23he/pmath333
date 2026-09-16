@@ -3,7 +3,8 @@ import { useStatementNumbering } from './StatementNumbering';
 
 type ExampleProps = {
   id: string;
-  label: string;
+  label?: string;
+  title?: string;
   number?: string;
   numbered?: boolean;
   showNumber?: boolean;
@@ -13,6 +14,7 @@ type ExampleProps = {
 function Example({
   id,
   label,
+  title,
   number,
   numbered = true,
   showNumber = true,
@@ -26,6 +28,7 @@ function Example({
     <Statement
       id={id}
       label={label}
+      title={title ?? label}
       variant="example"
       number={statementNumber}
       showNumber={showNumber}

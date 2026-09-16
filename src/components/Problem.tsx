@@ -5,13 +5,15 @@ import type { ReactNode } from 'react';
 function Problem({
   id,
   label,
+  title,
   number,
   numbered = true,
   showNumber = true,
   children,
 }: {
   id: string;
-  label: string;
+  label?: string;
+  title?: string;
   number?: string;
   numbered?: boolean;
   showNumber?: boolean;
@@ -25,6 +27,7 @@ function Problem({
     <Statement
       id={id}
       label={label}
+      title={title ?? label}
       variant="problem"
       number={statementNumber}
       showNumber={showNumber}

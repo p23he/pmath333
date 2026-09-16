@@ -4,13 +4,15 @@ import { useStatementNumbering } from './StatementNumbering';
 function Axiom({
   id,
   label,
+  title,
   number,
   numbered = true,
   showNumber = true,
   children,
 }: {
   id: string;
-  label: string;
+  label?: string;
+  title?: string;
   number?: string;
   numbered?: boolean;
   showNumber?: boolean;
@@ -24,6 +26,7 @@ function Axiom({
     <Statement
       id={id}
       label={label}
+      title={title ?? label}
       variant="axiom"
       number={statementNumber}
       showNumber={showNumber}

@@ -57,7 +57,8 @@ const statementVariants: Record<StatementVariant, StatementVariantMeta> = {
 
 export interface StatementProps {
   id: string;
-  label: string;
+  label?: string;
+  title?: string;
   variant: StatementVariant;
   number?: string;
   showNumber?: boolean;
@@ -68,6 +69,7 @@ export interface StatementProps {
 export default function Statement({
   id,
   label,
+  title,
   variant,
   number,
   showNumber = true,
@@ -82,6 +84,7 @@ export default function Statement({
     : showLabel
     ? headingLabel
     : undefined;
+  const displayTitle = title ?? label;
 
   return (
     <ParentStatementNumberContext.Provider value={number}>
@@ -89,10 +92,11 @@ export default function Statement({
         <div className="note-heading">
           {headingText ? (
             <>
-              <strong>{headingText}:</strong> {label}
+              <strong>{headingText}:</strong>
+              {displayTitle ? <> {displayTitle}</> : null}
             </>
           ) : (
-            label
+            displayTitle ?? null
           )}
         </div>
         <div className="note-content">{children}</div>

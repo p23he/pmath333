@@ -1,0 +1,114 @@
+import Definition from '../../components/Definition';
+import Lemma from '../../components/Lemma';
+import Proof from '../../components/Proof';
+import PreviewLink from '../../components/PreviewLink';
+import Proposition from '../../components/Proposition';
+import Corollary from '../../components/Corollary';
+import Remark from '../../components/Remark';
+
+<Proposition id="18.1" label="rationals-dense" title="Density of the Rationals">
+    Given $x,y\in\R$ with $x\lt y, \exists r\in\Q$ such that $x\lt r\lt y$ (i.e. between any two real numbers, there exists a rational number).
+    <Proof>
+        The idea is that we first find $n\in\N$ such that $\frac{1}{n}\lt y-x$ and then find $k\in\Z$ such that $x\lt\frac{k}{n}\lt y$.
+
+        By the <PreviewLink id="17.1">Archimedean property</PreviewLink> with $a=1$ and $b=\frac{1}{y-x}$,
+        $$
+            \exists n\in\N\text{ s.t. } n\gt \frac{1}{y-x}\implies \frac{1}{n}\lt y-x\implies x+\frac{1}{n}\lt y.
+        $$
+        Now, if $x\geq 0$, by the Archimedean property again ($a=\frac{1}{n}, b=x$,
+        $$
+            \exists k\in\N\text{ s.t. } \frac{k-1}{n}\leq x\leq \frac{k}{n}.
+        $$
+        As $x+\frac{1}{n}\lt y$ and $\frac{k}{n}\leq x+\frac{1}{n}$ we get $\frac{k}{n}\lt y$. Hence the rational number $\frac{k}{n}$
+        satisfies $x\lt\frac{k}{n}\lt y$ so we are done with the case $x\geq 0$.
+
+        If $x\lt 0$, by the Archimedean property with $a=\frac{1}{n}$ and $b=-x$,
+        $$
+            \exists\ell\in\N\text{ s.t. }\frac{\ell-1}{n}\leq -x\lt\frac{\ell}{n}\implies \frac{1-\ell}{n}\geq x\gt -\frac{\ell}{n}.
+        $$
+        Since $x+\frac{1}{n}\lt y$ and $\frac{-\ell}{n}\lt x$ we get $\frac{1-\ell}{n}\lt y$. If $\frac{1-\ell}{n}\gt x$ then we are done, since
+        $\frac{1-\ell}{n}\in\Q$. If $\frac{1-\ell}{n}=x$ then $x\lt \frac{2-\ell}{n}=\frac{1}{n}+\frac{1-\ell}{n}\lt y$ and again we are done since
+        $\frac{2-\ell}{n}\in\Q$. Hence, we have proved density in the case of $x\lt 0$ as well.
+    </Proof>
+</Proposition>
+
+<Corollary id="18.2">
+    <Corollary.Substatement>    
+        <Corollary.Substatement.Item id="18.2.1">
+            <PreviewLink reference="Closure">$\overline \Q$</PreviewLink> $=\R$
+            <Proof>
+                Given $x\in\R$ and $\delta\gt 0$, by the <PreviewLink id="18.1">density of the rationals</PreviewLink>, $\exists r\in\Q$ such that $x-\delta\lt r\lt x+\delta$.
+                In particular, $B_\delta(x)\cap\Q\neq\emptyset \ \forall\delta>0 \ \forall x\in\R\implies x\in\overline\Q \ \forall x\in\R\implies\overline \Q=\R$.
+            </Proof>
+        </Corollary.Substatement.Item>
+        <Corollary.Substatement.Item id="18.2.2">
+            $\overline \Q^n=\R^n$ ($\Q^n\defeq\{\vec x\in\R^n \ | \ x_i\in\Q \ \forall i=1,\ldots,n\}$)
+            <Proof>
+                Given $\vec x\in\R^n$ and $\delta\gt 0$, \forall $i=1,\dots,n$
+                $$
+                    \exists r_i\in\Q\text{ s.t. } |x_i-r_i|\lt\frac{\delta}{n}.
+                $$
+                Let $\vec r\defeq (r_1,\ldots,r_n)\in\Q^n$. Then
+                $$
+                    \|\vec x-\vec r\|\leq \|\vec x-\vec r\|_1=\sum_{i=1}^n |x_i-r_i|\lt \sum_{i=1}^n \frac{\delta}{n}=\delta.
+                $$
+                by <PreviewLink id="A1.2.2">Assignment 1.2.2</PreviewLink>. Hence $B_\delta(\vec x)\cap\Q^n\neq\emptyset \ \forall\delta>0 \ \forall \vec x\in\R^n\implies \vec x\in\overline{\Q^n} \ \forall \vec x\in\R^n\implies \overline{\Q^n}=\R^n$.
+            </Proof>
+        </Corollary.Substatement.Item>
+    </Corollary.Substatement>
+</Corollary>
+
+<Remark id="18.3">
+    Given $E\subseteq\R^n$, a subset $A\subseteq E$ is said to be dense in $E$ if $E\subseteq\overline A$.
+    <PreviewLink id="18.1">Proposition 18.1</PreviewLink> is equivalent to saying that $\Q$ is dense in $\R$. Indeed, we have seen that
+    Proposition 18.1 $\implies$ <PreviewLink id="18.2">Corollary 18.2</PreviewLink>. Conversely, assuming $\overline \Q=\R$, given
+    $x\lt y$, we define $\delta=\frac{y-x}{2}$. Then $(x,y)=B_\delta(\frac{x+y}{2})$. The latter intersects $\Q$ since
+    $\frac{x+y}{2}\in\overline \Q$ by assumption. This implies $(x,y)\cap\Q\neq\emptyset$, which gives the statement of Proposition 18.1.
+
+    P.S. - The equivalence of Proposition 18.1 and Corollary 18.2 does not use the <PreviewLink id="16.1">completeness axiom</PreviewLink>.
+    It is a fact that they both hold that is a consequence of completeness.
+</Remark>
+
+<Proposition id="18.4">
+    Let $V\subseteq\R$ be <PreviewLink id="4.2.3">open</PreviewLink> and suppose $x\in V$. Then $\exists q\in\Q$ and
+    $r\in\Q\cap(0,\infty)$ such that $x\in(q-r, q+r)\subseteq V$.
+    <Proof>
+        Since $V$ is open, $\exists\delta\gt 0$ such that $(x-\delta, x+\delta)\subseteq V$. By the <PreviewLink id="18.1">density of the rationals</PreviewLink>,
+        $\exists q\in\Q$ such that
+        $$
+            x-\frac{\delta}{4}\lt q\lt x+\frac{\delta}{4}.
+        $$
+        Next we want to choose $r\in\Q\cap(0,\infty)$ so that
+        $$
+            x-\delta\lt q-r\lt x, x+\delta\gt q+r\gt x.
+        $$
+        To that end, we use density again to find $r\in\Q$ such that
+        $$
+            \frac{\delta}{2}\lt r\lt \frac{3\delta}{4}.
+        $$
+        Then we get
+        $$
+        \begin{aligned}
+            &q+r\lt x+\frac{\delta}{4}+\frac{3\delta}{4}\lt x+\delta,\\
+            &q+r\gt x-\frac{\delta}{4}+\frac{\delta}{2}\gt x\\
+            &q-r\gt x-\frac{\delta}{4}-\frac{3\delta}{4}\gt x-\delta\\
+            &q-r\lt x+\frac{\delta}{3}-\frac{\delta}{2}\lt x.
+        \end{aligned}
+        $$
+        which gives the desired inequalities. As a consequence we get
+        $$
+            x\in(q-r, q+r)\subseteq(x-\delta, x+\delta)\subseteq V.
+        $$
+    </Proof>
+</Proposition>
+
+<Proposition id="18.5" label="irrationals-dense" title="Density of the Irrationals">
+    Given $x,y\in\R$ with $x\lt y, \exists s\in\R\backslash\Q$ such that $x\lt s\lt y$.
+    <Proof>
+        We'll take for granted that $\sqrt 2$ is irrational.
+        By the <PreviewLink id="18.1">density of the rationals</PreviewLink>, $\exists r\in\Q$ such that $x-\sqrt{2}\lt r\lt y-\sqrt{2}$.
+        Then $x\lt r+\sqrt{2}\lt y$. Since $r+\sqrt{2}\in\R\backslash\Q$, we are done.
+    </Proof>
+    (This result was used in <PreviewLink id="8.4">Example 8.4</PreviewLink>.)
+
+</Proposition>

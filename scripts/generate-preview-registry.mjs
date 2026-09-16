@@ -6,7 +6,8 @@ const outputFile = path.resolve('src/content/preview-registry.ts');
 // Match any opening JSX-like tag, including dotted component names
 const statementPatterns = /<([A-Za-z0-9_\.]+)(?:\s+([^>]*?))?>/;
 const idPattern = /id=["']([^"']+)["']/;
-const labelPattern = /label=["']([^"']+)["']/;
+const labelPattern = /(?:label|reference)=["']([^"']+)["']/;
+const titlePattern = /title=["']([^"']+)["']/;
 const previewLinkPattern = /<\/?PreviewLink\b[^>]*\/?\s*>/g;
 
 function normalizePreviewText(lines) {
@@ -51,7 +52,8 @@ async function buildEntries() {
       const id = idMatch[1];
       const labelMatch = attrs.match(labelPattern);
       const label = labelMatch ? labelMatch[1] : undefined;
-      const title = label || `${base} ${id}`;
+      const titleMatch = attrs.match(titlePattern);
+      const title = titleMatch ? titleMatch[1] : label || `${base} ${id}`;
 
       const contentLines = [];
       let foundContent = false;
