@@ -126,7 +126,10 @@ body {
   border-left: 0.375rem solid #2563eb;
 }
 
-.proof .note-content > ul ~ .katex-display + p {
+.proof .note-content > ul li > .katex-display + p,
+.proof .note-content > ol li > .katex-display + p,
+.proof .note-content > ul ~ .katex-display + p,
+.proof .note-content > ol ~ .katex-display + p {
   margin-left: 2.5rem;
 }
 

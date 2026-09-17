@@ -20,6 +20,7 @@ import SectionSixteen from './sections/16-completeness-axiom.mdx';
 import SectionSeventeen from './sections/17-completeness-consequences-i.mdx';
 import SectionEighteen from './sections/18-completeness-consequences-ii.mdx';
 import SectionNineteen from './sections/19-completeness-consequences-iii.mdx';
+import A3 from './sections/A3.mdx';
 
 export interface SectionMetadata {
   slug: string;
@@ -155,5 +156,11 @@ export const sections: SectionMetadata[] = [
     title: '19. Some Consequences of Completeness (III)',
     sectionNumber: '19',
     component: SectionNineteen,
-  }
+  },
+  {
+    slug: 'A3',
+    title: 'Assignment 3',
+    sectionNumber: 'A3',
+    component: A3,
+  },
 ];

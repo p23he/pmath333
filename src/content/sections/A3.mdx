@@ -1,0 +1,237 @@
+import Problem from '../../components/Problem';
+import Proof from '../../components/Proof';
+import PreviewLink from '../../components/PreviewLink';
+
+<Problem id="A3.1">
+    (6 points) Let $A$ be a non-empty <PreviewLink label="Convexity">convex</PreviewLink> subset of $\R^n$. Given $r\gt 0$, define
+    $$
+        A_r=\{\vec x\in\R^n \ | \ \|\vec x-\vec a\|\lt r \text{ for some }\vec a\in A\}.
+    $$
+    Prove that $A$ is convex.
+    <Proof>
+        Let $\vec x,\vec y\in A_r, t\in[0,1]$. By definition, $\|\vec x-\vec a_x\|\lt r$ and $\|\vec y-\vec a_y\|\lt r$ for some
+        $\vec a_x,\vec a_y\in A$. Let $\vec a=t\vec a_x+(1-t)\vec a_y$. Since $A$ is convex and non-empty,
+        $\vec a_x,\vec a_y$ exist and satisfy $\vec a\in A$. We also have 
+        $$
+            \|\vec x-\vec a_x\|\lt r\implies t\|\vec x-\vec a_x\|\leq tr\text{ and }\|\vec y-\vec a_y\|\lt r\implies (1-t)\|\vec y-\vec a_y\|\leq (1-t)r
+        $$
+        where one of these inequalities are strict. Now
+        $$
+        \begin{aligned}
+            t\vec x+(1-t)\vec y-\vec a&=t\vec x+(1-t)\vec y-t\vec a_x-(1-t)\vec a_y\\
+            &=t(\vec x-\vec a_x)+(1-t)(\vec y-\vec a_y)\\
+            &\leq\|t(\vec x-\vec a_x)+(1-t)(\vec y-\vec a_y)\|\\
+            &=t\|\vec x-\vec a_x\|+(1-t)\|\vec y-\vec a_y\|\\
+            &\lt tr+(1-t)r\\
+            &=r
+        \end{aligned}
+        $$
+        hence $t\vec x+(1-t)\vec y\in A_r$, and thus $A_r$ is convex.
+    </Proof>
+</Problem>
+
+<Problem id="A3.2">
+    (14 points) Prove the following subsets of $\R$ are non-empty and <PreviewLink id="15.1.1">bounded from above</PreviewLink>.
+    Then, find with proof, their <PreviewLink id="15.2">least upper bounds</PreviewLink>.
+    <Problem.Substatement>
+        <Problem.Substatement.Item id="A3.2.1">
+            $E=\{r\gt 0\ | \ B_r(\vec a_1)\cap B_r(\vec a_2)=\emptyset\}$  where $\vec a_1$ and $\vec a_2$ are distinct elements of $\R^2$.
+            <Proof>
+                Let $r=\frac{1}{2}\|\vec a_1-\vec a_2\|>0,\vec x\in B_r(\vec a_1), \vec y\in B_r(\vec a_2)$.
+                Then we will show $B_r(\vec a_1)\cap B_r(\vec a_2)$ by showing $\vec x\not\in B_r(\vec a_2)$ and $\vec y\not\in B_r(\vec a_1)$.
+                By definition of an open ball, 
+                $$
+                    \|\vec x-\vec a_1\|\lt\frac{1}{2}\|\vec a_1-\vec a_2\|\text{ and } \|\vec y-\vec a_2\|\lt\frac{1}{2}\|\vec a_1-\vec a_2\|.
+                $$
+                Now consider
+                $$
+                \begin{aligned}
+                    \|\vec a_1-\vec a_2\|&=\|\vec a_1-\vec x+\vec x-\vec a_2\|\\
+                    &\leq \|\vec a_1-\vec x\|+\|\vec x-\vec a_2\|\\
+                    &\lt \frac{1}{2}\|\vec a_1-\vec a_2\|+\|\vec x-\vec a_2\|\\
+                    \implies \frac{1}{2}\|\vec a_2-\vec a_2\|&\lt \|\vec x-\vec a_2\|
+                \end{aligned}
+                $$
+                and thus $\vec x\not\in B_r(\vec a_2)$. By similar logic, $\vec y\not\in B_r(\vec a_1)$. Hence $r\in E$ and $E$ is not empty.
+                Furthermore, let $r'\gt r$ and consider $\vec a=a_1+\frac{1}{2}(\vec a_2-\vec a_1)$. Then
+                $$
+                \begin{aligned}
+                    \|\vec a-\vec a_1\|&=\|\vec a_1+\frac{1}{2}(\vec a_2-\vec a_1)-\vec a_1\|\\
+                    &=\frac{1}{2}\|\vec a_2-\vec a_1\|\\
+                    &\lt r'
+                \end{aligned}
+                $$
+                so $\vec a\in B_{r'}(\vec a_1)$. Similarly,
+                $$
+                \begin{aligned}
+                    \|\vec a-\vec a_2\|&=\left\|\vec a_1+\frac{1}{2}\left(\vec a_2-\vec a_1\right)-\vec a_2\right\|\\
+                    &=\left \|\frac{1}{2}\vec a_1-\frac{1}{2}\vec a_2\right\|\\
+                    &\lt r'
+                \end{aligned}
+                $$
+                and so $\vec a\in B_{r'}(\vec a_2)$. Thus $B_{r'}(\vec a_1)\cap B_{r'}(\vec a_2)\neq\emptyset\implies r'\not\in E$.
+                Hence we have shown $E$ is bounded above by $r$.
+                By <PreviewLink id="16.1">completeness</PreviewLink>, $\sup E$ exists.
+                By definition, $\sup E\leq r$ since $r$ is an upper bound. Since $r\in E$ then $r\leq \sup E$.
+                Therefore $\sup E=r=\frac{1}{2}\|\vec a_1-\vec a_2\|$. 
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="A3.2.2">
+            $E=\{\|\vec x-\vec y\| \ | \ \vec x,\vec y\in(0,1)\times(0,1)\}$.
+            <Proof>
+                Note that $(0,1)\times(0,1)=\{(x_1,x_2)\ | \ 0\lt x_1\lt 1, 0\lt x_2\lt 1\}$.
+                Now $0\in E$ since we can choose $\vec x=\vec y=(0.5,0.5)$ so $\|\vec x-\vec y\|=0.$ Now for $\vec x, \vec y\in E$ we have
+                $$
+                    0\lt x_1\lt 1\text{ and }0\lt y_1\lt 1\implies -1\lt x_1-y_1\lt 1\implies (x_1-y_1)^2\lt 1.
+                $$
+                By similar logic, we can deduce $(x_2-y_2)^2\lt 1$. Thus
+                $$
+                \begin{aligned}
+                    \|\vec x-\vec y\|&=((x_1-y_1)^2+(x_2-y_2)^2)^{1/2}\\
+                    &\lt (1+1)^{1/2}\\
+                    &=\sqrt 2
+                \end{aligned}
+                $$
+                so $\sqrt 2$ is an upper bound.
+
+                Now let $\varepsilon \gt 0$. We will show that $\sqrt 2 -\varepsilon$ cannot be an upper bound by finding an $e\in E$ such that
+                $e\gt \sqrt 2-\varepsilon$. Let $\vec x=(\delta, \delta)$ and $\vec y=(1-\delta,1-\delta)$ for some $\delta\in(0,1)$.
+                Their distance by construction is in $E$ and its magnitude is
+                $$
+                    e=\|\vec x-\vec y\|= \sqrt{((1-\delta)-\delta)^2 + ((1-\delta)-\delta)^2} = \sqrt{2(1-2\delta)^2} = \sqrt 2 (1-2\delta) = \sqrt 2 - 2\sqrt 2 \delta.
+                $$
+                So we can choose
+                $$
+                    \delta=\frac{\epsilon}{2\sqrt 2}\times \frac{1}{2}
+                $$
+                so that
+                $$
+                \begin{aligned}
+                    e&=\sqrt2-2\sqrt2\delta\\
+                    &=\sqrt2-2\sqrt 2\times\frac{\varepsilon}{2\sqrt 2}\times \frac{1}{2}\\
+                    &=\sqrt 2-\frac{\varepsilon}{2}\\&\gt\sqrt 2-\varepsilon
+                \end{aligned}
+                $$
+                and thus $\sqrt 2-\delta$ (any number less than $\sqrt 2$) cannot be an upper bound.
+                Thus $\sqrt 2$ is the least upper bound.
+            </Proof>
+        </Problem.Substatement.Item>
+    </Problem.Substatement>
+</Problem>
+
+<Problem id="A3.3">
+    (14 points) Let $C\subseteq\R^n$ ne a non-empty <PreviewLink label="Closedness">closed</PreviewLink> set. Suppose $\vec x\in\R^n\backslash C$
+    and define
+    $$
+        E=\{r\gt 0\ |\ B_r(\vec x)\cap C=\emptyset\}\text{ and }F=\{r\gt 0\ |\ \overline{B_r(\vec x)}\cap C=\emptyset\}.
+    $$
+    <Problem.Substatement>
+        <Problem.Substatement.Item id="A3.3.1">
+            Prove that <PreviewLink id="15.2">$\sup E$</PreviewLink> exists and $\sup E\leq\|\vec x-\vec y\|$ for all $\vec y\in C$.
+            <Proof>
+                Since $C$ is closed, $\R^n\backslash C$ is <PreviewLink label="Openness">open</PreviewLink>. So there exists $\delta\gt 0$ such
+                that $B_\delta(\vec x)\subseteq\R^n\backslash C$. This implies $B_\delta(\vec x)\cap C=\emptyset$ and so $\delta\in E$.
+                Thus $E$ is non-empty. If $r\in E$ assume for contradiction's sake that $r\gt\|\vec x-\vec y\|$ then by definition of an open
+                ball, $\vec y\in B_r(\vec x)$. However $\vec y\in C$ so $B_r(\vec x)\cap C\neq \emptyset$, and hence $r\not\in E$.
+                Thus we have shown $\|\vec x-\vec y\|$ is an <PreviewLink id="15.1.1">upper bound</PreviewLink>.
+                By <PreviewLink id="16.1">completeness</PreviewLink>, $\sup E$ exists.
+                By definition of supremum, $\sup E\leq \|\vec x-\vec y\|$.
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="A3.3.2">
+            Prove that $\sup F$ exists and coincides with $\sup E$.
+            <Proof>
+                Since $C$ is closed, $\R^n\backslash C$ is <PreviewLink label="Openness">open</PreviewLink>. So there exists $\delta \gt 0$
+                such that $B_\delta(\vec x)\subseteq \R^n\backslash C$. This implies $B_\delta(\vec x)\cap C=\emptyset$.
+                By <PreviewLink reference="rationals-dense">density of the rationals</PreviewLink>,
+                $\exists q\in\Q$ such that $\frac{\delta}{4}\lt q\lt \frac{\delta}{2}$. Thus we can deduce
+                $$
+                    \overline{B_q(\vec x)}\subseteq \overline{B_{\frac{\delta}{2}}(\vec x)}\subseteq B_\delta(\vec x)\subseteq \R^n\backslash C
+                $$
+                and so $B_q(\vec x)\cap C=\emptyset$. Hence $q\in F\implies F$ is non-empty. If $r\in F$ assume for contradiction's sake that
+                $r\geq \|\vec x-\vec y\|$ then by definition of a closed ball, $\vec y\in \overline{B_r(\vec x)}$.
+                However $\vec y\in C$ so $\overline{B_r(\vec x)}\cap C\neq\emptyset$ and hence $r\not\in F$.
+                Thus $\forall r\in F, r\lt \|\vec x-\vec y\|\implies r\leq\|\vec x-\vec y\|$ and so $\|\vec x-\vec y\|$ is an upper bound.
+                By <PreviewLink id="16.1">completeness</PreviewLink>, $\sup F$ exists.
+                
+                We will proceed to show $\sup E\leq \sup F$ and $\sup E\geq \sup F$.
+                - If $\sup E\lt \sup F$ then by <PreviewLink id="15.5">Proposition 15.5</PreviewLink> ($\delta=\sup F-\sup E$),
+                $$
+                    \exists r\in F\text{ s.t. }\sup F-\delta \lt r\leq \sup F\implies \sup E\lt r\leq \sup F.
+                $$
+                Since $r\in F$, we have
+                $$
+                \begin{aligned}
+                    &\overline{B_r(\vec x)}\cap C=\emptyset\\
+                    \implies & B_r(\vec x)\cap C=\emptyset\\
+                    \implies & r\in E\\
+                    \implies & r\leq \sup E
+                \end{aligned}
+                $$
+                which is a contradiction to the fact that $\sup E\lt r$. Thus it must be the case the $\sup E\geq \sup F$.
+                - If $\sup E\gt \sup F$ then by Proposition 15.5 ($\delta=\sup E-\sup F$),
+                $$
+                    \exists r\in E\text{ s.t. }\sup E-\delta \lt  r\leq \sup E\implies \sup F\lt r\leq \sup E.
+                $$
+                By the density of the rationals, $\exists q\in \Q$ such that $\sup F\lt q\lt r/2$. Thus we have 
+                $$
+                    \sup F\lt q\lt \frac{r}{2}\lt r\leq \sup E.
+                $$
+                Now consider
+                $$
+                \begin{aligned}
+                    &B(\vec x)\cap C=\emptyset\\
+                    \implies & \overline{B_{\frac{r}{2}}(\vec x)}\cap C=\emptyset\\
+                    \implies & \overline{B_q(\vec x)}\cap C=\emptyset\\
+                    \implies & q\in F
+                \end{aligned}
+                $$
+                which is a contradiction to the fact that $\sup F\lt q$. Thus it must be the case the $\sup E\leq \sup F$.
+
+                Therefore we have shown $\sup E=\sup F$.
+            </Proof>
+        </Problem.Substatement.Item>
+    </Problem.Substatement>
+</Problem>
+
+<Problem id="A3.4">
+    (6 points) Let $x,y$ be two real numbers with $y-x>1$. Prove that there exists $k\in\Z$ such that $x\lt k\lt y$.
+    <Proof>
+        Note that $y-x\gt 1\implies y\gt x+1$. If $x\geq 0$, by the <PreviewLink id="17.1">Archimedean property</PreviewLink> ($a=1, b=x$)
+        $\exists k\in\N$ such that $k-1\leq x\lt k\implies k\leq x+1$. Since $x+1\lt y$ we have $k\lt y$.
+        Thus we proved the case for $x\geq 0$.
+
+        If $x\lt 0$, then by the Archimedean property again ($a=1,b=-x$), $\exists k\in\N$ such that 
+        $$
+            k-1\leq -x\lt k\implies k-2\leq -x-1\lt k-1\implies 1-k\lt  x+1.
+        $$
+        Since $x+1\lt y$, we have that $1-k\lt y$. Since $k\in\N$, $1-k\in\Z$ so we have proved the case for $x\lt 0$.
+    </Proof>
+</Problem>
+
+<Problem id="A3.5">
+    (10 points) Let $V$ be an <PreviewLink label="Openness">open</PreviewLink> subset of $\R^n$ and suppose $\vec x\in V$.
+    Prove there exists $\vec q\in \Q^n$ and $r\in \Q\cap (0,\infty)$ such that $\vec x \in B_r(\vec q)\subseteq V$.
+    <Proof>
+        Since $V$ is open, $\exists\delta>0$ such that $B_\delta(\vec x)\subseteq V$. By the <PreviewLink reference="rationals-dense">density of the rationals</PreviewLink>,
+        $\forall i =1,\dots,n,\exists q_i\in\Q$ such that $|x_i-q_i|\lt \frac{\delta}{4n}$.
+        Let $\vec q=(q_1,\dots,q_n)$. Then $\vec q\in\Q^n$. Moreover
+        $$
+            \|\vec x-\vec q\|\leq \|\vec x-\vec q\|_1=\sum_{i=1}^n|x_i-q_i|\lt \frac{\delta}{4}.
+        $$
+        Now by the density of rationals again, $\exists r\in\Q$ such that $\frac{\delta}{4}\lt r\lt \frac{3\delta}{4}$,
+        thus $\vec x\in B_{\delta/4}(\vec q)\subseteq B_r(\vec q)$. Note that $r\gt 0$ since $\frac{\delta}{4}\gt 0$.
+        Further consider $\vec y\in B_r(\vec q)$. Then by definition of an open ball $\|\vec q-\vec y\|\lt r\lt \frac{3\delta}{4}$.
+        Finally consider
+        $$
+        \begin{aligned}
+            \|\vec x-\vec y\|&=\|\vec x-\vec q+\vec q-\vec y\|\\
+            &\leq \|\vec x-\vec q\|+\|\vec q-\vec y\|\\
+            &\lt \frac{\delta}{4}+r\\
+            &\lt \frac{\delta}{4}+\frac{3\delta}{4}=\delta
+        \end{aligned}
+        $$
+        so $\vec y\in B_\delta(\vec x)$, hence $B_r(\vec q)\subseteq B_\delta(\vec x)$. Thus we have shown there exists
+        $\vec q\in\Q^n, r\in\Q\cap(0,\infty)$ such that $\vec x\in B_r(\vec q)\subseteq V$.
+    </Proof>
+</Problem>
