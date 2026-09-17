@@ -1,0 +1,65 @@
+import Definition from '../../components/Definition';
+import Lemma from '../../components/Lemma';
+import Proof from '../../components/Proof';
+import PreviewLink from '../../components/PreviewLink';
+import Proposition from '../../components/Proposition';
+import Corollary from '../../components/Corollary';
+import Remark from '../../components/Remark';
+
+<Proposition id="20.1">
+    Intervals are <PreviewLink reference="Connected">connected</PreviewLink>.
+    <Proof>
+        Let $I\subseteq\R$ be an interval. Note that no matter which type of interval $I$ is, we have that if $x,y\in I$ with $x\lt y$ then
+        $[x,y]\subseteq I$. Now suppose towards a contradiction that $I$ is <PreviewLink reference="Disconnected">disconnected</PreviewLink>.
+        Then $\exists E,F\subseteq I$ such that
+        1. $E,F\neq\emptyset$
+        2. $E\cap F\neq \emptyset, E\cup F=I$
+        3. $E,F$ are both <PreviewLink reference="Relative Openness">open in $I$</PreviewLink>.
+
+        By (1), we can pick $x_0\in E,x_1\in F$. By (2), $x_0\neq x_1$. WLOG assume $x_0\lt x_1$. In particular, $[x_0,x_1]\subseteq I$.
+        To arrive at a contradiction, we shall look at "the last point in $[x_0,x_1]$ that lies in $E$". Specifically, let $ P=E\cap [x_0,x_1]$.
+        Then $P\neq \emptyset$ since $x_0\in P$. Also $P$ is <PreviewLink id="15.1">bounded above</PreviewLink> by $x_1\implies$ by
+        <PreviewLink id="16.1">completeness</PreviewLink>, <PreviewLink id="15.2">$\sup P$</PreviewLink> exists and we denote it by $y.$
+
+        Note that $y\in[x_0,x_1]$ (Indeed $y\geq x_0$ since $y$ is an upper bound of $P$ and $x_0\in P$, while $y\leq x$ since $x_1$ is an
+        upper bound of $P$ and $y$ is the least upper bound of $P$). In particular, $y\in I$ so $y\in E$ or $Y=F$.
+        We will prove that get a contradiction in both cases.
+
+        - If $y\in E$ then $y\neq x_1$ since $x_1\in F$ and $E\cap F\neq \emptyset$. This implies $y\lt x_1$ since $y\leq x_1$ to begin with.
+        Note that $\forall z\in (y,x_1]$, we have $z\in[x_0,x_1]$ but $z\not\in P$ so $z\not\in E$. On the other hand since $y\in E$ and $E$ is
+        open in $I,\ \exists\ r\gt 0$ such that
+        $$
+            (y-r,y+r)\cap I\subseteq E.
+        $$
+        In particular,
+        $$
+            [y,y+\delta)\cap [y,x_1)=[y,y+r)\cap [y,x_1]\subseteq E
+        $$
+        where $\delta=\min\{r,x_1-y\}$. Now take $z=y+\frac{\delta}{2}$. Then $y\lt z\lt x_1$ so $z\not\in E$, but also $z\in[y,y+\delta)$
+        so $z\in E$, and we have a contradiction.
+        - If $y\in F$ then $y\neq x_0$ since $x_0\in E$ and $E\cap F=\emptyset$. This implies $y\gt x_0$ since $y\geq x_0$ to begin with.
+        Note that $\forall z\in [x_0, y)$, $z$ is not an upper bound of $P$, so
+        $$
+            (z,y]\cap E=(z,y]\cap [x_0,x_1]\cap E=(z,y]\cap P\neq \emptyset.
+        $$
+        Hence 
+        $$
+        \begin{aligned}
+            &(z,y]\cap E\neq \emptyset \ \forall \ z\in[x_0,y)\\
+            \implies &(z,y]\not\subseteq F \ \forall \ z\in[x_0,y).
+        \end{aligned}
+        $$
+        On the other hand, since $y\in F$ and $F$ is open in $I \ \exists \ r\gt0$  such that
+        $$
+            (y-r,y+r)\cap I\subseteq F.
+        $$
+        In particular,
+        $$
+            (y-\delta,y]=(y-r,y]\cap (x_0,y]\subseteq F
+        $$
+        where $\delta=\min\{r,y-x_0\}$. Take $z=y-\frac{\delta}{2}$. Then $x_0\lt z\lt y$ so $(z,y]\not\subseteq F$.
+        But also $(z,y]\subseteq(y-\delta,y]\subseteq F$ and again we have a contradiction. 
+
+        Thus, starting from the assumption that $I$ is disconnected we are led inevitably to a contradiction $\implies$ $I$ is connected. 
+    </Proof>
+</Proposition>
