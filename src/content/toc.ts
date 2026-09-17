@@ -22,6 +22,7 @@ import SectionEighteen from './sections/18-completeness-consequences-ii.mdx';
 import SectionNineteen from './sections/19-completeness-consequences-iii.mdx';
 import A3 from './sections/A3.mdx';
 import SectionTwenty from './sections/20-connectedness-intervals.mdx';
+import SectionTwentyOne from './sections/21-decimal-expansions.mdx';
 
 export interface SectionMetadata {
   slug: string;
@@ -169,5 +170,11 @@ export const sections: SectionMetadata[] = [
     title: '20. Connectedness of Intervals',
     sectionNumber: '20',
     component: SectionTwenty,
+  },
+  {
+    slug: '21-decimal-expansions',
+    title: '21. Decimal Expansions',
+    sectionNumber: '21',
+    component: SectionTwentyOne,
   },
 ];

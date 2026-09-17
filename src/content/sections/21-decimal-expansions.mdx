@@ -1,0 +1,76 @@
+import Definition from '../../components/Definition';
+import Lemma from '../../components/Lemma';
+import Proof from '../../components/Proof';
+import PreviewLink from '../../components/PreviewLink';
+import Proposition from '../../components/Proposition';
+import Corollary from '../../components/Corollary';
+import Remark from '../../components/Remark';
+
+<Proposition id="20.1">
+    (Every real number in $[0,1)$ has a unique decimal expansion) $\forall x\in[0,1),\exists$ a unique function $a:\N\to\{0,\dots,9\}$ such
+    that, writing $a_n$ for $a(n) \ \forall n\in\N$, we have
+    $$
+        \sum_{i=1}^n\frac{a_i}{10^i}\leq x\lt\left(\sum_{i=1}^n\frac{a_i}{10^i}\right)+\frac{1}{10^n}, \ \forall \ n\in \N.
+    $$
+    <Proof>
+        - Uniqueness: Suppose $a,a'$ are functions $\N\to\{0,\dots,9\}$ such that
+        $$
+        (*)\begin{cases}
+            &\sum_{i=1}^n\frac{a_i}{10^i}\leq x\lt \left(\sum_{i=1}^n\frac{a_i}{10^i}\right)+\frac{1}{10^n}, \ \forall \ n\in \N,\\
+            &\sum_{i=1}^n\frac{a_i'}{10^i}\leq x\lt \left(\sum_{i=1}^n\frac{a_i'}{10^i}\right)+\frac{1}{10^n}, \ \forall \ n\in \N.
+        \end{cases}
+        $$
+        We will prove that $a_n=a_n'\ \forall n\in\N$ by induction on $n$. When $n=1$, we have by (*),
+        $$
+            \frac{a_1}{10}\leq x\lt \frac{a_1+1}{10},\frac{a_1'}{10}\leq x\lt \frac{a_1'+1}{10}.\\
+        $$
+        $$
+            \begin{align*}
+                &\implies a_1'\lt a_1+1\text{ and }a_1\lt a_1'+1\implies |a_1-a_1'|\lt 1\\
+                &\implies a_1=a_1'\text{ since both are integers.}
+            \end{align*}
+        $$
+        Suppose we have proven that $a_i=a_i'$ for $i\in\{1,\dots,n\}$. By (*) with $n+1$ in place of $n$, we have
+        $$
+        \begin{align*}
+            & \sum_{i=1}^{n+1}\frac{a_i}{10^i}\leq x\lt \left(\sum_{i=1}^{n+1}\frac{a_i}{10^i}\right)+\frac{1}{10^{n+1}},\\
+            & \sum_{i=1}^{n+1}\frac{a_i'}{10^i}\leq x\lt \left(\sum_{i=1}^{n+1}\frac{a_i'}{10^i}\right)+\frac{1}{10^{n+1}}\\
+            \implies & \frac{a_{n+1}}{10^{n+1}}\leq x - \sum_{i=1}^{n}\frac{a_i}{10^i} \lt  \frac{a_{n+1}}{10^{n+1}}+\frac{1}{10^{n+1}},\\
+            & \frac{a_{n+1}'}{10^{n+1}}\leq x - \sum_{i=1}^{n}\frac{a_i'}{10^i} \lt  \frac{a_{n+1}'}{10^{n+1}}+\frac{1}{10^{n+1}}\\
+            \implies & a_{n+1}'\lt a_{n+1}+1\text{ and }a_{n+1}\lt a_{n+1}'+1\\
+            \implies & |a_{n+1}'-a_{n+1}|\lt 1\text{ and hence }a_{n+1}=a_{n+1}'\text{ since both are integers.}
+        \end{align*}
+        $$
+        By induction, $a_n=a_n' \ \forall \ n\in \N$.
+        - Existence: Note that the desired inequality can be written as follows:
+        $$
+            \frac{a_n+\dots+10^{n-1}a_1}{10^n}=\sum_{i=1}^n\frac{a_i}{10^i}\leq x\lt \left(\sum_{i=1}^n\frac{a_i}{10^i}\right)+\frac{1}{10^n}=\frac{(a_n+\dots+10^{n-1}a_1)+1}{10^n}.
+        $$
+        Let $b_n=a_n+\dots+10^{n-1}a_1$. Then $a_1,a_2,\dots$ can be reconstructed from $b_1,b_2,\dots$, so we will find the latter instead. 
+        $\forall n\in \N,$ by the <PreviewLink reference="Archimedean Property">Archimedean property</PreviewLink> with $a=\frac{1}{10^n},b=x$,
+        $\exists b_n\in\N\cup\{0\}$ such that
+        $$
+            \frac{b_n}{10^n}\leq x\lt \frac{b_n+1}{10^n}.
+        $$
+        Define $a_1=b_1$ and $a_n=b_n-10\cdot b_{n-1} \ \forall n\geq 2$. Then $\forall n\in\N,$
+        $$
+            \sum_{i=1}^n\frac{a_i}{10^i}=\frac{b_n}{10^n},
+        $$
+        so
+        $$
+            \sum_{i=1}^n\frac{a_i}{10^i}\leq x\lt \left(\sum_{i=1}^n\frac{a_i}{10^i}\right)+\frac{1}{10^n}.
+        $$
+        It remains to prove that $a_n\in\{0,\dots,9\} \ \forall n\in \N$. For $n=1$, from
+        $$
+            \frac{b_n}{10^n}\leq x\lt \frac{b_n}{10^n}+\frac{1}{10^n}
+        $$
+        and
+        $$
+        \begin{aligned}
+            &\frac{10\cdot b_{n-1}}{10^n}=\frac{b_{n-1}}{10^{n-1}}\leq x\lt \frac{b_{n-1}}{10^{n-1}}+\frac{1}{10^{n-1}}=\frac{10\cdot b_{n-1}+10}{10^n}\\
+            \implies & 10\cdot b_{n-1}\lt b_n+1\text{ and }b_n\lt 10\cdot b_{n-1}+10\\
+            \implies &-1\lt a_n=b_n-10\cdot b_{n-1}\lt 10\implies a_n\in \{0,\dots, 9\}.
+        \end{aligned}
+        $$
+    </Proof>
+</Proposition>
