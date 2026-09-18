@@ -1,0 +1,131 @@
+import Definition from '../../components/Definition';
+import Lemma from '../../components/Lemma';
+import Proof from '../../components/Proof';
+import PreviewLink from '../../components/PreviewLink';
+import Proposition from '../../components/Proposition';
+import Corollary from '../../components/Corollary';
+import Remark from '../../components/Remark';
+import Example from '../../components/Example';
+
+<Definition id="22.1" label="Lower bound" id="lower-bound">
+    Let $E\subseteq\R$.
+    1. We say that $a\in\R$ is a lower bound of $E$ is $a\leq x \ \forall x\in E$.
+    2. $E$ is said to be bounded from below if it has a lower bound.
+</Definition>
+
+<Definition id="22.2" label="Greatest Lower Bound" id="greatest-lower-bound">
+    Let $E\subseteq\R$. We say that $a\in\R$ is a greatest lower bound if
+    1. $a$ is a lower bound of $E$.
+    2. $b\leq a \ \forall $ lower bounds of $E$ (Equivalently, if $b\gt a$ then $b$ is not a lower bound of $E$).
+</Definition>
+
+<Lemma id="22.3">
+    Given $E\subseteq\R$, define $-E=\{-x \ | \ x\in E\}$. Then
+    <Lemma.Substatement>
+        <Lemma.Substatement.Item id="22.3.1">
+            $a$ is a lower bound of $E$ if and only if $-a$ is an <PreviewLink id="15.1.1">upper bound</PreviewLink> of $-E$.
+            <Proof>
+                - $(\Rightarrow)$ Since $a\leq x \ \forall x\in E$, we have $-a\geq -x \ \forall x\in E\implies -a\geq y\ \ forall y\in -E$, so
+                $-a$ is an upper bound of $E$.
+                - $(\Leftarrow)$ Since $-a\geq y \ \forall y\in -E$ and since $-x\in -E$ whenever $x\in E$, we have
+                $-a\geq -x \ \forall x\in E\implies a\leq x \ \forall x\in E$, so $a$ is a lower bound of $E$.
+            </Proof>
+        </Lemma.Substatement.Item>
+        <Lemma.Substatement.Item id="22.3.2">
+            $a$ is a greatest lower bound of $E$ if and only if $-a$ is a <PreviewLink id="15.2">least upper bound</PreviewLink> of $-E$.
+            <Proof>
+                - $(\Rightarrow)$ By assumption and (1), $-a$ is an upper bound of $-E$. If $b$ is an upper bound of $-E$, then since $b=-(-b)$, by (1)
+                we have that $-b$ is a lower bound of $E\implies -b\leq a$ since $a$ is a greatest lower bound of $E$ by assumption
+                $\implies b\geq -a$.
+                - $(\Leftarrow)$ By assumption and (1), $a$ is a lower bound of $E$. If $b$ is a lower bound of $E$, then by (1) again,
+                $-b$ is an upper bound of $-E\implies -b\geq -a$ since $-a$ is a least upper bound of $-E$ by assumption $\implies b\leq a$.
+            </Proof>
+        </Lemma.Substatement.Item>
+    </Lemma.Substatement>
+</Lemma>
+
+<Remark id="22.4">
+    <Remark.Substatement>
+        <Remark.Substatement.Item id = "22.4.1">
+            A subset $E\subseteq\R$ can have at most one <PreviewLink id="22.2">greatest lower bound</PreviewLink>
+            (<PreviewLink id="22.3.2">Lemma 22.3.2</PreviewLink> + <PreviewLink id="15.3">Lemma 15.3</PreviewLink>).
+            Hence if $E\subseteq \R$ has a greatest lower bound, it is the unique greatest lower bound. In this case we denote it by $\inf E$ (the infimum of $E$).
+        </Remark.Substatement.Item>
+        <Remark.Substatement.Item id = "22.4.2">
+            If $E\subseteq \R$ is non-empty and <PreviewLink id="22.1">bounded from below</PreviewLink>, then it has a greatest lower bound.
+            Furthermore, in this case $-E$ is non-empty and <PreviewLink id="15.1">bounded from above</PreviewLink>, and $\inf E=-\sup (-E)$.
+            <Proof>
+                By assumption and <PreviewLink id="22.3.1">Lemma 22.3.1</PreviewLink>, $-E$ is non-empty and bounded from above, so by
+                <PreviewLink id="16.1">completeness</PreviewLink>, $-E$ has a <PreviewLink id="15.2">least upper bound</PreviewLink>, call it $a$.
+                Then Lemma 22.3.2 implies that $-a$ is a greatest lower bound of $E$. Moreover, $-a=\inf E$ and $a=\sup(-E)$, so indeed $\inf E=-\sup(-E)$.
+            </Proof>
+        </Remark.Substatement.Item>
+    </Remark.Substatement>
+</Remark>
+
+<Example id="22.5">
+    <Example.Substatement>
+        <Example.Substatement.Item id="22.5.1">
+            $E=\{\frac{1}{n} \ | \ n \in\N\}$. Then <PreviewLink id ="22.2">$\inf E$</PreviewLink>$=0$.
+            <Proof>
+                $\frac 1 n \geq 0 \ \forall n\in\N$, so $0$ is a <PreviewLink id="22.1">lower bound</PreviewLink> of $E$. Also, $\forall b\gt 0$,
+                by the <PreviewLink reference="Archimedean Property">Archimedean property</PreviewLink>, $\exists n\in\N$ such that
+                $$
+                    n\gt \frac{1}{b}\implies \frac{1}{n}\lt b,
+                $$
+                so $b$ is not a lower bound of $E$.
+            </Proof>
+        </Example.Substatement.Item>
+        <Example.Substatement.Item id="22.5.2">
+            $E=\{r^n \ | \ n\in\N\}$, where $0\lt r\lt 1$. Then $\inf E=0$.
+            <Proof>
+                Again, $r^n\gt 0 \ \forall n\in \N$ so $0$ is a lower bound. To prove that $0$ is the greatest lower bound, we need some
+                estimates on $r^n$. Write $a=\frac{1}{r}\gt 0$. Then $a^n-1=(a-1)(a^{n-1}+\dots+1)\geq n(a-1)$.
+                $$
+                \begin{aligned}
+                    &\implies a^n\geq n(a-1)+1\qquad \forall n\in\N\\
+                    &\implies r^n\leq \frac{1}{1+n(\frac{1}{r}-1)}\qquad\forall n\in \N.
+                \end{aligned}
+                $$
+                Now, $\forall \delta\in (0,1]$, by the Archimedean property, $\exists n\in\N$ such that 
+                $$
+                    n\left(\frac{1}{r}-1\right)\gt\frac{1}{\delta}-1\implies\frac{1}{1+n(\frac{1}{r}-1)}\lt \delta\implies r^n\lt\delta.
+                $$
+                So $\delta$ is not a lower bound of $E \ \forall  \ 0\lt\delta\leq 1\implies \delta$ is not a lower bound of
+                $E  \ \forall \delta \gt 0$.
+            </Proof>
+        </Example.Substatement.Item>
+    </Example.Substatement>
+</Example>
+
+
+<Proposition id="22.6">
+    Let $A\subseteq \R$ be non-empty and <PreviewLink id="22.1">bounded from below</PreviewLink>.
+    <Proposition.Substatement>
+        <Proposition.Substatement.Item id="22.6.1">
+            $\forall\delta\gt 0,\exists x\in A$ such that $\inf A\leq x\lt \inf A+\delta$,
+            <Proof>
+                $\inf A$ exists by <PreviewLink id="22.4.2">Remark 22.4.2</PreviewLink>. $\forall \delta \gt 0$, since $\inf A+\delta\gt\inf A$,
+                it is not a lower bound of $A\implies \exists x\in A$ such that $x\lt\inf A+\delta$. Since $\inf A$ is a lower bound of $A$,
+                we also have $x\geq \inf A$.
+            </Proof>
+        </Proposition.Substatement.Item>
+        <Proposition.Substatement.Item id ="22.6.2">
+            <PreviewLink reference="Closure">$\overline A$</PreviewLink> is non-empty and bounded from below as well. Morevoer, $\inf A=\inf\overline A$.
+            <Proof>
+                Since $A\neq \emptyset$ and $A\subseteq\overline A$, we have $\overline A\neq \emptyset$. $\forall x\in\overline A$ and
+                $\forall\delta \gt 0$, $(x-\delta,x+\delta)\cap A\neq \emptyset$. Taking $y\in (x-\delta, x+\delta)\cap A$, we have
+                $x\gt y-\delta\geq \inf A-\delta$.
+
+                Hence $\inf A-\delta$ is a lower bound of $\overline A \ \forall \delta\gt 0$. In particular, $\overline A$ is
+                bounded from below. By <PreviewLink id="22.4.2">Remark 22.4.2</PreviewLink>, $\inf \overline A$ exists, and so
+                $\inf \overline A\geq \inf A-\delta \ \forall \delta \gt 0$. This implies $\underline{\inf \overline A\geq \inf A}$
+                (If not, let $\delta=\frac{\inf A+\inf \overline A}{2}$, then $\delta \gt 0$ but
+                $\inf A-\delta=\frac{\inf A+\inf \overline A}{2}\gt \inf \overline A$).
+
+                On the other hand, since $A\subseteq \overline A$, $\inf \overline A$ is a lower bound of
+                $A\implies \underline{\inf \overline A\leq \inf A}$. Thus we have shown that $\inf A=\inf \overline A$.
+            </Proof>
+        </Proposition.Substatement.Item>
+    </Proposition.Substatement>
+</Proposition>

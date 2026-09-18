@@ -23,6 +23,7 @@ import SectionNineteen from './sections/19-completeness-consequences-iii.mdx';
 import A3 from './sections/A3.mdx';
 import SectionTwenty from './sections/20-connectedness-intervals.mdx';
 import SectionTwentyOne from './sections/21-decimal-expansions.mdx';
+import SectionTwentyTwo from './sections/22-greatest-lower-bounds.mdx';
 
 export interface SectionMetadata {
   slug: string;
@@ -176,5 +177,11 @@ export const sections: SectionMetadata[] = [
     title: '21. Decimal Expansions',
     sectionNumber: '21',
     component: SectionTwentyOne,
+  },
+  {
+    slug: '22-greatest-lower-bounds',
+    title: '22. Greatest Lower Bounds',
+    sectionNumber: '22',
+    component: SectionTwentyTwo,
   },
 ];
