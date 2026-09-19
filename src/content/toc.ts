@@ -25,6 +25,7 @@ import SectionTwenty from './sections/20-connectedness-intervals.mdx';
 import SectionTwentyOne from './sections/21-decimal-expansions.mdx';
 import SectionTwentyTwo from './sections/22-greatest-lower-bounds.mdx';
 import SectionTwentyThree from './sections/23-sequences-and-limits-i.mdx';
+import SectionTwentyFour from './sections/24-sequences-and-limits-ii.mdx';
 
 export interface SectionMetadata {
   slug: string;
@@ -190,5 +191,11 @@ export const sections: SectionMetadata[] = [
     title: '23. Sequences and Limits (I)',
     sectionNumber: '23',
     component: SectionTwentyThree,
+  },
+  {
+    slug: '24-sequences-and-limits-ii',
+    title: '24. Sequences and Limits (II)',
+    sectionNumber: '24',
+    component: SectionTwentyFour,
   },
 ];

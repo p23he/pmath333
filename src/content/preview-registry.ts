@@ -993,7 +993,7 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     slug: '23-sequences-and-limits-i',
     id: 'sequence',
     title: 'Definition sequence',
-    previewText: 'A sequence in $\\R^d$ is a function $a:\\N\\to\\R^d$. More generally, for $E\\subseteq\\R^d$, a sequence in $E$ os a function\n$a:\\N\\to\\R^d$.',
+    previewText: 'A sequence in $\\R^d$ is a function $a:\\N\\to\\R^d$. More generally, for $E\\subseteq\\R^d$, a sequence in $E$ is a function\n$a:\\N\\to\\R^d$.',
   },
   '23-sequences-and-limits-i#22.1': {
     slug: '23-sequences-and-limits-i',
@@ -1057,7 +1057,7 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     slug: '23-sequences-and-limits-i',
     id: '23.6',
     title: 'Proposition 23.6',
-    previewText: 'Let $(\\vec a_n)$ be a sequence in $\\R^d$ and suppose $(\\vec a_n)$\n$(\\vec a_n)$ is bounded.\n$(\\vec a_n)$ is Cauchy.',
+    previewText: 'Let $(\\vec a_n)$ be a sequence in $\\R^d$ and suppose $(\\vec a_n)$\n$(\\vec a_n)$ is bounded.',
   },
   '23-sequences-and-limits-i#23.6.1': {
     slug: '23-sequences-and-limits-i',
@@ -1070,6 +1070,12 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     id: '23.6.2',
     title: 'Proposition 23.6.2',
     previewText: '$(\\vec a_n)$ is Cauchy.',
+  },
+  '24-sequences-and-limits-ii#24.1': {
+    slug: '24-sequences-and-limits-ii',
+    id: '24.1',
+    title: 'Proposition 24.1',
+    previewText: 'Let $(\\vec a_n)$ be a sequence in $\\R^d$. Write $\\vec a_n=(a_{n1},\\dots,a_{nd})$\n$\\forall n$. Then $\\vec a_n\\to\\vec x$ as $n \\to\\infty$ if and only if $a_{ni}\\to x_i$ as $n\\to\\infty \\ \\forall i\\in\\{1,\\dots,d\\}$.',
   },
   'A1#A1.2.1': {
     slug: 'A1',
