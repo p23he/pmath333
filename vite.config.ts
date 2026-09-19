@@ -14,6 +14,7 @@ const katexMacros = {
   '\\trianglegeq': '\\overset{\\Delta}\\geq',
   '\\emptyset': '\\varnothing',
   '\\epsilon': '\\varepsilon',
+  '\\dist': '\\text{dist}',
 };
 
 export default defineConfig({

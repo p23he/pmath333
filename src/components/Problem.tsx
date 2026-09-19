@@ -27,7 +27,7 @@ function Problem({
     <Statement
       id={id}
       label={label}
-      title={title ?? label}
+      title={title ?? ''}
       variant="problem"
       number={statementNumber}
       showNumber={showNumber}

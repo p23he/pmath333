@@ -1,0 +1,230 @@
+import Problem from '../../components/Problem';
+import Proof from '../../components/Proof';
+import PreviewLink from '../../components/PreviewLink';
+
+<Problem id="A4.1">
+    (8 points) Let $A,B\subseteq\R$ be non-empty and <PreviewLink label="Lower bound">bounded from below</PreviewLink>. Define
+    $A+B=\{a+b\mid a\in A,\ b\in B\}$. Prove that $A+B$ is non-empty and bounded from below, and that
+    <PreviewLink id id="22.2">$\inf$</PreviewLink>$(A+B)=\inf A+\inf B$.
+    <Proof>
+        By <PreviewLink id="22.4.2">Remark 22.4.2</PreviewLink>, $\inf A$ and $\inf B$ exist. Since $A$ and $B$ are non-empty,
+        there exist $a_0\in A$ and $b_0\in B$, so $a_0+b_0\in A+B$. Hence $A+B\neq\emptyset$.
+        Also, for every $a\in A$ and $b\in B$, we have $a\geq\inf A$ and $b\geq\inf B$, hence
+        $$
+            a+b\geq\inf A+\inf B.
+        $$
+        Therefore $\inf A+\inf B$ is a lower bound of $A+B$, so $A+B$ is bounded from below. In particular,
+        $\inf(A+B)$ exists.
+
+        We now prove the equality. Since $\inf A+\inf B$ is a lower bound of $A+B$, it follows that
+        $$
+            \inf(A+B)\geq\inf A+\inf B.
+        $$
+        Conversely, let $\delta>0$. By <PreviewLink id="22.6.1">Proposition 22.6.1</PreviewLink>, there exist $a\in A$ and $b\in B$ such that
+        $$
+            \inf A\leq a\lt \inf A+\frac{\delta}{2},\qquad \inf B\leq b\lt \inf B+\frac{\delta}{2}.
+        $$
+        Adding these inequalities gives
+        $$
+            a+b\lt \inf A+\inf B+\delta.
+        $$
+        Since $a+b\in A+B$, it follows that
+        $$
+            \inf(A+B)\leq a+b\lt \inf A+\inf B+\delta.
+        $$
+        Since this holds for every $\delta>0$, it must be that
+        $$
+            \inf(A+B)\leq\inf A+\inf B.
+        $$
+        Combining the two inequalities gives
+        $$
+            \inf(A+B)=\inf A+\inf B.
+        $$
+    </Proof>
+</Problem>
+
+<Problem id="A4.2">
+    (6 points) Let $E$ be a non-empty subset of $\R$. Suppose $a$ is an <PreviewLink id="15.1.1">upper bound</PreviewLink> and there is a
+    <PreviewLink id="sequence">sequence</PreviewLink> in $E$ <PreviewLink reference="converge">converging</PreviewLink> to $a$.
+    Prove that $a=\sup E$.
+    <Proof>
+        Since $E$ is bounded above by $a$, the <PreviewLink id="16.1">completeness axiom</PreviewLink> implies that <PreviewLink id="15.2">$\sup E$</PreviewLink> exists.
+        By definition, $\sup E\leq a.$
+        
+        By assumption, there exists a sequence $(a_n)$ with $a_n\in E$ for all $n$ and $a_n\to a$ as $n\to\infty$. Let $\epsilon>0$. Then
+        there exists $N\in\N$ such that
+        $$
+            |a_n-a|\lt \epsilon \qquad \forall n\geq N.
+        $$
+        In particular, for $n=N$ we have
+        $$
+            a\lt a_N+\epsilon.
+        $$
+        Since $a_N\in E$ and $a_N\leq\sup E$, we get
+        $$
+            a\lt \sup E+\epsilon.
+        $$
+        This holds for every $\epsilon>0$. It immediately follows that $a\leq\sup E$ (since if otherwise $a\gt \sup E$, then we could
+        choose $\epsilon=a-\sup E\gt 0$ would give $a\lt\sup E+(a-\sup E)=a$, a contradiction).
+
+        Thus we have achieved equality.
+    </Proof>
+</Problem>
+
+<Problem id="A4.3" label="distance">
+    (14 points) Let $C$ be a non-empty <PreviewLink label="Closedness">closed</PreviewLink> subset of $\R^n$. Given $\vec x\in\R^n$, define
+    $$
+        \dist(\vec x, C)=\inf\{\|\vec x-\vec a\|\mid \vec a\in C\}.
+    $$
+    <Problem.Substatement>
+        <Problem.Substatement.Item id="A4.3.1">
+            Prove that the <PreviewLink reference="greatest-lower-bound">infimum</PreviewLink> indeed exists.
+            <Proof>
+                Since $C$ is non-empty, there exists some $\vec a\in C$. Then $\|\vec x-\vec a\|$ belongs to the set
+                $$
+                    \{\|\vec x-\vec a\|\mid \vec a\in C\},
+                $$
+                so the set is non-empty. Also, for every $\vec a\in C$ we have $\|\vec x-\vec a\|\geq 0$, so the set is bounded below by $0$.
+                By <PreviewLink id="22.4.2">Remark 22.4.2</PreviewLink>, the infimum exists.
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="A4.3.2">
+            Prove that $\dist(\vec x, C)=0$ if and only if $\vec x\in C$.
+            <Proof>
+                - $(\Rightarrow)$: Assume $\dist(\vec x, C)=0$. By definition, $\inf\{\|\vec x-\vec a\| \ | \ \vec a\in C\}=0$.
+                Since $\|\vec x-\vec a\| > 0$ only if $\vec a=\vec x$. By <PreviewLink id="22.6">Proposition 22.6</PreviewLink>,
+                $\forall\delta>0,\exists d\in \{\|\vec x-\vec a\| \ | \ \vec a\in C\}$ such that $d \lt  \delta$.
+                By construction of the set, $\exists \vec a\in C$ such that $\|\vec x-\vec a\|=d\lt \delta$, i.e.,
+                $\vec a\in B_\delta(\vec x)$. Thus we have shown $B_\delta(\vec x)\cap C\neq \emptyset$ for any positive $\delta$.
+                So by definition of the <PreviewLink reference="Closure">closure</PreviewLink>, $\vec x\in\overline C$.
+                <PreviewLink id="7.1.1">Since $C$ is closed, $\vec x\in \overline C=C$</PreviewLink>.
+                - $(\Leftarrow)$: If $\vec x\in C$, then $\|\vec x-\vec x\|=0$ belongs to the set
+                $
+                    \{\|\vec x-\vec a\|\mid \vec a\in C\}.
+                $
+                Since all values in this set are non-negative, $0$ is the greatest lower bound. Therefore
+                $\dist(\vec x,C)=0$.
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="A4.3.3">
+            Suppose $\vec x\notin C$. Prove that $\dist(\vec x,C)=\sup E$, where
+            $$
+                E=\{r>0\mid B_r(\vec x)\cap C=\emptyset\}.
+            $$
+            <Proof>
+                By <PreviewLink id="A3.3">Assignment 3 Problem 3.1</PreviewLink>, the <PreviewLink reference="least-upper-bound">supremum</PreviewLink>
+                of $E$ exists and satisfies
+                $$
+                    \sup E\leq\|\vec x-\vec a\|\qquad \forall\vec a\in C.
+                $$
+                Therefore $\sup E$ is a lower bound for the set $\{\|\vec x-\vec a\|\mid \vec a\in C\}$, so
+                $$
+                    \sup E\leq \dist(\vec x,C).
+                $$
+                Now let $\vec a\in C$. Since $\dist(\vec x,C)$ is the infimum of the distances, we have
+                $\|\vec x-\vec a\|\geq\dist(\vec x,C)$. Hence $\vec a\notin B_{\dist(\vec x,C)}(\vec x)$, so
+                $$
+                    B_{\dist(\vec x,C)}(\vec x)\cap C=\emptyset.
+                $$
+                Thus $\dist(\vec x,C)\in E$, and by the definition of supremum,
+                $$
+                    \dist(\vec x,C)\leq\sup E.
+                $$
+                Combining both inequalities gives
+                $$
+                    \dist(\vec x,C)=\sup E.
+                $$
+            </Proof>
+        </Problem.Substatement.Item>
+    </Problem.Substatement>
+</Problem>
+
+<Problem id="A4.4">
+    (12 points)
+    <Problem.Substatement>
+        <Problem.Substatement.Item id="A4.4.1">
+            Let $E\subseteq\R^d$ be non-empty. Prove that $\vec x\in$ <PreviewLink reference="Closure">$\overline E$</PreviewLink>
+            if and only if there exists a <PreviewLink id="sequence">sequence</PreviewLink> in $E$ <PreviewLink reference="converge">converging</PreviewLink>
+            to $\vec x$.
+            <Proof>
+                - $(\Leftarrow)$: Suppose $(\vec a_n)$ is a sequence in $E$ with $\vec a_n\to\vec x$. Let $\epsilon>0$. Then there exists $N\in\N$ such that
+                $$
+                    \|\vec a_N-\vec x\|\lt \epsilon.
+                $$
+                Since $\vec a_N\in E$ and $\vec a_N\in B_\epsilon(\vec x)$, we have shown every open ball around $\vec x$ shares an element with $E$.
+                Hence $\vec x\in\overline E$.
+
+                - $(\Rightarrow)$: Assume $\vec x\in\overline E$. By definition, $\forall\delta\gt 0, B_\delta(\vec x)\cap E\neq\emptyset$.
+                Using this fact, we will choose increasingly smaller $\delta$'s to create our desired sequence.
+                Let $\vec a_n\in B_{1/n}(\vec x)\cap E$ for each $n\in\N$, which is possible from what we just said. Then $\vec a_n\in E$ and
+                $$
+                    \|\vec a_n-\vec x\|\lt \frac{1}{n}.
+                $$
+                Given $\epsilon>0$, by the <PreviewLink id="17.1">Archimedean property</PreviewLink>, there exists $N\in\N$ such that
+                $\frac{1}{N}\lt \epsilon$. For all $n\geq N$,
+                $$
+                    \|\vec a_n-\vec x\|\lt \frac{1}{n}\leq\frac{1}{N}\lt \epsilon.
+                $$
+                Thus $\vec a_n\to\vec x$.
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="A4.4.2">
+            Let $C\subseteq\R^d$ be a non-empty <PreviewLink label="Convexity">convex</PreviewLink> set. Use part (a) to prove that $\overline C$ is convex.
+            <Proof>
+                Let $\vec x,\vec y\in\overline C$ and $t\in[0,1]$. By part (a), there exist sequences $(\vec a_n)$ and $(\vec b_n)$ in $C$ such that
+                $$
+                    \vec a_n\to\vec x,\qquad \vec b_n\to\vec y.
+                $$
+                By <PreviewLink id="24.4">Proposition 24.4</PreviewLink>, limits preserve vector operations, so
+                $$
+                    t\vec a_n+(1-t)\vec b_n\to t\vec x+(1-t)\vec y.
+                $$
+                Since $C$ is convex, each term $t\vec a_n+(1-t)\vec b_n$ lies in $C$. Thus we have produced a sequence in $C$ converging to
+                $t\vec x+(1-t)\vec y$. By part (a) again, this implies
+                $$
+                    t\vec x+(1-t)\vec y\in\overline C.
+                $$
+                Hence $\overline C$ is convex.
+            </Proof>
+        </Problem.Substatement.Item>
+    </Problem.Substatement>
+</Problem>
+
+<Problem id="A4.5">
+    (10 points) Given $C>0$ and $r\in(0,1)$, suppose $(\vec a_n)_{n\in\N}$ is a <PreviewLink id="sequence">sequence</PreviewLink> in $\R^d$ satisfying
+    $$
+        \|\vec a_{n+1}-\vec a_n\|\leq Cr^n \qquad \forall n\in\N.
+    $$
+    Prove that $(\vec a_n)_{n\in\N}$ is a <PreviewLink reference="cauchy">Cauchy</PreviewLink> sequence.
+    <Proof>
+        Let $n,m\in \N$ and for the time being assume $n>m$. Then by successive applications of the triangle inequality,
+        $$
+        \begin{aligned}
+            \|\vec a_n-\vec a_m\|&=\|\vec a_n-\vec a_{n-1}+\vec a_{n-1}-\vec a_m\|\\
+            &\triangleleq \|\vec a_n-\vec a_{n-1}\|+\|\vec a_{n-1}-\vec a_m\|\\
+            &\triangleleq \|\vec a_n-\vec a_{n-1}\|+\|\vec a_{n-1}-\vec a_{n-2}\|+\dots+\|\vec a_{m+1}-\vec a_m\|\\
+            &=\sum_{i=m}^{n-1} \|\vec a_{i+1}-\vec a_i\|
+        \end{aligned}
+        $$
+        Applying our assumption, we get
+        $$
+        \begin{aligned}
+            \|\vec a_n-\vec a_m\|&\leq\sum_{i=m}^{n-1}\|\vec a_{i+1}-\vec a_i\|\\
+            &\leq \sum_{i=m}^{n-1} Cr^i\\
+            &=Cr^m\sum_{i=0}^{n-m-1}r^i\\
+            &=Cr^m\frac{1-r^{n-m}}{1-r}\\
+            &\lt \frac{Cr^m}{1-r}\\
+            &\leq\frac{Cr^N}{1-r}
+        \end{aligned}
+        $$
+        for all $n>m\geq N$ for an $N\in \N$ which we will choose now. Letting $\epsilon>0$, by the proof in
+        <PreviewLink id="22.5.2">Example 22.5.2</PreviewLink>,
+        we know $\exists N\in\N$ such that $r^N\lt \delta$ for any $\delta>0$. Using this $N$ and setting $\delta=\frac{1-r}{C}\epsilon$ yields
+        $$
+            \|\vec a_n-\vec a_m\|\leq \frac{Cr^N}{1-r}\lt  \epsilon.
+        $$
+        If we were to repeat the argument for $m\geq n$ we would reach the same conclusion
+        (if $m=n$ then the magnitude would trivially always be 0, which is less than any $\epsilon$). Thus we have shown the sequence is Cauchy.
+    
+    </Proof>
+</Problem>

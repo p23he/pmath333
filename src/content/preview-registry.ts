@@ -749,8 +749,8 @@ export const previewRegistry: Record<string, PreviewEntry> = {
   '15-least-upper-bounds#15.2': {
     slug: '15-least-upper-bounds',
     id: '15.2',
-    label: 'Least upper bound',
-    title: 'Least upper bound',
+    label: 'least-upper-bound',
+    title: 'least-upper-bound',
     previewText: 'Let $E\\subseteq\\R$. We say that $a\\in\\R$ is a least upper bound of $E$ if\n$a$ is an upper bound of $E$.\n$a\\leq b$ for all upper bounds $b$ of $E$. (Equivalently, if $b\\lt a$ then $b$ is not an upper bound of $E$.)',
   },
   '15-least-upper-bounds#15.2.1': {
@@ -931,7 +931,7 @@ export const previewRegistry: Record<string, PreviewEntry> = {
   '22-greatest-lower-bounds#22.2': {
     slug: '22-greatest-lower-bounds',
     id: '22.2',
-    label: 'Greatest Lower Bound',
+    label: 'greatest-lower-bound',
     title: 'Greatest Lower Bound',
     previewText: 'Let $E\\subseteq\\R$. We say that $a\\in\\R$ is a greatest lower bound if\n1. $a$ is a lower bound of $E$.\n2. $b\\leq a \\ \\forall $ lower bounds of $E$ (Equivalently, if $b\\gt a$ then $b$ is not a lower bound of $E$).',
   },
@@ -958,6 +958,18 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     id: '22.4',
     title: 'Remark 22.4',
     previewText: 'A subset $E\\subseteq\\R$ can have at most one greatest lower bound\n(Lemma 22.3.2 + Lemma 15.3).\nHence if $E\\subseteq \\R$ has a greatest lower bound, it is the unique greatest lower bound. In this case we denote it by $\\inf E$ (the infimum of $E$).\nIf $E\\subseteq \\R$ is non-empty and bounded from below, then it has a greatest lower bound.\nFurthermore, in this case $-E$ is non-empty and bounded from above, and $\\inf E=-\\sup (-E)$.',
+  },
+  '22-greatest-lower-bounds#22.4.1': {
+    slug: '22-greatest-lower-bounds',
+    id: '22.4.1',
+    title: 'Remark 22.4.1',
+    previewText: 'A subset $E\\subseteq\\R$ can have at most one greatest lower bound\n(Lemma 22.3.2 + Lemma 15.3).\nHence if $E\\subseteq \\R$ has a greatest lower bound, it is the unique greatest lower bound. In this case we denote it by $\\inf E$ (the infimum of $E$).',
+  },
+  '22-greatest-lower-bounds#22.4.2': {
+    slug: '22-greatest-lower-bounds',
+    id: '22.4.2',
+    title: 'Remark 22.4.2',
+    previewText: 'If $E\\subseteq \\R$ is non-empty and bounded from below, then it has a greatest lower bound.\nFurthermore, in this case $-E$ is non-empty and bounded from above, and $\\inf E=-\\sup (-E)$.',
   },
   '22-greatest-lower-bounds#22.5': {
     slug: '22-greatest-lower-bounds',
@@ -1160,7 +1172,19 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     slug: '25-sequences-and-limits-examples',
     id: '25.6',
     title: 'Example 25.6',
-    previewText: 'Given $x\\in[0,1)$, let $a:\\N\\to\\{0,\\dots,9\\}$ be as in Proposition 21.1, namely that\n$$\n\\sum_{i=1}^n\\frac{a_i}{10^i}\\leq x\\lt \\left(\\sum_{i=1}^n\\frac{a_i}{10^i}\\right)+\\frac{1}{10^n}, \\qquad \\forall \\ n\\in \\N.\n$$\nDefine\n$$\nq_n=\\sum_{i=1}^n\\frac{a_i}{10^i}.\n$$\nWe will verify directly that $(q_n)$ is a Cauchy sequence.',
+    previewText: 'Given $x\\in[0,1)$, let $a:\\N\\to\\{0,\\dots,9\\}$ be as in Proposition 21.1, namely that\n$$\n\\sum_{i=1}^n\\frac{a_i}{10^i}\\leq x\\lt \\left(\\sum_{i=1}^n\\frac{a_i}{10^i}\\right)+\\frac{1}{10^n}, \\qquad \\forall \\ n\\in \\N.\n$$\nDefine\n$$\nq_n=\\sum_{i=1}^n\\frac{a_i}{10^i}.\n$$\nWe will verify directly that $(q_n)$ is a Cauchy',
+  },
+  'A1#A1.1': {
+    slug: 'A1',
+    id: 'A1.1',
+    title: 'Problem A1.1',
+    previewText: '(6 points) Let $\\rho$ be a norm. Prove that for all $\\vec x,\\vec y\\in \\R^n$, we have\n$$\n|\\rho(\\vec x)-\\rho(\\vec y)|\\leq \\rho(\\vec x-\\vec y).\n$$',
+  },
+  'A1#A1.2': {
+    slug: 'A1',
+    id: 'A1.2',
+    title: 'Problem A1.2',
+    previewText: '(12 points) Let $\\vec x=(x_1,\\dots,x_n)\\in\\R^n$, define\n$$\n\\|\\vec x\\|_1\\defeq\\sum_{i=1}^n|x_i|\\text{ and }\\|\\vec x\\|_\\infty\\defeq\\underset{1\\leq i\\leq n}\\max |x_i|.\n$$\nProve that $\\|\\cdot\\|_1$ and $\\|\\cdot\\|_\\infty$ are indeed norms on $\\R^n$.',
   },
   'A1#A1.2.1': {
     slug: 'A1',
@@ -1174,6 +1198,24 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     title: 'Problem A1.2.2',
     previewText: 'Prove that $$\\|\\vec x\\|\\leq \\|\\vec x\\|_1\\leq \\sqrt n\\|\\vec x\\|.$$',
   },
+  'A1#A1.3': {
+    slug: 'A1',
+    id: 'A1.3',
+    title: 'Problem A1.3',
+    previewText: '(10 points) Let $\\vec x$ and $\\vec y$ be two elements of $\\R^n$ with $\\vec x\\neq \\vec 0$.\nProve that $|\\vec x\\cdot \\vec y|=\\|\\vec x\\|\\|\\vec y\\|$ if and only if there exists an $\\alpha\\in\\R$ such that $\\vec y=\\alpha\\vec x$.',
+  },
+  'A1#A1.4': {
+    slug: 'A1',
+    id: 'A1.4',
+    title: 'Problem A1.4',
+    previewText: '(10 points) Let $a_1, \\dots, a_n$ be non-zero numbers and suppose $A$ is an open\nsubset on $\\R^n$. Define\n$$\nB = \\big\\{ (a_1 x_1, \\cdots, a_n x_n) \\in \\R^n\\ |\\ (x_1, \\cdots, x_n) \\in A \\big\\}.\n$$\nProve that $B$ is open.',
+  },
+  'A1#A1.5': {
+    slug: 'A1',
+    id: 'A1.5',
+    title: 'Problem A1.5',
+    previewText: 'Let $A_1$ and $A_2$ be subsets of $\\R$ and consider their Cartesian product\n$$\nA_1\\times A_2=\\{(x_1,x_2)\\in \\R^2 \\ | \\ x_i\\in A_i \\text{ for }i=1,2\\}.\n$$\n(6 points) Prove that $A_1\\times A_2$ is open in $\\R^2$ if $A_1$ and $A_2$\nare open in $\\R$ (i.e. Cartesian products of sets open in $\\R$ are open in $\\R^2$).',
+  },
   'A1#A1.5.1': {
     slug: 'A1',
     id: 'A1.5.1',
@@ -1185,6 +1227,18 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     id: 'A1.5.2',
     title: 'Problem A1.5.2',
     previewText: '(6 points) Prove that $A_1\\times A_2$ is closed\nin $\\R^2$ if $A_1$ and $A_2$ are closed in $\\R$ (i.e. Cartesian products of sets closed in $\\R$ are closed in $\\R^2$).',
+  },
+  'A2#A2.1': {
+    slug: 'A2',
+    id: 'A2.1',
+    title: 'Problem A2.1',
+    previewText: '(10 points) Define\n$$\nE=\\{\\vec x\\in\\R^2\\mid \\|\\vec x\\|\\lt 1,\\ x_2>0\\}.\n$$\nFind, with proof, the interior, closure, and boundary of $E$.',
+  },
+  'A2#A2.2': {
+    slug: 'A2',
+    id: 'A2.2',
+    title: 'Problem A2.2',
+    previewText: '(12 points) Let $A$ and $B$ be two subsets of $\\R^n$.\nProve that $A^o\\cup B^o\\subseteq(A\\cup B)^o$ and that $A^o\\cap B^o=(A\\cap B)^o$.',
   },
   'A2#A2.2.1': {
     slug: 'A2',
@@ -1198,6 +1252,12 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     title: 'Problem A2.2.2',
     previewText: 'Let $n=1$ and find, with proof, examples of $A,B$ such that $A^o\\cup B^o\\ne(A\\cup B)^o$.',
   },
+  'A2#A2.3': {
+    slug: 'A2',
+    id: 'A2.3',
+    title: 'Problem A2.3',
+    previewText: '(8 points)\nProve that $\\{\\vec a_1,\\dots,\\vec a_k\\}$ is disconnected, for all $k\\in\\N$ larger than 1 and distinct elements $\\vec a_1,\\dots,\\vec a_k\\in\\R^n$ (i.e., finite sets are always disconnected).',
+  },
   'A2#A2.3.1': {
     slug: 'A2',
     id: 'A2.3.1',
@@ -1209,6 +1269,30 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     id: 'A2.3.2',
     title: 'Problem A2.3.2',
     previewText: 'Prove that $A=\\{\\vec x\\in\\R^n\\mid |x_1|=1\\}$ is disconnected.',
+  },
+  'A2#A2.4': {
+    slug: 'A2',
+    id: 'A2.4',
+    title: 'Problem A2.4',
+    previewText: '(10 points) Let $E\\subseteq\\R^n$ be connected and suppose $E\\subseteq A\\subseteq\\overline E$. Prove that $A$ is connected.',
+  },
+  'A2#A2.5': {
+    slug: 'A2',
+    id: 'A2.5',
+    title: 'Problem A2.5',
+    previewText: '(10 points) Let $E$ be a subset of $\\R^n$ and suppose $\\vec x\\in E$. Define\n$$\nC_{\\vec x}=\\bigcup\\{A\\subseteq E\\mid A\\text{ is connected and contains }\\vec x\\}.\n$$\nProve that $C_{\\vec x}$ is connected. (I.e., the union of all connected sets that share a point is connected).',
+  },
+  'A3#A3.1': {
+    slug: 'A3',
+    id: 'A3.1',
+    title: 'Problem A3.1',
+    previewText: '(6 points) Let $A$ be a non-empty convex subset of $\\R^n$. Given $r\\gt 0$, define\n$$\nA_r=\\{\\vec x\\in\\R^n \\ | \\ \\|\\vec x-\\vec a\\|\\lt r \\text{ for some }\\vec a\\in A\\}.\n$$\nProve that $A$ is convex.',
+  },
+  'A3#A3.2': {
+    slug: 'A3',
+    id: 'A3.2',
+    title: 'Problem A3.2',
+    previewText: '(14 points) Prove the following subsets of $\\R$ are non-empty and bounded from above.\nThen, find with proof, their least upper bounds.\n$E=\\{r\\gt 0\\ | \\ B_r(\\vec a_1)\\cap B_r(\\vec a_2)=\\emptyset\\}$ where $\\vec a_1$ and $\\vec a_2$ are distinct elements of $\\R^2$.',
   },
   'A3#A3.2.1': {
     slug: 'A3',
@@ -1222,6 +1306,12 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     title: 'Problem A3.2.2',
     previewText: '$E=\\{\\|\\vec x-\\vec y\\| \\ | \\ \\vec x,\\vec y\\in(0,1)\\times(0,1)\\}$.',
   },
+  'A3#A3.3': {
+    slug: 'A3',
+    id: 'A3.3',
+    title: 'Problem A3.3',
+    previewText: '(14 points) Let $C\\subseteq\\R^n$ ne a non-empty closed set. Suppose $\\vec x\\in\\R^n\\backslash C$\nand define\n$$\nE=\\{r\\gt 0\\ |\\ B_r(\\vec x)\\cap C=\\emptyset\\}\\text{ and }F=\\{r\\gt 0\\ |\\ \\overline{B_r(\\vec x)}\\cap C=\\emptyset\\}.\n$$\nProve that $\\sup E$ exists and $\\sup E\\leq\\|\\vec x-\\vec y\\|$ for all $\\vec y\\in C$.',
+  },
   'A3#A3.3.1': {
     slug: 'A3',
     id: 'A3.3.1',
@@ -1233,5 +1323,78 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     id: 'A3.3.2',
     title: 'Problem A3.3.2',
     previewText: 'Prove that $\\sup F$ exists and coincides with $\\sup E$.',
+  },
+  'A3#A3.4': {
+    slug: 'A3',
+    id: 'A3.4',
+    title: 'Problem A3.4',
+    previewText: '(6 points) Let $x,y$ be two real numbers with $y-x>1$. Prove that there exists $k\\in\\Z$ such that $x\\lt k\\lt y$.',
+  },
+  'A3#A3.5': {
+    slug: 'A3',
+    id: 'A3.5',
+    title: 'Problem A3.5',
+    previewText: '(10 points) Let $V$ be an open subset of $\\R^n$ and suppose $\\vec x\\in V$.\nProve there exists $\\vec q\\in \\Q^n$ and $r\\in \\Q\\cap (0,\\infty)$ such that $\\vec x \\in B_r(\\vec q)\\subseteq V$.',
+  },
+  'A4#A4.1': {
+    slug: 'A4',
+    id: 'A4.1',
+    title: 'Problem A4.1',
+    previewText: '(8 points) Let $A,B\\subseteq\\R$ be non-empty and bounded from below. Define\n$A+B=\\{a+b\\mid a\\in A,\\ b\\in B\\}$. Prove that $A+B$ is non-empty and bounded from below, and that',
+  },
+  'A4#A4.2': {
+    slug: 'A4',
+    id: 'A4.2',
+    title: 'Problem A4.2',
+    previewText: '(6 points) Let $E$ be a non-empty subset of $\\R$. Suppose $a$ is an upper bound and there is a\nProve that $a=\\sup E$.',
+  },
+  'A4#A4.3': {
+    slug: 'A4',
+    id: 'A4.3',
+    label: 'distance',
+    title: 'distance',
+    previewText: '(14 points) Let $C$ be a non-empty closed subset of $\\R^n$. Given $\\vec x\\in\\R^n$, define\n$$\n\\dist(\\vec x, C)=\\inf\\{\\|\\vec x-\\vec a\\|\\mid \\vec a\\in C\\}.\n$$\nProve that the infimum indeed exists.',
+  },
+  'A4#A4.3.1': {
+    slug: 'A4',
+    id: 'A4.3.1',
+    title: 'Problem A4.3.1',
+    previewText: 'Prove that the infimum indeed exists.',
+  },
+  'A4#A4.3.2': {
+    slug: 'A4',
+    id: 'A4.3.2',
+    title: 'Problem A4.3.2',
+    previewText: 'Prove that $\\dist(\\vec x, C)=0$ if and only if $\\vec x\\in C$.',
+  },
+  'A4#A4.3.3': {
+    slug: 'A4',
+    id: 'A4.3.3',
+    title: 'Problem A4.3.3',
+    previewText: 'Suppose $\\vec x\\notin C$. Prove that $\\dist(\\vec x,C)=\\sup E$, where\n$$\nE=\\{r>0\\mid B_r(\\vec x)\\cap C=\\emptyset\\}.\n$$',
+  },
+  'A4#A4.4': {
+    slug: 'A4',
+    id: 'A4.4',
+    title: 'Problem A4.4',
+    previewText: '(12 points)\nLet $E\\subseteq\\R^d$ be non-empty. Prove that $\\vec x\\in\\overline E$ if and only if there exists a sequence in $E$ converging to $\\vec x$.',
+  },
+  'A4#A4.4.1': {
+    slug: 'A4',
+    id: 'A4.4.1',
+    title: 'Problem A4.4.1',
+    previewText: 'Let $E\\subseteq\\R^d$ be non-empty. Prove that $\\vec x\\in\\overline E$ if and only if there exists a sequence in $E$ converging to $\\vec x$.',
+  },
+  'A4#A4.4.2': {
+    slug: 'A4',
+    id: 'A4.4.2',
+    title: 'Problem A4.4.2',
+    previewText: 'Let $C\\subseteq\\R^d$ be a non-empty convex set. Use part (a) to prove that $\\overline C$ is convex.',
+  },
+  'A4#A4.5': {
+    slug: 'A4',
+    id: 'A4.5',
+    title: 'Problem A4.5',
+    previewText: '(10 points) Given $C>0$ and $r\\in(0,1)$, suppose $(\\vec a_n)_{n\\in\\N}$ is a sequence in $\\R^d$ satisfying\n$$\n\\|\\vec a_{n+1}-\\vec a_n\\|\\leq Cr^n \\qquad \\forall n\\in\\N.\n$$\nProve that $(\\vec a_n)_{n\\in\\N}$ is a Cauchy sequence.',
   },
 };

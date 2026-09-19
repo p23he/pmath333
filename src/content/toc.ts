@@ -21,6 +21,7 @@ import SectionSeventeen from './sections/17-completeness-consequences-i.mdx';
 import SectionEighteen from './sections/18-completeness-consequences-ii.mdx';
 import SectionNineteen from './sections/19-completeness-consequences-iii.mdx';
 import A3 from './sections/A3.mdx';
+import A4 from './sections/A4.mdx';
 import SectionTwenty from './sections/20-connectedness-intervals.mdx';
 import SectionTwentyOne from './sections/21-decimal-expansions.mdx';
 import SectionTwentyTwo from './sections/22-greatest-lower-bounds.mdx';
@@ -205,5 +206,11 @@ export const sections: SectionMetadata[] = [
     title: '24. Some Examples of Sequences and Limits',
     sectionNumber: '25',
     component: SectionTwentyFive,
+  },
+  {
+    slug: 'A4',
+    title: 'Assignment 4',
+    sectionNumber: 'A4',
+    component: A4,
   },
 ];

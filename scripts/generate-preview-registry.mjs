@@ -5,9 +5,9 @@ const sectionsDir = path.resolve('src/content/sections');
 const outputFile = path.resolve('src/content/preview-registry.ts');
 // Match any opening JSX-like tag, including dotted component names
 const statementPatterns = /<([A-Za-z0-9_\.]+)(?:\s+([^>]*?))?>/;
-const idPattern = /id=["']([^"']+)["']/;
-const labelPattern = /(?:label|reference)=["']([^"']+)["']/;
-const titlePattern = /title=["']([^"']+)["']/;
+const idPattern = /\bid\s*=\s*["']([^"']+)["']/i;
+const labelPattern = /(?:label|reference)\s*=\s*["']([^"']+)["']/i;
+const titlePattern = /\btitle\s*=\s*["']([^"']+)["']/i;
 const previewLinkPattern = /<\/?PreviewLink\b[^>]*\/?\s*>/g;
 
 function normalizePreviewText(lines) {
@@ -43,7 +43,7 @@ async function buildEntries() {
       // Determine whether this tag represents a top-level statement or a
       // substatement item (e.g. Definition.Substatement.Item)
       const base = tagName.split('.')[0];
-      const allowedBases = new Set(['Example', 'Theorem', 'Lemma', 'Definition', 'Axiom', 'Remark', 'Proposition']);
+      const allowedBases = new Set(['Example', 'Theorem', 'Lemma', 'Definition', 'Axiom', 'Remark', 'Proposition', 'Problem']);
       const isSubstatementItem = tagName.includes('Substatement.Item');
       if (!allowedBases.has(base) && !isSubstatementItem) continue;
 
