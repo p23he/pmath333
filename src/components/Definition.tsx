@@ -7,6 +7,7 @@ function Definition({
   title,
   number,
   numbered = true,
+  unnumbered = false,
   showNumber = true,
   children,
 }: {
@@ -15,11 +16,12 @@ function Definition({
   title?: string;
   number?: string;
   numbered?: boolean;
+  unnumbered?: boolean;
   showNumber?: boolean;
   children: React.ReactNode;
 }) {
   const numbering = useStatementNumbering();
-  const shouldNumber = numbered && showNumber !== false;
+  const shouldNumber = numbered && !unnumbered && showNumber !== false;
   const statementNumber = numbering?.getNumber({ id, explicit: number, numbered: shouldNumber });
 
   return (

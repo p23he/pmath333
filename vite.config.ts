@@ -10,7 +10,10 @@ const katexMacros = {
   '\\Z': '\\mathbb{Z}',
   '\\Q': '\\mathbb{Q}',
   '\\defeq': '\\stackrel{\\text{def}}{=}',
+  '\\triangleleq': '\\overset{\\Delta}\\leq',
+  '\\trianglegeq': '\\overset{\\Delta}\\geq',
   '\\emptyset': '\\varnothing',
+  '\\epsilon': '\\varepsilon',
 };
 
 export default defineConfig({

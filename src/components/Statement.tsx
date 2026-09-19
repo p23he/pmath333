@@ -108,15 +108,17 @@ export default function Statement({
 function SubstatementItem({
   id,
   label,
+  title,
   children,
 }: {
   id: string;
-  label: string;
+  label?: string;
+  title?: string;
   children: ReactNode;
 }) {
   return (
     <li className="substatement-item" id={id}>
-      <div className="substatement-heading">{label}</div>
+      <div className="substatement-heading">{title ?? label}</div>
       <div className="substatement-content">{children}</div>
     </li>
   );

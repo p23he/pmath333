@@ -24,6 +24,7 @@ import A3 from './sections/A3.mdx';
 import SectionTwenty from './sections/20-connectedness-intervals.mdx';
 import SectionTwentyOne from './sections/21-decimal-expansions.mdx';
 import SectionTwentyTwo from './sections/22-greatest-lower-bounds.mdx';
+import SectionTwentyThree from './sections/23-sequences-and-limits-i.mdx';
 
 export interface SectionMetadata {
   slug: string;
@@ -183,5 +184,11 @@ export const sections: SectionMetadata[] = [
     title: '22. Greatest Lower Bounds',
     sectionNumber: '22',
     component: SectionTwentyTwo,
+  },
+  {
+    slug: '23-sequences-and-limits-i',
+    title: '23. Sequences and Limits (I)',
+    sectionNumber: '23',
+    component: SectionTwentyThree,
   },
 ];

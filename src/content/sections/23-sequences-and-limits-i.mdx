@@ -1,0 +1,117 @@
+import Definition from '../../components/Definition';
+import Lemma from '../../components/Lemma';
+import Proof from '../../components/Proof';
+import PreviewLink from '../../components/PreviewLink';
+import Proposition from '../../components/Proposition';
+import Corollary from '../../components/Corollary';
+import Remark from '../../components/Remark';
+import Example from '../../components/Example';
+
+<Definition unnumbered id="sequence">
+    A sequence in $\R^d$ is a function $a:\N\to\R^d$. More generally, for $E\subseteq\R^d$, a sequence in $E$ is a function
+    $a:\N\to\R^d$.
+
+    Given a sequence $a:\N\to\R$,
+    1. It is customary to write $\vec a_n$ for $a(n)$ ("The $n$-th term of the sequence").
+    2. We'll often use $(\vec a_n)_{n\in\N}$ or $(\vec a_n)$ to denote the sequence.
+    3. The components of $\vec a_n\in\R^d$ will be denoted $a_{n1}, \dots,a_{nd}$. Note that $(a_{ni})_{n\in\N}$ is a sequence
+    in $\R$ for $i=1,\dots,d$. 
+</Definition>
+
+<Definition id="22.1">
+    Let $(\vec a_n)$ be a sequence in $\R^d$.
+    <Definition.Substatement>
+        <Definition.Substatement.Item id="22.1.1" label="converge" title="Convergent">
+            We say that $(\vec a_n)$ converges or is convergent if for some $\vec x\in\R^d$ we have
+            $$
+                \forall\varepsilon\gt 0,\exists N\in\N\text{ s.t. }\|\vec a_n-\vec x\|\lt \varepsilon \qquad \forall n\in\N.
+            $$ 
+            In this case, $\vec x$ is called the limit of $(\vec a_n)$, denoted as $\lim\limits_{n\to\infty}\vec a_n$ and $(\vec a_n)$ is said
+            to converge to $\vec x$ as $n\to\infty$ ("$\vec a_n\to\vec x$ as $n\to\infty$").
+        </Definition.Substatement.Item>
+        <Definition.Substatement.Item id="22.1.2" label="diverge" title="Divergent">
+            $(\vec a_n)$ is said to diverge if it does not converge.
+        </Definition.Substatement.Item>
+    </Definition.Substatement>
+</Definition>
+
+<Remark id="23.2">
+    Since $\|\vec a_n-\vec x\|=|\|\vec a_n-\vec x\|-0|$, we have that $\vec a_n\to \vec x$ as $n\to\infty$ if and only if $\|\vec a_n-\vec x\|\to 0$ as $n\to\infty$.
+</Remark>
+
+<Lemma id="23.3">
+    $\vec a_n\to\vec x$ as $n\to\infty$ if and only if for any <PreviewLink reference="Openness">open</PreviewLink> set $U\subseteq\R^d$
+    containing $\vec x$, $\exists N\in\N$ such that $\vec a_n\in U \ \forall n\geq N$.
+    <Proof>
+        - ($\Rightarrow$) Given $U\subseteq\R^d$ open with $\vec x\in U$, by openness $\exists\epsilon\gt 0$ such that $B_\epsilon(\vec x)\subseteq U$.
+        Since $\vec a_n\to\vec x$ as $n\to\infty,\exists N\in\N$ such that $\vec a_n\in B_\epsilon(\vec x)\subseteq U \ \forall n\in\N$.
+        - ($\Leftarrow$) $\forall\epsilon\gt 0$, since $B_\epsilon(\vec x)$ is open and contains $\vec x$, by assumption, $\exists N\in\N$ such that
+        $\vec a_n\in B_\epsilon(\vec x) \ \forall n\geq N$.
+    </Proof>
+</Lemma>
+
+<Proposition id="23.4" title="Uniqueness of Limits">
+    Let $(\vec a_n)$ be a <PreviewLink reference="sequence">sequence</PreviewLink> in $\R^d$. Then it has at most one
+    <PreviewLink reference="converge">limit</PreviewLink>.
+    <Proof>
+        Suppose $\vec a_n\to \vec x$ as $n\to \infty$ and $\vec a_n\to\vec x'$ as $n\to\infty$. Then $\forall\epsilon>0$,
+        $$
+        \begin{aligned}
+            &\exists N\in\N\text{ s.t. } \|\vec a_n-\vec x\|\lt \frac{\epsilon}{2} \qquad \forall n\geq N\\
+            &\exists N'\in\N\text{ s.t. } \|\vec a_n-\vec x'\|\lt \frac{\epsilon}{2} \qquad \forall n\geq N'.
+        \end{aligned}
+        $$
+        Let $k=\max\{N,N'\}$. Then
+        $$
+            \|\vec x-\vec x'\|\triangleleq \|\vec x-\vec a_k\|+\|\vec a_k-\vec x'\|\lt \frac{\epsilon}{2}+\frac{\epsilon}{2}=\epsilon.
+        $$
+        Since $\|\vec x-\vec x'\|\lt \epsilon \ \forall \epsilon\gt 0$, we have $\|\vec x-\vec x'\|\leq 0$ (If not, let
+        $\epsilon=\frac{\|\vec x-\vec x'\|}{2}$. Then $\epsilon \gt 0$, but $\|\vec x-\vec x'\|\gt \epsilon$ which is a contradiction).
+        Thus $\|\vec x-\vec x'\|=0$ (since $\|\vec x-\vec x'\|\gt \epsilon$ to begin with), and hence $\vec x=\vec x'$.
+    </Proof>
+</Proposition>
+
+<Definition id="23.5">
+    Let $(\vec a_n)$ be a <PreviewLink reference="sequence">sequence</PreviewLink> in $\R^d$.
+    <Definition.Substatement>
+        <Definition.Substatement.Item id="23.5.1" label="bounded-sequence" title="Bounded Sequences">
+            $(\vec a_n)$ is said to be bounded if $\exists R\gt 0$ such that $\|\vec a_n\|\leq R \ \forall n\in\N$, in other words, if
+            $\exists R\gt 0$ such that $\vec a_n\in\overline{B_R(\vec 0)} \ \forall n\in\N$.
+        </Definition.Substatement.Item>
+        <Definition.Substatement.Item id="23.5.2" label="cauchy" title="Cauchy Sequences">
+            $(\vec a_n)$ is said to be a Cauchy sequence if
+            $$
+                \forall \epsilon\gt 0, \exists N\in\N\text{ s.t. }\|\vec a_n-\vec a_m\|\lt\epsilon\qquad \forall n,m\geq N.
+            $$
+        </Definition.Substatement.Item>
+    </Definition.Substatement>
+</Definition>
+
+<Proposition id="23.6">
+    Let $(\vec a_n)$ be a <PreviewLink reference="sequence">sequence</PreviewLink> in $\R^d$ and suppose $(\vec a_n)$
+    <PreviewLink reference="converge">converges</PreviewLink>.
+    <Proposition.Substatement>
+        <Proposition.Substatement.Item id="23.6.1">
+            $(\vec a_n)$ is <PreviewLink reference="bounded-sequence">bounded</PreviewLink>.
+            <Proof>
+                Denote by $\vec x$ the limit of $(\vec a_n)$. Since $\vec a_n\to\vec x$ as $n\to\infty$, $\exists N\in\N$ such that
+                $\|\vec a_n-\vec x\|\lt 1 \ \forall n\geq N$
+                $$
+                    \implies \|\vec a_n\|\triangleleq \|\vec a_n-\vec x\|+\|\vec x\|\lt 1+\|\vec x\|, \qquad \forall n\geq N.
+                $$
+                Let $R=\max\{\|\vec a_1\|,\dots,\|\vec a_N\|,\|\vec x\|+1\}$. Then $\|\vec a_n\|\leq R \ \forall n\in \N$.
+            </Proof>
+        </Proposition.Substatement.Item>
+        <Proposition.Substatement.Item id="23.6.2">
+            $(\vec a_n)$ is <PreviewLink reference="cauchy">Cauchy</PreviewLink>.
+            <Proof>
+                Denote by $\vec x$ the limit of $(\vec a_n)$. Given $\epsilon \gt 0, \exists N\in\N$ such that
+                $\|\vec a_n-\vec x\|\lt \frac{\epsilon}{2} \ \forall n\geq N$
+                $$
+                    \implies \forall n,m\geq N\text{ we have }\|\vec a_n-\vec a_m\|\triangleleq \|\vec a_n-\vec x\|+\|\vec x-\vec a_m\|\lt
+                    \frac{\epsilon}{2}+\frac{\epsilon}{2}=\epsilon.
+                $$
+            </Proof>
+        </Proposition.Substatement.Item>
+    </Proposition.Substatement>
+</Proposition>
