@@ -915,10 +915,10 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     title: 'Proposition 20.1',
     previewText: 'Intervals are connected.',
   },
-  '21-decimal-expansions#20.1': {
+  '21-decimal-expansions#21.1': {
     slug: '21-decimal-expansions',
-    id: '20.1',
-    title: 'Proposition 20.1',
+    id: '21.1',
+    title: 'Proposition 21.1',
     previewText: '(Every real number in $[0,1)$ has a unique decimal expansion) $\\forall x\\in[0,1),\\exists$ a unique function $a:\\N\\to\\{0,\\dots,9\\}$ such\nthat, writing $a_n$ for $a(n) \\ \\forall n\\in\\N$, we have\n$$\n\\sum_{i=1}^n\\frac{a_i}{10^i}\\leq x\\lt\\left(\\sum_{i=1}^n\\frac{a_i}{10^i}\\right)+\\frac{1}{10^n}, \\ \\forall \\ n\\in \\N.\n$$',
   },
   '22-greatest-lower-bounds#22.1': {
@@ -995,22 +995,22 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     title: 'Definition sequence',
     previewText: 'A sequence in $\\R^d$ is a function $a:\\N\\to\\R^d$. More generally, for $E\\subseteq\\R^d$, a sequence in $E$ is a function\n$a:\\N\\to\\R^d$.',
   },
-  '23-sequences-and-limits-i#22.1': {
+  '23-sequences-and-limits-i#23.1': {
     slug: '23-sequences-and-limits-i',
-    id: '22.1',
-    title: 'Definition 22.1',
+    id: '23.1',
+    title: 'Definition 23.1',
     previewText: 'Let $(\\vec a_n)$ be a sequence in $\\R^d$.\nWe say that $(\\vec a_n)$ converges or is convergent if for some $\\vec x\\in\\R^d$ we have\n$$\n\\forall\\varepsilon\\gt 0,\\exists N\\in\\N\\text{ s.t. }\\|\\vec a_n-\\vec x\\|\\lt \\varepsilon \\qquad \\forall n\\in\\N.\n$$\nIn this case, $\\vec x$ is called the limit of $(\\vec a_n)$, denoted as $\\lim\\limits_{n\\to\\infty}\\vec a_n$ and $(\\vec a_n)$ is said\nto converge to $\\vec x$ as $n\\to\\infty$ ("$\\vec a_n\\to\\vec x$ as $n\\to\\infty$").\n$(\\vec a_n)$ is said to diverge if it does not converge.',
   },
-  '23-sequences-and-limits-i#22.1.1': {
+  '23-sequences-and-limits-i#23.1.1': {
     slug: '23-sequences-and-limits-i',
-    id: '22.1.1',
+    id: '23.1.1',
     label: 'converge',
     title: 'Convergent',
     previewText: 'We say that $(\\vec a_n)$ converges or is convergent if for some $\\vec x\\in\\R^d$ we have\n$$\n\\forall\\varepsilon\\gt 0,\\exists N\\in\\N\\text{ s.t. }\\|\\vec a_n-\\vec x\\|\\lt \\varepsilon \\qquad \\forall n\\in\\N.\n$$\nIn this case, $\\vec x$ is called the limit of $(\\vec a_n)$, denoted as $\\lim\\limits_{n\\to\\infty}\\vec a_n$ and $(\\vec a_n)$ is said\nto converge to $\\vec x$ as $n\\to\\infty$ ("$\\vec a_n\\to\\vec x$ as $n\\to\\infty$").',
   },
-  '23-sequences-and-limits-i#22.1.2': {
+  '23-sequences-and-limits-i#23.1.2': {
     slug: '23-sequences-and-limits-i',
-    id: '22.1.2',
+    id: '23.1.2',
     label: 'diverge',
     title: 'Divergent',
     previewText: '$(\\vec a_n)$ is said to diverge if it does not converge.',
@@ -1075,7 +1075,92 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     slug: '24-sequences-and-limits-ii',
     id: '24.1',
     title: 'Proposition 24.1',
-    previewText: 'Let $(\\vec a_n)$ be a sequence in $\\R^d$. Write $\\vec a_n=(a_{n1},\\dots,a_{nd})$\n$\\forall n$. Then $\\vec a_n\\to\\vec x$ as $n \\to\\infty$ if and only if $a_{ni}\\to x_i$ as $n\\to\\infty \\ \\forall i\\in\\{1,\\dots,d\\}$.',
+    previewText: 'Let $(\\vec a_n)$ be a sequence in $\\R^d$. Write $\\vec a_n=(a_{n1},\\dots,a_{nd})$\n$\\forall n$. Then $\\vec a_n\\to\\vec x$ as $n \\to\\infty$ if and only if\n$a_{ni}\\to x_i$ as $n\\to\\infty \\ \\forall i\\in\\{1,\\dots,d\\}$.',
+  },
+  '24-sequences-and-limits-ii#24.2': {
+    slug: '24-sequences-and-limits-ii',
+    id: '24.2',
+    title: 'Proposition 24.2',
+    previewText: 'Let $(\\vec a_n)$ be a sequence in $\\R^d$. Write $\\vec a_n=(a_{n1},\\dots,a_{nd})$\n$\\forall n$. Then $(\\vec a_n)$ is a Cauchy sequence in $\\R^d$ if and only if\n$(a_{ni})$ is a Cauchy sequence in $\\R \\ \\forall i\\in\\{1,\\dots,d\\}$.',
+  },
+  '24-sequences-and-limits-ii#24.3': {
+    slug: '24-sequences-and-limits-ii',
+    id: '24.3',
+    title: 'Lemma 24.3',
+    previewText: 'Let $(\\vec a_n)$ be a convergent sequence in $\\R^d$\nwith $\\|\\vec a_n\\|\\leq R \\ \\forall n\\in\\N$. Then, writing $\\vec x$ for $\\lim\\limits_{n\\to\\infty}\\vec a_n$, we have $\\|\\vec x\\|\\leq R$.',
+  },
+  '24-sequences-and-limits-ii#24.4': {
+    slug: '24-sequences-and-limits-ii',
+    id: '24.4',
+    title: 'Proposition 24.4',
+    previewText: 'Let $(\\vec a_n), (\\vec b_n)$ be two convergent\n$\\vec y=\\lim\\limits_{n\\to\\infty}b_n$. Then\n$(\\vec a_n+\\vec b_n)_{n\\in\\N}$ converges to $\\vec x+\\vec y$.',
+  },
+  '24-sequences-and-limits-ii#24.4.1': {
+    slug: '24-sequences-and-limits-ii',
+    id: '24.4.1',
+    title: 'Proposition 24.4.1',
+    previewText: '$(\\vec a_n+\\vec b_n)_{n\\in\\N}$ converges to $\\vec x+\\vec y$.',
+  },
+  '24-sequences-and-limits-ii#24.4.2': {
+    slug: '24-sequences-and-limits-ii',
+    id: '24.4.2',
+    title: 'Proposition 24.4.2',
+    previewText: '$\\forall\\alpha\\in\\R,\\ (\\alpha \\vec a_n)_{n\\in\\N}$ converges to $\\alpha\\vec x$.',
+  },
+  '24-sequences-and-limits-ii#24.4.3': {
+    slug: '24-sequences-and-limits-ii',
+    id: '24.4.3',
+    title: 'Proposition 24.4.3',
+    previewText: '$(\\vec a_n\\cdot\\vec b_n)_{n\\in\\N}$ converges to $\\vec x\\cdot\\vec y$.',
+  },
+  '25-sequences-and-limits-examples#25.1': {
+    slug: '25-sequences-and-limits-examples',
+    id: '25.1',
+    title: 'The Constant Sequence',
+    previewText: 'Let $\\vec x\\in\\R^d$. Consider the sequence defined as\n$\\vec a_n=\\vec x\\ \\forall n\\in\\N$. We have\n$$\n\\forall \\epsilon\\gt 0,\\|\\vec a_n-\\vec x\\|=0\\lt\\epsilon \\ \\forall n\\geq 1.\n$$\nHence $\\vec a_n\\to\\vec x$ as $n \\to\\infty$.',
+  },
+  '25-sequences-and-limits-examples#25.2': {
+    slug: '25-sequences-and-limits-examples',
+    id: '25.2',
+    title: 'The Alternating Sequence',
+    previewText: 'Consider the sequence $a_n=(-1)^n$ for $n\\in\\N$. We\'ll prove that $(a_n)$\nsequence. That is, $\\exists\\epsilon\\gt 0$ such that $\\forall N\\in\\N,|a_n-a_m|\\geq \\epsilon$ for some $n,m\\geq N$.',
+  },
+  '25-sequences-and-limits-examples#25.3': {
+    slug: '25-sequences-and-limits-examples',
+    id: '25.3',
+    title: 'Example 25.3',
+    previewText: 'Let $a_n=\\frac{1}{n^k}$ with $k$ being some natural number. Then $\\lim\\limits_{n\\to\\infty}a_n=0$.',
+  },
+  '25-sequences-and-limits-examples#25.3.1': {
+    slug: '25-sequences-and-limits-examples',
+    id: '25.3.1',
+    title: 'Example 25.3.1',
+    previewText: 'Let $a_n=\\frac{1}{n^k}$ with $k$ being some natural number. Then $\\lim\\limits_{n\\to\\infty}a_n=0$.',
+  },
+  '25-sequences-and-limits-examples#25.3.2': {
+    slug: '25-sequences-and-limits-examples',
+    id: '25.3.2',
+    title: 'Example 25.3.2',
+    previewText: 'Let $a_n=r^n, r\\in(0,1)$. Then $\\lim\\limits_{n\\to\\infty}a_n=0$.',
+  },
+  '25-sequences-and-limits-examples#25.4': {
+    slug: '25-sequences-and-limits-examples',
+    id: '25.4',
+    title: 'Lemma 25.4',
+    previewText: 'Let $(\\vec a_n)$ be a sequence in $\\R^d$. Suppose for some $\\vec x\\in\\R^d$ we have\n$\\|\\vec a_n-\\vec x\\|\\leq t_n \\ \\forall n\\in\\N$, where $(t_n)$ is a sequence in $[0,\\infty)$',
+  },
+  '25-sequences-and-limits-examples#25.5': {
+    slug: '25-sequences-and-limits-examples',
+    id: '25.5',
+    label: 'squeeze',
+    title: 'The Squeeze Theorem',
+    previewText: 'Suppose $(a_n), (b_n), (x_n)$ are sequences in $\\R$ such that\n$a_n\\lt x_n\\lt b_n \\ \\forall n\\in\\N$ and $\\lim\\limits_{n\\to\\infty} a_n=x=\\lim\\limits_{n\\to\\infty}b_n$.\nThen $\\lim\\limits_{n\\to\\infty} x_n=x$.',
+  },
+  '25-sequences-and-limits-examples#25.6': {
+    slug: '25-sequences-and-limits-examples',
+    id: '25.6',
+    title: 'Example 25.6',
+    previewText: 'Given $x\\in[0,1)$, let $a:\\N\\to\\{0,\\dots,9\\}$ be as in Proposition 21.1, namely that\n$$\n\\sum_{i=1}^n\\frac{a_i}{10^i}\\leq x\\lt \\left(\\sum_{i=1}^n\\frac{a_i}{10^i}\\right)+\\frac{1}{10^n}, \\qquad \\forall \\ n\\in \\N.\n$$\nDefine\n$$\nq_n=\\sum_{i=1}^n\\frac{a_i}{10^i}.\n$$\nWe will verify directly that $(q_n)$ is a Cauchy sequence.',
   },
   'A1#A1.2.1': {
     slug: 'A1',

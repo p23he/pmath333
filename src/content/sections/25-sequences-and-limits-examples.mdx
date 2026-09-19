@@ -1,0 +1,132 @@
+import Definition from '../../components/Definition';
+import Lemma from '../../components/Lemma';
+import Proof from '../../components/Proof';
+import PreviewLink from '../../components/PreviewLink';
+import Proposition from '../../components/Proposition';
+import Corollary from '../../components/Corollary';
+import Remark from '../../components/Remark';
+import Example from '../../components/Example';
+import Theorem from '../../components/Theorem';
+
+<Example id="25.1" title="The Constant Sequence">
+    Let $\vec x\in\R^d$. Consider the <PreviewLink id="sequence">sequence</PreviewLink> defined as
+    $\vec a_n=\vec x\ \forall n\in\N$. We have
+    $$
+        \forall \epsilon\gt 0,\|\vec a_n-\vec x\|=0\lt\epsilon \ \forall n\geq 1.
+    $$
+    Hence <PreviewLink reference="converge">$\vec a_n\to\vec x$ as $n \to\infty$</PreviewLink>.
+</Example>
+
+<Example id="25.2" title="The Alternating Sequence">
+    Consider the <PreviewLink id="sequence">sequence</PreviewLink> $a_n=(-1)^n$ for $n\in\N$. We'll prove that $(a_n)$
+    <PreviewLink id="23.1">diverges</PreviewLink> by proving that $(a_n)$ is not a <PreviewLink reference="cauchy">Cauchy</PreviewLink>
+    sequence. That is, $\exists\epsilon\gt 0$ such that $\forall N\in\N,|a_n-a_m|\geq \epsilon$ for some $n,m\geq N$.
+    <Proof>
+        By definition of $a_n,\ \forall N\in \N$ we have $N, N+1\geq N$ and $a_N-a_{N+1}=2\geq 2$, so we have verified the above condition
+        with $\epsilon=2$.
+    </Proof>
+    Note also that $|a_n|=1 \ \forall n$, so $(a_n)$ is <PreviewLink reference="bounded-sequence">bounded</PreviewLink>. Hence, bounded
+    sequences need not converge.
+</Example>
+
+<Example id="25.3">
+    <Example.Substatement>
+        <Example.Substatement.Item id="25.3.1">
+            Let $a_n=\frac{1}{n^k}$ with $k$ being some natural number. Then $\lim\limits_{n\to\infty}a_n=0$.
+            <Proof>
+                $\forall\epsilon\gt 0$, by the <PreviewLink reference="Archimedean Property">Archimedean Property</PreviewLink>, $\exists N\in\N$
+                such that $N\gt\frac 1\epsilon$
+                $$
+                \begin{aligned}
+                    &\implies \forall n\geq N, n^k\geq N^k\geq N>\frac{1}{\epsilon}\\
+                    &\implies 0\lt a_n\lt \epsilon \ \forall n\geq N.
+                \end{aligned}
+                $$
+            </Proof>
+            Hence $a_n\to 0$ as $n\to\infty$.
+        </Example.Substatement.Item>
+        <Example.Substatement.Item id="25.3.2">
+            Let $a_n=r^n, r\in(0,1)$. Then $\lim\limits_{n\to\infty}a_n=0$.
+            <Proof>
+                Recall from <PreviewLink id="22.5.2">Example 22.5.2</PreviewLink> that $\inf\{r^n\ | \ n\in\N\}=0$. So,
+                $$
+                    \forall \epsilon  \gt 0,\exists N\in\N\text{ s.t. }0\leq r^N\lt \epsilon.
+                $$
+                Now
+                $$
+                    \forall n\geq N,0\lt r^n\leq r^N\lt \epsilon\implies |a_n|\lt \epsilon \ \forall n\geq N.
+                $$
+                We conclude that $a_n\to 0$ as $n\to\infty$.
+            </Proof>
+        </Example.Substatement.Item>
+    </Example.Substatement>
+</Example>
+
+<Lemma id="25.4">
+    Let $(\vec a_n)$ be a <PreviewLink id="sequence">sequence</PreviewLink> in $\R^d$. Suppose for some $\vec x\in\R^d$ we have
+    $\|\vec a_n-\vec x\|\leq t_n \ \forall n\in\N$, where $(t_n)$ is a sequence in $[0,\infty)$
+    <PreviewLink reference="converge">converging</PreviewLink> to 0. Then $\vec a_n\to\vec x$.
+    <Proof>
+        $\forall \epsilon\gt 0$, since $\lim\limits_{n\to\infty}t_n=0,\exists N\in\N$ such that $0\leq t_n\lt \epsilon \ \forall n\geq N$.
+        This implies
+        $$
+            \forall n\geq N,\|\vec a_n-\vec x\|\leq t_n\lt \epsilon.
+        $$
+        Hence $\vec a_n\to \vec x$ as $n\to\infty$.
+    </Proof>
+    The familiar suqeeze theorem follows from this.
+</Lemma>
+
+<Theorem id="25.5" label="squeeze" title="The Squeeze Theorem">
+    Suppose $(a_n), (b_n), (x_n)$ are <PreviewLink id="sequence">sequences</PreviewLink> in $\R$ such that
+    $a_n\lt x_n\lt b_n \ \forall n\in\N$ and $\lim\limits_{n\to\infty} a_n=x=\lim\limits_{n\to\infty}b_n$.
+    Then $\lim\limits_{n\to\infty} x_n=x$.
+    <Proof>
+        Indeed, let $t_n=\max\{|a_n-x|,|b_n-x|\}$. Then $t_n\geq 0 \ \forall n\in\N$. Moreover, $t_n\to 0$ as $n\to\infty$
+        (because $\forall\epsilon>0$, by assumption $\exists N_1,N_2\in\N$ such that
+        $$
+            |a_n-x|\lt \epsilon \ \forall n\geq N_1, |b_n-x|\lt \epsilon \ \forall n\geq N_2
+        $$
+        which implies $0\leq t_n\lt \epsilon \ \forall n\geq \max\{N_1,N_2\}$). Now since
+        $$
+        \begin{aligned}
+            &x_n-x\leq b_n-x\leq |b_n-x|\leq t_n\\
+            &x_n-x\geq a_n-x\geq -|a_n-x|\geq -t_n,
+        \end{aligned}
+        $$
+        we have $|x_n-x|\leq t_n \ \forall n\in\N$. Recalling that $(t_n)$ is a sequence in $[0,\infty)$ converging to 0,
+        we conclude from <PreviewLink id="25.4">Lemma 25.4</PreviewLink> that $\lim\limits_{n\to\infty}x_n=x$.
+    </Proof>
+</Theorem>
+
+<Example id="25.6">
+    Given $x\in[0,1)$, let $a:\N\to\{0,\dots,9\}$ be as in <PreviewLink id="21.1">Proposition 21.1</PreviewLink>, namely that
+    $$
+        \sum_{i=1}^n\frac{a_i}{10^i}\leq x\lt \left(\sum_{i=1}^n\frac{a_i}{10^i}\right)+\frac{1}{10^n}, \qquad \forall \ n\in \N.
+    $$
+    Define
+    $$
+        q_n=\sum_{i=1}^n\frac{a_i}{10^i}.
+    $$
+    We will verify directly that $(q_n)$ is a <PreviewLink reference="cauchy">Cauchy</PreviewLink>
+    <PreviewLink id="sequence">sequence</PreviewLink>. 
+    <Proof>
+        For $n>m\geq N$, 
+        $$
+        \begin{aligned}
+            |q_n-q_m|&=\sum_{i=m+1}^n\frac{a_i}{10^i}\\
+            &\leq 9\sum_{i=m+1}^n\frac{1}{10^i}\\
+            &=\frac{9}{10^{m+1}}\frac{1-(\frac{1}{10})^{n-m}}{1-\frac{1}{10}}\\
+            &=\frac{1}{10^m}\left(1-\left(\frac{1}{10}\right)^{n-m}\right)\\
+            &\lt \frac{1}{10^m}\leq \frac{1}{10^N},
+        \end{aligned}
+        $$
+        and similarly for $m\gt n\geq N$. Also $|q_n-q_m|=0$ when $m=n$. Hence $\forall n,m\geq N, |q_n-q_m|\leq \frac{1}{10^N}$.
+        Now, given $\epsilon \gt 0$, by <PreviewLink id="22.5.2">Example 22.5.2</PreviewLink>,
+        $\exists N\in\N$ such that $\frac{1}{10^N}\lt \epsilon$
+        $$
+            \implies n,m\geq N, |q_n-q_m|\lt \epsilon.
+        $$
+        Hence $(q_n)$ is a Cauchy sequence.
+    </Proof>
+</Example>
