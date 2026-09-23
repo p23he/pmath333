@@ -1,0 +1,124 @@
+import Definition from '../../components/Definition';
+import Lemma from '../../components/Lemma';
+import Proof from '../../components/Proof';
+import PreviewLink from '../../components/PreviewLink';
+import Proposition from '../../components/Proposition';
+import Corollary from '../../components/Corollary';
+import Remark from '../../components/Remark';
+import Example from '../../components/Example';
+import Theorem from '../../components/Theorem';
+
+<Definition id="26.1" title="Monotone Sequences" label="monotone">
+    Let $(a_n)_{n\in\N}$ be a sequence in $\R$.
+    <Definition.Substatement>
+        <Definition.Substatement.Item id ="26.1.1" label="increasing-sequence">
+            $(a_n)$ is said to be increasing (strictly increasing, respectively) if $a_n\leq a_{n+1} \ \forall n\in\N$
+            (if $a_n\lt a_{n+1} \ \forall n\in\N$ respectively).
+        </Definition.Substatement.Item>
+        <Definition.Substatement.Item id ="26.1.2" label="decreasing-sequence">
+            $(a_n)$ is said to be decreasing (strictly decreasing, respectively) if $a_n\geq a_{n+1} \ \forall n\in\N$
+            (if $a_n>a_{n+1} \ \forall n\in\N$ respectively).
+        </Definition.Substatement.Item>
+        <Definition.Substatement.Item id ="26.1.3">
+            $(a_n)$ is said to be monotone if it is increasing or decreasing.
+        </Definition.Substatement.Item>
+    </Definition.Substatement>
+</Definition>
+
+<Definition id="26.2" title="Bounded Sequences" label="bounded-sequence">
+    Let $(a_n)_{n\in\N}$ be a sequence in $\R$.
+    <Definition.Substatement>
+        <Definition.Substatement.Item id ="26.2.1">
+            $(a_n)$ is said to be bounded from above if the set $\{a_n\ | \ n\in\N\}$ is <PreviewLink id="15.1">bounded from above</PreviewLink>,
+            that is, $\exists b\in\R$ such that $a_n\leq b \ \forall n\in\N$.
+        </Definition.Substatement.Item>
+        <Definition.Substatement.Item id ="26.2.2">
+            $(a_n)$ is said to be bounded from above if the set $\{a_n\ | \ n\in\N\}$ is <PreviewLink id="22.1">bounded from below</PreviewLink>,
+            that is, $\exists b\in\R$ such that $a_n\geq b \ \forall n\in\N$.
+        </Definition.Substatement.Item>
+    </Definition.Substatement>
+</Definition>
+
+<Example id="26.3">
+    <Example.Substatement>
+        <Example.Substatement.Item id="26.3.1">
+            $a_n=(-1)^n$. $a_2\gt a_1$ so it's not a <PreviewLink reference="decreasing-sequence">decreasing sequence</PreviewLink>.
+            $a_3\lt a_2$ so it's not a <PreviewLink reference="increasing-sequence">increasing sequence</PreviewLink>. Thus the sequence is not
+            <PreviewLink reference="monotone">monotone</PreviewLink>. The sequence is <PreviewLink reference="bounded-sequence">
+            bounded</PreviewLink> above and below (e.g. $-1\leq a_n\leq 1 \ \forall n\in\N$).
+        </Example.Substatement.Item>
+        <Example.Substatement.Item id="26.3.2">
+            $a_n=\frac{1}{n^k},k\in\N$ given. Strictly decreasing, bounded above and below (e.g. $0\leq a_n\leq 1 \ \forall n\in\N$).
+        </Example.Substatement.Item>
+        <Example.Substatement.Item id="26.3.3">
+            $a_n=r^n,r\in(0,1)$ given. Strictly decreasing, bounded above and below (e.g. $0\leq a_n\leq 1 \ \forall n\in\N$).
+        </Example.Substatement.Item>
+        <Example.Substatement.Item id="26.3.4">
+            $x\in[0,1),(a_n)$ as in <PreviewLink id="21.1">Proposition 21.1</PreviewLink>. Let
+            $$
+                q_n=\sum_{i=1}^n\frac{a_i}{10^i}.
+            $$
+            Then $0\leq q_n\leq x \ \forall n\in\N$, so $(q_n)$ is bounded above and below.
+            Also $q_{n+1}-q_n=\frac{a_{n+1}}{10^{n+1}}\geq 0$, so $(q_n)$ is increasing.
+        </Example.Substatement.Item>
+    </Example.Substatement>
+</Example>
+
+<Proposition id="26.4">
+    Monotone, bounded sequences must converge. More precisely,
+    <Proposition.Substatement>
+        <Proposition.Substatement.Item id="26.4.1">
+            Let $(a_n)$ be a sequence in $\R$ which is <PreviewLink reference="increasing-sequence">increasing</PreviewLink> and
+            <PreviewLink reference="bounded-sequence">bounded from above</PreviewLink>.
+            Then $\exists x\in\R$ such that $a_n\leq x \ \forall n\in\N$ and $a_n\to x$ as $n\to\infty$.
+            <Proof>
+                Let $E=\{a_n \ | \ n\in\N\}$. Then $E$ is non-empty. Also $E$ is bounded from above assumption. By the
+                <PreviewLink reference="Completeness">completeness</PreviewLink>, $\sup E$ exists. Denote it by $x$.
+                Note that $x\geq a_n \ \forall n\in \N$ (i).
+                
+                Moreover, $\forall \epsilon \gt 0$, since $x=\sup E$ and $x-\epsilon \lt x$,
+                there exists $N\in\N$ such that $x-\epsilon\lt a_N$. Using the assumption that $(a_n)$ is increasing we deduce that
+                $a_n\geq a_N>x-\epsilon \ \forall n\geq N$. Combining this with (i) gives
+                $x-\epsilon \lt a_n\leq x \ \forall n\geq N\implies |a_n-x|\lt\epsilon \ \forall n\geq N$. Hence $a_n\to x$ as $n\to\infty$.
+            </Proof>
+        </Proposition.Substatement.Item>
+        <Proposition.Substatement.Item id="26.4.2">
+            Let $(a_n)$ be a sequence in $\R$ which is <PreviewLink reference="decreasing-sequence">decreasing</PreviewLink> and
+            <PreviewLink reference="bounded-sequence">bounded from below</PreviewLink>.
+            Then $\exists x\in\R$ such that $a_n\geq x \ \forall n\in\N$ and $a_n\to x$ as $n\to\infty$.
+            <Proof>
+                Similar to above.
+            </Proof>
+        </Proposition.Substatement.Item>
+    </Proposition.Substatement>
+</Proposition>
+
+
+<Remark id="26.5">
+    Consder the following statements:
+    - (C): Every $E\subseteq\R$ which is non-empty and <PreviewLink id="15.1" >bounded from above</PreviewLink> has a
+    <PreviewLink reference="least-upper-bound">least upper bound</PreviewLink>.
+    - (M): Let $(a_n)$ be a sequence in $\R$ which is <PreviewLink reference="increasing-sequence">increasing</PreviewLink> and
+    <PreviewLink reference="bounded-sequence">bounded from above</PreviewLink>.
+    Then $(a_n)$ <PreviewLink reference="converge">converges</PreviewLink> and $a_m\leq \lim\limits_{n\to\infty}a_n \ \forall m\in\N$.
+
+    We have assumed (C) as an axiom and deduced (M) as a theorem. If we instead assume (M) as an axiom then (C) can be deduced as a theorem
+    (more on this in a couple of weeks).
+</Remark>
+
+<Example id="26.6" title="Application of Proposition 26.4">
+    $(a_n)=r^n,r\in(0,1)$ is given. Then $\lim\limits_{n\to\infty}a_n=0$.
+    <Proof>
+        By <PreviewLink id="26.3.3">Example 26.3.3</PreviewLink>, $(a_n)$ is <PreviewLink reference="decreasing-sequence">decreasing</PreviewLink>
+        and <PreviewLink reference="bounded-sequence">bounded from below</PreviewLink>, so by
+        <PreviewLink id="26.4">Proposition 26.4</PreviewLink>, it <PreviewLink reference="converge">converges</PreviewLink> - denote its limit
+        by $x$. Then $(a_{n+1})_{n\in\N}$ converges to $x$ as well.
+
+        On the other hand, $a_{n+1}=ra_n\to rx$ (since <PreviewLink id="24.4">limits preserve vector operations</PreviewLink> and the
+        fact that $r\to r$ and $a_n\to x$ as $n\to\infty$). By <PreviewLink reference="limit-uniqueness">the uniqueness of limits</PreviewLink>,
+        $$
+            x=rx\implies x=0
+        $$
+        since $r\neq 1$.
+    </Proof>
+</Example>

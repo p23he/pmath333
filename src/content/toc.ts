@@ -28,6 +28,7 @@ import SectionTwentyTwo from './sections/22-greatest-lower-bounds.mdx';
 import SectionTwentyThree from './sections/23-sequences-and-limits-i.mdx';
 import SectionTwentyFour from './sections/24-sequences-and-limits-ii.mdx';
 import SectionTwentyFive from './sections/25-sequences-and-limits-examples.mdx';
+import SectionTwentySix from './sections/26-monotone-sequences.mdx'
 
 
 export interface SectionMetadata {
@@ -203,7 +204,7 @@ export const sections: SectionMetadata[] = [
   },
   {
     slug: '25-sequences-and-limits-examples',
-    title: '24. Some Examples of Sequences and Limits',
+    title: '25. Some Examples of Sequences and Limits',
     sectionNumber: '25',
     component: SectionTwentyFive,
   },
@@ -212,5 +213,11 @@ export const sections: SectionMetadata[] = [
     title: 'Assignment 4',
     sectionNumber: 'A4',
     component: A4,
+  },
+  {
+    slug: '26-monotone-sequences',
+    title: '26. Monotone Sequences',
+    sectionNumber: '26',
+    component: SectionTwentySix,
   },
 ];
