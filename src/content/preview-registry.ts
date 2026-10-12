@@ -1281,6 +1281,42 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     title: 'Application of Proposition 26.4',
     previewText: '$(a_n)=r^n,r\\in(0,1)$ is given. Then $\\lim\\limits_{n\\to\\infty}a_n=0$.',
   },
+  '27-cauchy-sequences-in-rd#27.1': {
+    slug: '27-cauchy-sequences-in-rd',
+    id: '27.1',
+    title: 'Lemma 27.1',
+    previewText: 'Let $(\\vec x_n)$ be a Cauchy sequence in $\\R^d$. Then it is bounded.',
+  },
+  '27-cauchy-sequences-in-rd#27.2': {
+    slug: '27-cauchy-sequences-in-rd',
+    id: '27.2',
+    title: 'Lemma 27.2',
+    previewText: 'Let $(\\vec a_n)$ be a bounded sequence in $\\R$.\n$\\forall m\\in\\N,\\inf\\{a_n\\mid n\\geq m\\}$ exists.\nLet $b_m=\\inf\\{a_n\\mid n\\geq m\\}$. Then $(b_m)_{m\\in\\N}$ is increasing\nand bounded from above.',
+  },
+  '27-cauchy-sequences-in-rd#27.2.1': {
+    slug: '27-cauchy-sequences-in-rd',
+    id: '27.2.1',
+    title: 'Lemma 27.2.1',
+    previewText: '$\\forall m\\in\\N,\\inf\\{a_n\\mid n\\geq m\\}$ exists.',
+  },
+  '27-cauchy-sequences-in-rd#27.2.2': {
+    slug: '27-cauchy-sequences-in-rd',
+    id: '27.2.2',
+    title: 'Lemma 27.2.2',
+    previewText: 'Let $b_m=\\inf\\{a_n\\mid n\\geq m\\}$. Then $(b_m)_{m\\in\\N}$ is increasing\nand bounded from above.',
+  },
+  '27-cauchy-sequences-in-rd#27.3': {
+    slug: '27-cauchy-sequences-in-rd',
+    id: '27.3',
+    title: 'Proposition 27.3',
+    previewText: 'Let $(\\vec a_n)$ be a Cauchy sequence in $\\R^d$. Then $(\\vec a_n)$ converges.',
+  },
+  '27-cauchy-sequences-in-rd#27.4': {
+    slug: '27-cauchy-sequences-in-rd',
+    id: '27.4',
+    title: 'Remark 27.4',
+    previewText: '1. Proposition 27.3 is useful when we want to prove that a sequence converges but do not have a good idea what the limit might be. Furthermore,\ntogether with the fact that convergent sequences are Cauchy, we have shown that Cauchy and convergence are equivalent.',
+  },
   'A1#A1.1': {
     slug: 'A1',
     id: 'A1.1',

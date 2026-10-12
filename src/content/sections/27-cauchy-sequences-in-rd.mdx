@@ -1,0 +1,96 @@
+import Definition from '../../components/Definition';
+import Lemma from '../../components/Lemma';
+import Proof from '../../components/Proof';
+import PreviewLink from '../../components/PreviewLink';
+import Proposition from '../../components/Proposition';
+import Remark from '../../components/Remark';
+
+<Lemma id="27.1">
+    Let $(\vec x_n)$ be a <PreviewLink reference="cauchy">Cauchy</PreviewLink> sequence in $\R^d$. Then it is <PreviewLink reference="bounded-sequence">bounded</PreviewLink>.
+    <Proof>
+        Suppose $(\vec x_n)$ is a Cauchy sequence in $\R^d$. Then $\exists N\in \N$ such that
+        $$
+            \|\vec x_n-\vec x_m\|\lt 1 \quad \forall n,m\geq N
+        $$
+        which implies that
+        $$
+            \forall n\geq N,\ \|\vec x_n\|\leq \|\vec x_n-\vec x_N\|+\|\vec x_N\|\lt 1+\|\vec x_N\|.
+        $$
+        Let $R=\max\{1+\|\vec x_N\|,\|\vec x_1\|,\dots,\|\vec x_{N-1}\|\}$. Then $\|\vec x_n\|\leq R \ \forall n\in\N$.
+    </Proof>
+</Lemma>
+
+<Lemma id="27.2">
+    Let $(\vec a_n)$ be a <PreviewLink reference="bounded-sequence">bounded</PreviewLink> sequence in $\R$.
+    <Lemma.Substatement>
+        <Lemma.Substatement.Item id="27.2.1">
+            $\forall m\in\N,\inf\{a_n\mid n\geq m\}$ exists.
+        </Lemma.Substatement.Item>
+        <Lemma.Substatement.Item id="27.2.2">
+            Let $b_m=\inf\{a_n\mid n\geq m\}$. Then $(b_m)_{m\in\N}$ is <PreviewLink reference="increasing-sequence">increasing</PreviewLink>
+            and <PreviewLink reference="bounded-sequence">bounded from above</PreviewLink>.
+        </Lemma.Substatement.Item>
+    </Lemma.Substatement>
+    <Proof>
+        - For the first part, by assumption, $\exists R>0$ such that $-R\leq a_n\leq R \ \forall n\in\N$. Hence
+        $$
+            \forall m\in\N,\ \{a_n\mid n\geq m\}
+        $$
+        is bounded below by $-R$. Since $\{a_n\mid n\geq m\}$ is also non-empty, by <PreviewLink id="22.4.2">Remark 22.4.2</PreviewLink>
+        we see that $\inf\{a_n\mid n\geq m\}$ exists.
+        - For the second part, $\forall m\in\N$, $\{a_n\mid n\geq m+1\}\subseteq\{a_n\mid n\geq m\}$. So $b_m$ is a lower bound of
+        $\{a_n\mid n\geq m+1\}$, which implies $b_m\leq b_{m+1} \ \forall m\in\N$. Also, $\forall m\in\N$ we have
+        $b_m\leq a_m\leq R$, so $(b_m)_{m\in\N}$ is bounded from above.
+    </Proof>
+</Lemma>
+
+<Proposition id="27.3">
+    Let $(\vec a_n)$ be a <PreviewLink reference="cauchy">Cauchy</PreviewLink> sequence in $\R^d$. Then $(\vec a_n)$ <PreviewLink reference="converge">converges</PreviewLink>.
+    <Proof>
+        We begin with the case $d=1$. By <PreviewLink id="27.1">Proposition 27.1</PreviewLink>, $(a_n)$ is bounded, so $\exists R>0$
+        such that $-R\leq a_n\leq R \ \forall n\in\N$. Since $(a_n)$ is bounded, by <PreviewLink id="27.2">Lemma 27.2</PreviewLink>,
+        $$
+            b_m:=\inf\{a_n\mid n\geq m\}
+        $$
+        exists and $(b_m)_{m\in\N}$ is increasing and bounded above. For later use, note that $b_m\leq a_n \ \forall n\geq m$.
+
+        Now by <PreviewLink id="26.4">Proposition 26.4</PreviewLink>, $\exists x\in\R$ such that $b_m\leq x \ \forall m\in\N$ and $b_m\to x$ as $m\to\infty$.
+        We will prove that $a_n\to x$ as $n\to\infty$.
+        $$
+            \forall \epsilon\gt 0,\exists N\in\N \text{ s.t. } x-\frac{\epsilon}{2}\lt b_m\leq x \ \forall m\geq N
+        $$
+        and
+        $$
+            \exists N'\in\N\text{ s.t. }|a_n-a_m|\lt \frac{\epsilon}{2} \ \forall n,m\geq N'\text{ (since $(a_n)$ is also Cauchy).}
+        $$
+        Hence, $\forall n,m\geq \max\{N,N'\}=:M$, we have $a_m-\frac{\epsilon}{2}\lt a_n$, so
+        $$
+            a_m-\frac{\epsilon}{2}\text{ is a lower bound of }\{a_n\mid n\geq M\} \ \forall m\geq M,
+        $$
+        which implies
+        $$
+            a_m-\frac{\epsilon}{2}\leq b_M\leq x \ \forall m\geq M.
+        $$
+        On the other hand, $\forall m\geq M$, $x-\frac{\epsilon}{2}\lt b_M\leq a_m$. Thus we deduce that
+        $$
+            \forall m\geq M,\ x-\frac{\epsilon}{2}\lt a_m\leq x+\frac{\epsilon}{2}
+        $$
+        and therefore
+        $$
+            \forall m\geq M,\ |a_m-x|\lt \epsilon.
+        $$
+        Hence $(a_m)_{m\in\N}$ converges to $x$ and we are done with the $d=1$ case.
+
+        Now for general $d$, by assumption and <PreviewLink id="24.2">Proposition 24.2</PreviewLink>, $(a_{ni})_{n\in\N}$ is a Cauchy sequence in $\R$
+        for every $i\in\{1,\dots,d\}$, so by the $d=1$ case, $(a_{ni})$ converges for every $i\in\{1,\dots,d\}$. Therefore, by
+        <PreviewLink id="24.1">Proposition 24.1</PreviewLink>, $(\vec a_n)$ converges.
+    </Proof>
+</Proposition>
+
+<Remark id="27.4">
+    1. Proposition 27.3 is useful when we want to prove that a sequence converges but do not have a good idea what the limit might be. Furthermore,
+    together with the fact that <PreviewLink id="23.6.2">convergent sequences are Cauchy</PreviewLink>, we have shown that Cauchy and convergence are equivalent.
+
+    2. Assuming the Archimedean property and convergence of Cauchy sequences in $\R$ as axioms, we can deduce as a theorem that every non-empty subset of $\R$
+    which is bounded above has a least upper bound.
+</Remark>
