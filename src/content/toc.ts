@@ -223,7 +223,7 @@ export const sections: SectionMetadata[] = [
   },
   {
     slug: '27-cauchy-sequences-in-rd',
-    title: '27. Cauchy Sequences in $\\R^d$',
+    title: '27. Cauchy Sequences in Euclidean Space',
     sectionNumber: '27',
     component: SectionTwentySeven,
   },
