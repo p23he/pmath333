@@ -1,0 +1,298 @@
+import Problem from '../../components/Problem';
+import Proof from '../../components/Proof';
+import PreviewLink from '../../components/PreviewLink';
+
+<Problem id="A5.1">
+    (8 points) Suppose $\rho:\R^d\to[0,\infty)$ is a <PreviewLink id="2.8">norm</PreviewLink>. Let $\vec e_1,\dots,\vec e_d$ denote the standard basis vectors in $\R^d$ and define $M=\max\{\rho(\vec e_1),\dots,\rho(\vec e_d)\}$.
+    <Problem.Substatement>
+        <Problem.Substatement.Item id="A5.1.1">
+            Prove that $\rho(\vec x)\leq M\sqrt d\|\vec x\|$ for all $\vec x\in\R^d$.
+            <Proof>
+                Denote $\vec x=(x_1,\dots,x_d)$. By the properties of a norm, we have
+                $$
+                \begin{aligned}
+                    \rho(\vec x)&=\rho(x_1\vec e_1+\cdots+x_d\vec e_d)\\
+                    &\leq |x_1|\rho(\vec e_1)+\cdots+|x_d|\rho(\vec e_d)\\
+                    &\leq |x_1|M+\cdots+|x_d|M\quad\text{since }M\geq \rho(\vec e_i)\forall i\in\{1,\dots,d\}\\
+                    &=M(|x_1|+\cdots+|x_d|)\\
+                    &=M\|\vec x\|_1\\
+                    &\leq M\sqrt d\|\vec x\|
+                \end{aligned}
+                $$
+                by <PreviewLink id="A1.2.2">Assignment 1 Problem 2.2</PreviewLink>.
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="A5.1.2">
+            Suppose $(\vec x_n)$ is a <PreviewLink id="sequence">sequence</PreviewLink> in $\R^d$ <PreviewLink reference="converge">converging</PreviewLink> to $\vec a$. Prove that $(\rho(\vec x_n))$ converges to $\rho(\vec a)$.
+            <Proof>
+                Note that for any $\epsilon>0$, $\frac{\epsilon}{M\sqrt d}>0$ since $M,d>0$. Because $\vec x_n\to\vec a$, we have by definition that
+                $$
+                    \exists N\in\N\text{ such that }\|\vec x_n-\vec a\|\lt \frac{\epsilon}{M\sqrt d}\qquad \forall n\geq N.
+                $$
+                By the general triangle inequality for norms, $|\rho(\vec y)-\rho(\vec z)|\leq \rho(\vec y-\vec z)$. Combining this with part (a), we get
+                $$
+                \begin{aligned}
+                    |\rho(\vec x_n)-\rho(\vec a)|
+                    &\leq \rho(\vec x_n-\vec a)\\
+                    &\leq M\sqrt d\|\vec x_n-\vec a\|\\
+                    &\lt M\sqrt d\cdot \frac{\epsilon}{M\sqrt d}\\
+                    &=\epsilon\qquad \forall n\geq N.
+                \end{aligned}
+                $$
+                Hence $\rho(\vec x_n)\to\rho(\vec a)$ as $n\to\infty$.
+            </Proof>
+        </Problem.Substatement.Item>
+    </Problem.Substatement>
+</Problem>
+
+<Problem id="A5.2">
+    (10 points) Let $(a_n)_{n\in\N}$ be a sequence in $(0,\infty)$ such that $a_1\in(0,\sqrt 2)$ and $a_{n+1}=\frac{2a_n+2}{a_n+2}$ for all $n\in\N$. Prove that $(a_n)_{n\in\N}$ is <PreviewLink id="15.1.2">bounded from above</PreviewLink>, <PreviewLink reference="increasing-sequence">strictly increasing</PreviewLink>, and <PreviewLink reference="converge">converges</PreviewLink> to $\sqrt 2$.
+    <Proof>
+        First, $a_1\lt \sqrt 2$. Assume $a_n\lt \sqrt 2$ for some $n\in\N$. Since $2a_n+2>a_n+2$, we have
+        $$
+        \begin{aligned}
+            a_{n+1}&=\frac{2a_n+2}{a_n+2}\\
+            &\lt \frac{2\sqrt 2+2}{\sqrt 2+2}\\
+            &=\frac{2(\sqrt 2+1)}{\sqrt 2+2}\\
+            &=\frac{\sqrt 2(\sqrt 2+1)}{1+\sqrt 2}\\
+            &=\sqrt 2.
+        \end{aligned}
+        $$
+        Thus, by induction, $a_n\lt \sqrt 2$ for all $n\in\N$, so $(a_n)$ is bounded above by $\sqrt 2$.
+
+        Now consider
+        $$
+        \begin{aligned}
+            a_{n+1}-a_n
+            &=\frac{2a_n+2}{a_n+2}-a_n\\
+            &=\frac{2-a_n^2}{a_n+2}\\
+            &=\frac{(\sqrt 2-a_n)(\sqrt 2+a_n)}{2+a_n}\\
+            &>0,
+        \end{aligned}
+        $$
+        since $a_n\lt \sqrt 2$ for all $n\in\N$. Therefore $(a_n)_{n\in\N}$ is strictly increasing.
+
+        By <PreviewLink id="26.4">Proposition 26.4</PreviewLink>, there exists $x\in\R$ such that $a_n\leq x$ for all $n\in\N$ and $a_n\to x$ as $n\to\infty$. Then $(a_{n+1})_{n\in\N}$ also converges to $x$.
+        On the other hand, since limits preserve algebraic operations, we have
+        $$
+            a_{n+1}=\frac{2a_n+2}{a_n+2}\to \frac{2x+2}{x+2}.
+        $$
+        By uniqueness of limits,
+        $$
+        \begin{aligned}
+            x&=\frac{2x+2}{x+2}\\
+            \implies x^2+2x&=2x+2\\
+            \implies x^2&=2\\
+            \implies x&=\pm\sqrt 2.
+        \end{aligned}
+        $$
+        Since $x\geq a_n>0$ for all $n\in\N$, it must be that $x=\sqrt 2$.
+    </Proof>
+</Problem>
+
+<Problem id="A5.3">
+    (10 points) Suppose $r\in(0,1)$. Let $f:\R^d\to\R^d$ be a function satisfying
+    $$
+        \|f(\vec x)-f(\vec y)\|\leq r\|\vec x-\vec y\|\qquad\forall\vec x,\vec y\in\R^d.
+    $$
+    Take $\vec x_0\in\R^d$ and define $\vec x_n=f(\vec x_{n-1})$ for all $n\in\N$.
+    <Problem.Substatement>
+        <Problem.Substatement.Item id="A5.3.1">
+            Prove by induction on $n$ that
+            $$
+                \|\vec x_{n+1}-\vec x_n\|\leq r^n\|\vec x_1-\vec x_0\|\qquad \forall n\in\N.
+            $$
+            <Proof>
+                For the base case $n=1$, we have
+                $$
+                    \|\vec x_2-\vec x_1\|=\|f(\vec x_1)-f(\vec x_0)\|\leq r\|\vec x_1-\vec x_0\|,
+                $$
+                so the claim holds.
+
+                Assume for some $n\in\N$ that
+                $$
+                    \|\vec x_{n+1}-\vec x_n\|\leq r^n\|\vec x_1-\vec x_0\|.
+                $$
+                Then
+                $$
+                \begin{aligned}
+                    \|\vec x_{n+2}-\vec x_{n+1}\|
+                    &=\|f(\vec x_{n+1})-f(\vec x_n)\|\\
+                    &\leq r\|\vec x_{n+1}-\vec x_n\|\\
+                    &\leq r(r^n\|\vec x_1-\vec x_0\|)\\
+                    &=r^{n+1}\|\vec x_1-\vec x_0\|.
+                \end{aligned}
+                $$
+                This completes the induction.
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="A5.3.2">
+            Prove that $(\vec x_n)$ <PreviewLink reference="converge">converges</PreviewLink> and that the limit, $\vec x_\infty$, satisfies $f(\vec x_\infty)=\vec x_\infty$.
+            <Proof>
+                If $\vec x_0=\vec x_1$, then $\|\vec x_0-\vec x_1\|=0$, and by part (a),
+                $$
+                    \|\vec x_{n+1}-\vec x_n\|\leq r^n\cdot 0=0\qquad\forall n\in\N,
+                $$
+                so $\vec x_n=\vec x_0$ for all $n$. Hence $(\vec x_n)$ converges to $\vec x_0$, and since $\vec x_1=f(\vec x_0)$, we have
+                $$
+                    \vec x_\infty=\vec x_0=f(\vec x_0)=f(\vec x_\infty).
+                $$
+
+                If $\vec x_1\ne \vec x_0$, let $C:=\|\vec x_1-\vec x_0\|>0$. By <PreviewLink id="A4.5">Assignment 4 Problem 5</PreviewLink>, $(\vec x_n)$ is a <PreviewLink reference="cauchy">Cauchy</PreviewLink> sequence. Then by <PreviewLink id="27.3">Proposition 27.3</PreviewLink>, $(\vec x_n)$ converges to some $\vec x_\infty$.
+
+                Since $(\vec x_n)$ converges, for every $\epsilon>0$ there exists $N\in\N$ such that
+                $$
+                    \|\vec x_n-\vec x_\infty\|\lt \frac{\epsilon}{r}\qquad\forall n\geq N.
+                $$
+                Then for all $n\geq N$,
+                $$
+                \begin{aligned}
+                    \|f(\vec x_\infty)-f(\vec x_n)\|
+                    &\leq r\|\vec x_\infty-\vec x_n\|\\
+                    &\lt r\cdot \frac{\epsilon}{r}\\
+                    &=\epsilon.
+                \end{aligned}
+                $$
+                Thus $f(\vec x_n)\to f(\vec x_\infty)$ as $n\to\infty$.
+
+                But $\vec x_{n+1}=f(\vec x_n)$, so $(\vec x_{n+1})$ converges to $\vec x_\infty$ and also to $f(\vec x_\infty)$. By uniqueness of limits, $\vec x_\infty=f(\vec x_\infty)$.
+            </Proof>
+        </Problem.Substatement.Item>
+    </Problem.Substatement>
+</Problem>
+
+<Problem id="A5.4">
+    (12 points) Let $C$ be a non-empty <PreviewLink label="Closedness">closed</PreviewLink> <PreviewLink label="Convexity">convex</PreviewLink> subset of $\R^d$. Suppose $\vec x\notin C$.
+    <Problem.Substatement>
+        <Problem.Substatement.Item id="A5.4.1">
+            Suppose $(\vec a_n)$ is a <PreviewLink id="sequence">sequence</PreviewLink> in $C$ such that
+            $$
+                \lim_{n\to\infty}\|\vec x-\vec a_n\|=\dist(\vec x,C).
+            $$
+            Prove that $(\vec a_n)$ is a <PreviewLink reference="cauchy">Cauchy</PreviewLink> sequence.
+            <Proof>
+                Let $\vec y,\vec z\in\R^d$. Then
+                $$
+                \begin{aligned}
+                    \left\|\frac{\vec y+\vec z}{2}\right\|^2+
+                    \left\|\frac{\vec y-\vec z}{2}\right\|^2
+                    &=\frac{1}{4}(\|\vec y+\vec z\|^2+\|\vec y-\vec z\|^2)\\
+                    &=\frac{1}{4}\big((\vec y+\vec z)\cdot(\vec y+\vec z)+(
+                    \vec y-\vec z)\cdot(\vec y-\vec z)\big)\\
+                    &=\frac{1}{2}(\|\vec y\|^2+\|\vec z\|^2).
+                \end{aligned}
+                $$
+
+                For any $\epsilon>0$, since $\|\vec x-\vec a_n\|\to\dist(\vec x,C)$, there exists $N\in\N$ such that
+                $$
+                    |\|\vec x-\vec a_n\|-\dist(\vec x,C)|\lt \epsilon\qquad\forall n\geq N.
+                $$
+                Let $n,m\geq N$. Apply the identity above with $\vec y=\vec a_n-\vec x$ and $\vec z=\vec a_m-\vec x$:
+                $$
+                \begin{aligned}
+                    \left\|\frac{\vec a_n-\vec a_m}{2}\right\|^2
+                    &=\frac{1}{2}(\|\vec a_n-\vec x\|^2+\|\vec a_m-\vec x\|^2)-\left\|\frac{\vec a_n+\vec a_m}{2}-\vec x\right\|^2.
+                \end{aligned}
+                $$
+                By convexity, $\frac{\vec a_n+\vec a_m}{2}\in C$, and therefore
+                $$
+                    \left\|\frac{\vec a_n+\vec a_m}{2}-\vec x\right\|\geq \dist(\vec x,C).
+                $$
+                Hence
+                $$
+                \begin{aligned}
+                    \left\|\frac{\vec a_n-\vec a_m}{2}\right\|^2
+                    &\leq \frac{1}{2}(\|\vec a_n-\vec x\|^2+\|\vec a_m-\vec x\|^2)-\dist(\vec x,C)^2\\
+                    &\lt \epsilon^2+2\epsilon\dist(\vec x,C).
+                \end{aligned}
+                $$
+                Therefore
+                $$
+                    \|\vec a_n-\vec a_m\|\lt \sqrt{4\epsilon^2+8\epsilon\dist(\vec x,C)}.
+                $$
+                Since the right-hand side can be made arbitrarily small, $(\vec a_n)$ is Cauchy.
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="A5.4.2">
+            Prove that there exists $\vec a\in C$ such that
+            $$
+                \|\vec x-\vec a\|=\dist(\vec x,C).
+            $$
+            <Proof>
+                Denote $S=\{\|\vec x-\vec a\|\mid \vec a\in C\}$. Since $\dist(\vec x,C)$ is an infimum by construction, by <PreviewLink id="22.6">Proposition 22.6</PreviewLink>, for each $n\in\N$ we can find an $\vec a_n\in C$ such that
+                $$
+                    \dist(\vec x,C)\leq \|\vec x-\vec a_n\|\lt \dist(\vec x,C)+\frac{1}{n}.
+                $$
+                It's clear from this inequality that $\|\vec x-\vec a_n\|\to\dist(\vec x,C)$. Indeed, $\|\vec x-\vec a_n\|\geq \dist(\vec x,C)$, so
+                $$
+                    \left|\|\vec x-\vec a_n\|-\dist(\vec x,C)\right|=\|\vec x-\vec a_n\|-\dist(\vec x,C)<\frac{1}{n}.
+                $$
+                We can apply <PreviewLink id="25.3">Example 25.3</PreviewLink> and <PreviewLink id="25.4">Lemma 25.4</PreviewLink>.
+
+                By part (a), $(\vec a_n)$ is a Cauchy sequence, so it <PreviewLink id="27.4">also converges</PreviewLink>. Denote its limit as $\vec a$. Thus, for any $\epsilon>0$, there exists $N_1$ such that $\|\vec a_n-\vec a\|<\epsilon$ for all $n\geq N_1$. Furthermore, by the proof of part (a), there exists $N_2$ such that $\|\vec x-\vec a_n\|<\epsilon+\dist(\vec x,C)$ for all $n\geq N_2$. Letting $N=\max\{N_1,N_2\}$, consider
+                $$
+                    \begin{aligned}
+                        \|\vec x-\vec a\|&=\|\vec x-\vec a_N+\vec a_N-\vec a\|\\
+                        &\leq \|\vec x-\vec a_N\|+\|\vec a_N-\vec a\|\\
+                        &<\epsilon+\dist(\vec x,C)+\epsilon\\
+                        &=2\epsilon+\dist(\vec x,C).
+                    \end{aligned}
+                $$
+                Thus $\|\vec x-\vec a\|\leq\dist(\vec x,C)$ (otherwise, let $\epsilon=\frac{\|\vec x-\vec a\|-\dist(\vec x,C)}{4}$. Then $\epsilon>0$, but $2\epsilon+\dist(\vec x,C)=\frac{\|\vec x-\vec a\|+\dist(\vec x,C)}{2}<\|\vec x-\vec a\|$, a contradiction).
+
+                Now, by <PreviewLink id="A4.4.1">Assignment 4 Problem 4.1</PreviewLink>, since $(\vec a_n)$ is a sequence in $C$ that converges to $\vec a$, we have $\vec a\in\overline C$. Since $C$ is closed, we have that $\vec a\in$ <PreviewLink id="7.1.3">$\overline C=C$</PreviewLink>. By definition of $\dist(\vec x,C)$, we deduce that $\|\vec x-\vec a\|\geq\dist(\vec x,C)$. Therefore, $\|\vec x-\vec a\|=\dist(\vec x,C)$.
+            </Proof>
+        </Problem.Substatement.Item>
+    </Problem.Substatement>
+</Problem>
+
+<Problem id="A5.5">
+    (10 points) A subset $A$ of $\R^d$ is said to be bounded if there exists $R>0$ such that $A\subseteq\overline{B_R(0)}$. Given a non-empty bounded set $A\subseteq\R^d$, define
+    $$
+        \diam A=\sup\{\|\vec x-\vec y\|\mid \vec x,\vec y\in A\}.
+    $$
+    <Problem.Substatement>
+        <Problem.Substatement.Item id="A5.5.1">
+            Prove that the supremum indeed exists.
+            <Proof>
+                Since $A$ is non-empty, there is some $\vec x\in A$, hence $\|\vec x-\vec x\|=0$ belongs to the set
+                $$
+                    \{\|\vec x-\vec y\|\mid \vec x,\vec y\in A\},
+                $$
+                so the set is non-empty. Because $A\subseteq\overline{B_R(0)}$, every element of $A$ has norm at most $R$, and therefore for any $\vec x,\vec y\in A$,
+                $$
+                    \|\vec x-\vec y\|\leq \|\vec x\|+\|\vec y\|\leq 2R.
+                $$
+                Thus the set is bounded above by $2R$, and the supremum exists by the completeness of $\R$.
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="A5.5.2">
+            Prove that $\overline A$ is bounded as well, and that $\diam\overline A=\diam A$.
+            <Proof>
+                Since $A$ is bounded, by definition there exists $R>0$ such that $A\subseteq\overline{B_R(0)}$. Since <PreviewLink id="7.1.1">$\overline A$ is the smallest closed set containing $A$</PreviewLink>, and the fact that $\overline{B_R(0)}$ is closed, we have that $\overline A\subseteq\overline{B_R(0)}$. Thus, $\overline A$ is also bounded by $R$.
+
+                Denote $S=\{\|\vec x-\vec y\|\mid \vec x,\vec y\in A\}$ and $S'=\{\|\vec x-\vec y\|\mid \vec x,\vec y\in\overline A\}$. Now, since $\overline A$ is bounded, by part (a), $\diam\overline A$ exists and thus $S'$ is bounded from above. We also know that $S\subseteq S'$ since $A\subseteq\overline A$, thus we can conclude by the fact that <PreviewLink id="16.2">the supremum of a set will be larger than the supremum of any subset</PreviewLink> that $\diam A\leq\diam\overline A$.
+
+                Next, let $\vec x_0,\vec y_0\in\overline A$ (which is possible since $A\neq\emptyset$). Then by definition, for any $\delta>0$, we have
+                $$
+                    B_\delta(\vec x_0)\cap A\neq\emptyset,\qquad B_\delta(\vec y_0)\cap A\neq\emptyset.
+                $$
+                Thus, we can choose any elements
+                $$
+                    \vec x\in B_\delta(\vec x_0)\cap A,\qquad \vec y\in B_\delta(\vec y_0)\cap A.
+                $$
+                By definition of an open ball, we know $\|\vec x_0-\vec x\|<\delta$ and $\|\vec y-\vec y_0\|<\delta$. Since $\vec x,\vec y\in A$, we know that $\|\vec x-\vec y\|\leq\diam A$. Finally, using the <PreviewLink href="/sections/02-Rn#2.7">Triangle Inequality</PreviewLink>, consider
+                $$
+                    \begin{aligned}
+                        \|\vec x_0-\vec y_0\|&=\|\vec x_0-\vec x+\vec x-\vec y_0\|\\
+                        &\leq \|\vec x_0-\vec x\|+\|\vec x-\vec y_0\|\\
+                        &=\|\vec x_0-\vec x\|+\|\vec x-\vec y+\vec y-\vec y_0\|\\
+                        &\leq \|\vec x_0-\vec x\|+\|\vec x-\vec y\|+\|\vec y-\vec y_0\|\\
+                        &<\delta+\delta+\diam A.
+                    \end{aligned}
+                $$
+                Since we chose $\vec x_0,\vec y_0$ arbitrarily, we have that $2\delta+\diam A$ is an upper bound of $S'$ and thus $\diam\overline A\leq 2\delta+\diam A$. Thus we have $\diam\overline A\leq\diam A$ (otherwise, let $\delta=\frac{\diam\overline A-\diam A}{4}$. Then $\delta>0$, but $2\delta+\diam A=\frac{\diam\overline A+\diam A}{2}<\diam\overline A$, a contradiction). Therefore, because we have shown $\diam\overline A\geq\diam A$ and $\diam\overline A\leq\diam A$, we conclude that $\diam\overline A=\diam A$.
+            </Proof>
+        </Problem.Substatement.Item>
+    </Problem.Substatement>
+</Problem>

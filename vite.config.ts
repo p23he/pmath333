@@ -15,6 +15,7 @@ const katexMacros = {
   '\\emptyset': '\\varnothing',
   '\\epsilon': '\\varepsilon',
   '\\dist': '\\text{dist}',
+  '\\diam': '\\text{diam }',
 };
 
 export default defineConfig({

@@ -81,6 +81,7 @@ export default function PreviewLink({ number, id, label, reference, href, childr
             '\\N': '\\mathbb{N}',
             '\\Z': '\\mathbb{Z}',
             '\\Q': '\\mathbb{Q}',
+            '\\diam': '\\text{diam }',
             '\\defeq': '\\stackrel{\\text{def}}{=}',
             '\\triangleineq': '\\overset{\\Delta}\\leq',
             '\\emptyset': '\\varnothing',

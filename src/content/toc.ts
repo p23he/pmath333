@@ -30,6 +30,7 @@ import SectionTwentyFour from './sections/24-sequences-and-limits-ii.mdx';
 import SectionTwentyFive from './sections/25-sequences-and-limits-examples.mdx';
 import SectionTwentySix from './sections/26-monotone-sequences.mdx'
 import SectionTwentySeven from './sections/27-cauchy-sequences-in-rd.mdx'
+import A5 from './sections/A5.mdx';
 
 
 export interface SectionMetadata {
@@ -226,5 +227,11 @@ export const sections: SectionMetadata[] = [
     title: '27. Cauchy Sequences in Euclidean Space',
     sectionNumber: '27',
     component: SectionTwentySeven,
+  },
+  {
+    slug: 'A5',
+    title: 'Assignment 5',
+    sectionNumber: 'A5',
+    component: A5,
   },
 ];
