@@ -41,9 +41,13 @@ import Remark from '../../components/Remark';
         We first describe a general procedure for constructing special refinements and explain how to use it to prove the proposition.
 
         Write $S=[a_1,b_1]\times\dots\times[a_n,b_n]$. Define
-        $$A=\{\vec x\in S\mid\vec x\text{ is a vertex of some }P\in\mathcal P\},$$
+        $$
+            A=\{\vec x\in S\mid\vec x\text{ is a vertex of some }P\in\mathcal P\},
+        $$
         and, for some $i\in\{1,\dots,n\}$,
-        $$A_i=\{t\in[a_i,b_i]\mid t\text{ is the $i$-th component of some }\vec x\in A\}.$$
+        $$
+            A_i=\{t\in[a_i,b_i]\mid t\text{ is the $i$-th component of some }\vec x\in A\}.
+        $$
         Then the points in $A_i$ determine a partition $\mathcal P_i$ of the interval $[a_i,b_i]$.
 
         Let $\mathcal P_{\mathrm{reg}}=\{I_1\times\dots\times I_n\mid I_1\in\mathcal P_1,\dots,I_n\in\mathcal P_n\}$. Then $\mathcal P_{\mathrm{reg}}$ is a refinement of $\mathcal P$. A similar procedure yields a refinement $\mathcal P_{\mathrm{reg}}'$ of $\mathcal P'$.
@@ -51,7 +55,9 @@ import Remark from '../../components/Remark';
         <img src="/resources/47-5.png" alt="Common refinement of partitions" style={{ width: '100%', maxWidth: '900px', display: 'block', margin: '1rem auto' }} />
 
         Now let $A''=A\cup A'$, where $A'$ is the set of vertices of the cubes in $\mathcal P'$, and define $A''_1,\dots,A''_n$ as above. Then again each $A_i''$ determines a partition $\mathcal P_i''$ of $[a_i,b_i]$. Moreover, $\mathcal P_i''\leq\mathcal P_i$ for every $i\in\{1,\dots,n\}$. Letting
-        $$\mathcal P''=\{I_1\times\dots\times I_n\mid I_1\in\mathcal P_1'',\dots,I_n\in\mathcal P_n''\},$$
+        $$
+            \mathcal P''=\{I_1\times\dots\times I_n\mid I_1\in\mathcal P_1'',\dots,I_n\in\mathcal P_n''\},
+        $$
         we have $\mathcal P''\leq\mathcal P_{\mathrm{reg}}$, so $\mathcal P''$ refines $\mathcal P$ as well. Similarly, $\mathcal P''$ refines $\mathcal P_{\mathrm{reg}}'$, so it also refines $\mathcal P'$.
     </Proof>
 </Proposition>
@@ -79,7 +85,9 @@ import Remark from '../../components/Remark';
         Given $P\in\mathcal P'$ such that $P\cap R^o\neq\emptyset$, we next prove that $P\subseteq R$. Indeed, since $\mathcal P'\leq\mathcal P$, there exists $R_1\in\mathcal P$ such that $P\subseteq R_1$. Thus $R_1\cap R^o\supseteq P\cap R^o\neq\emptyset$, which implies $R_1^o\cap R^o\neq\emptyset$ (otherwise $R_1^o\subseteq\R^n\setminus R^o$ would imply $R_1=\overline{R_1^o}\subseteq\R^n\setminus R^o$). Therefore $R_1=R$ by Definition 47.2.1, so $P\subseteq R$ and $P\in\mathcal P'_R$.
 
         Returning to $(*)$, we get
-        $$R^o\subseteq\left(\bigcup_{P\in\mathcal P'_R}P\right)\cap R^o\subseteq\bigcup_{P\in\mathcal P'_R}P.$$
+        $$
+            R^o\subseteq\left(\bigcup_{P\in\mathcal P'_R}P\right)\cap R^o\subseteq\bigcup_{P\in\mathcal P'_R}P.
+        $$
         The right-hand side is a closed set, being a finite union of closed sets, so $R\subseteq\bigcup_{P\in\mathcal P'_R}P$.
     </Proof>
 </Lemma>

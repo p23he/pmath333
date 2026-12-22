@@ -23,14 +23,22 @@ import Remark from '../../components/Remark';
             \end{aligned}
         $$
         Now for $i\in\{1,\dots,n\}$, choose $N_i\in\N$ such that $\frac{b_i-a_i}{N_i}<\frac{\delta}{\sqrt n}$. Let
-        $$\mathcal P_i=\left\{\left[a_i+\frac{k-1}{N_i}(b_i-a_i),a_i+\frac{k}{N_i}(b_i-a_i)\right]\mid k=1,\dots,N_i\right\}$$
+        $$
+            \mathcal P_i=\left\{\left[a_i+\frac{k-1}{N_i}(b_i-a_i),a_i+\frac{k}{N_i}(b_i-a_i)\right]\mid k=1,\dots,N_i\right\}
+        $$
         and
-        $$\mathcal P=\{I_1\times\dots\times I_n\mid I_1\in\mathcal P_1,\dots,I_n\in\mathcal P_n\}.$$
+        $$
+            \mathcal P=\{I_1\times\dots\times I_n\mid I_1\in\mathcal P_1,\dots,I_n\in\mathcal P_n\}.
+        $$
         Then each $P\in\mathcal P$ satisfies $\diam P<\delta$ (for every $P\in\mathcal P$, by definition of $\mathcal P$ there exist $I_1\in\mathcal P_1,\dots,I_n\in\mathcal P_n$ such that $P=I_1\times\dots\times I_n$.
         Thus for every $\vec x,\vec x'\in P$ and $i\in\{1,\dots,n\}$,
-        $$\color{orange}{|x_i-x_i'|\leq\diam I_i\leq\frac{b_i-a_i}{N_i}<\frac{\delta}{\sqrt n}},$$
+        $$
+            \color{orange}{|x_i-x_i'|\leq\diam I_i\leq\frac{b_i-a_i}{N_i}<\frac{\delta}{\sqrt n}},
+        $$
         so
-        $$\color{orange}{\|\vec x-\vec x'\|^2=\sum_{i=1}^n|x_i-x_i'|^2<n\cdot\frac{\delta^2}{n}=\delta^2},$$
+        $$
+            \color{orange}{\|\vec x-\vec x'\|^2=\sum_{i=1}^n|x_i-x_i'|^2<n\cdot\frac{\delta^2}{n}=\delta^2},
+        $$
         and hence the diameter of $P$ is less than $\delta$). Thus by $(*)$ and <PreviewLink id="47.4">Remark 47.4</PreviewLink>,
         $$
             U(f,\mathcal P)-L(f,\mathcal P)
@@ -48,35 +56,53 @@ import Remark from '../../components/Remark';
 
         Also, let $r=\frac13\min\{|a_i-a_j|\mid i,j\in\{1,\dots,k\},i\neq j\}$, so that $\overline{B_r(a_1)},\dots,\overline{B_r(a_k)}$ are mutually disjoint.
         Given $\epsilon>0$, let
-        $$V_i=[0,1]\cap\left(a_i-\min\left\{r,\frac{\epsilon}{8kM}\right\},a_i+\min\left\{r,\frac{\epsilon}{8kM}\right\}\right),$$
-        $$P_i=[0,1]\cap\left[a_i-\min\left\{r,\frac{\epsilon}{8kM}\right\},a_i+\min\left\{r,\frac{\epsilon}{8kM}\right\}\right].$$
-        $$\color{cyan}{\sum_{i=1}^k(\sup_{P_i}f-\inf_{P_i}f)v(P_i)\leq2M\sum_{i=1}^kv(P_i)\leq2M\cdot k\cdot\frac{\epsilon}{4kM}=\frac{\epsilon}{2}}.$$
+        $$
+            V_i=[0,1]\cap\left(a_i-\min\left\{r,\frac{\epsilon}{8kM}\right\},a_i+\min\left\{r,\frac{\epsilon}{8kM}\right\}\right),
+        $$
+        $$
+            P_i=[0,1]\cap\left[a_i-\min\left\{r,\frac{\epsilon}{8kM}\right\},a_i+\min\left\{r,\frac{\epsilon}{8kM}\right\}\right].
+        $$
+        $$
+            \color{cyan}{\sum_{i=1}^k(\sup_{P_i}f-\inf_{P_i}f)v(P_i)\leq2M\sum_{i=1}^kv(P_i)\leq2M\cdot k\cdot\frac{\epsilon}{4kM}=\frac{\epsilon}{2}}.
+        $$
         Note that $\{P_1,\dots,P_k\}$ is of course not a <PreviewLink id="47.2">partition</PreviewLink> of $[0,1]$ yet. Nonetheless, for every $\delta>0$ we can find a partition $\mathcal P$ of $[0,1]$ such that $P_1,\dots,P_k\in\mathcal P$ and $\diam P<\delta$ for every $P\in\mathcal P\setminus\{P_1,\dots,P_k\}$.
 
         Now by assumption, $f$ is continuous on $[0,1]\setminus\bigcup_{i=1}^kV_i$. Since the latter is <PreviewLink id="36.4">compact</PreviewLink>, $f$ is in fact <PreviewLink id="42.4">uniformly continuous</PreviewLink> on it. Hence there exists $\delta>0$ such that
-        $$\color{cyan}{|f(x)-f(x')|<\frac{\epsilon}{3}\qquad\forall x,x'\in[0,1]\setminus\bigcup_{i=1}^kV_i\text{ with }|x-x'|<\delta}.$$
+        $$
+            \color{cyan}{|f(x)-f(x')|<\frac{\epsilon}{3}\qquad\forall x,x'\in[0,1]\setminus\bigcup_{i=1}^kV_i\text{ with }|x-x'|<\delta}.
+        $$
         With this $\delta$, let $\mathcal P$ be a partition of $[0,1]$ as above. Then for every $P\in\mathcal P\setminus\{P_1,\dots,P_k\}$, we have $\sup_Pf-\inf_Pf\leq\frac{\epsilon}{3}$,
-        $$\color{cyan}{\implies\sum_{P\in\mathcal P\setminus\{P_1,\dots,P_k\}}(\sup_Pf-\inf_Pf)v(P)\leq\frac{\epsilon}{3}\sum_{P\in\mathcal P\setminus\{P_1,\dots,P_k\}}v(P)\leq\frac{\epsilon}{3}v([0,1])}.$$
+        $$
+            \color{cyan}{\implies\sum_{P\in\mathcal P\setminus\{P_1,\dots,P_k\}}(\sup_Pf-\inf_Pf)v(P)\leq\frac{\epsilon}{3}\sum_{P\in\mathcal P\setminus\{P_1,\dots,P_k\}}v(P)\leq\frac{\epsilon}{3}v([0,1])}.
+        $$
         Combining (1) and (3), we get
-        $$U(f,\mathcal P)-L(f,\mathcal P)\leq\frac{\epsilon}{3}+\frac{\epsilon}{2}<\epsilon.$$
+        $$
+            U(f,\mathcal P)-L(f,\mathcal P)\leq\frac{\epsilon}{3}+\frac{\epsilon}{2}<\epsilon.
+        $$
         By <PreviewLink id="48.4.2">Lemma 48.4.2</PreviewLink>, $f$ is integrable on $[0,1]$.
     </Proof>
 </Example>
 
 <Example id="49.3" title="Dirichlet Function">
     Define $f:[0,1]\to\R$ by
-    $$f(x)=\begin{cases}1&x\in\Q,\\0&x\notin\Q.\end{cases}$$
+    $$
+        f(x)=\begin{cases}1&x\in\Q,\\0&x\notin\Q.\end{cases}
+    $$
     Then $f$ is not <PreviewLink id="48.3">integrable</PreviewLink> on $[0,1]$.
     <Proof>
         Given any <PreviewLink id="47.2">partition</PreviewLink> $\mathcal P$ of $[0,1]$ and $P\in\mathcal P$, since $v(P)>0$ we have $P^o\neq\emptyset$, so by Lecture 18, $P\cap\Q\neq\emptyset$ and $P\setminus\Q\neq\emptyset$. Thus $\sup_Pf\geq1$ and $\inf_Pf\leq0$, which implies
-        $$U(f,\mathcal P)-L(f,\mathcal P)=\sum_{P\in\mathcal P}(\sup_Pf-\inf_Pf)v(P)\geq1.$$
+        $$
+            U(f,\mathcal P)-L(f,\mathcal P)=\sum_{P\in\mathcal P}(\sup_Pf-\inf_Pf)v(P)\geq1.
+        $$
         Thus the difference is at least $1$ for every partition, so by <PreviewLink id="48.4.2">Lemma 48.4.2</PreviewLink>, $f$ is not integrable on $[0,1]$.
     </Proof>
 </Example>
 
 <Remark id="49.4">
     In general, for a bounded function $f:[0,1]\to\R$ to be <PreviewLink id="48.3">integrable</PreviewLink>, the set of points at which $f$ is <PreviewLink id="39.3">discontinuous</PreviewLink>, $D(f)$, needs to have "measure zero" in the sense that for every $\epsilon>0$, there exists an at most <PreviewLink id="32.1">countable</PreviewLink> collection $\{I_i\}_{i\in\N}$ of <PreviewLink id="4.1.1">open</PreviewLink> intervals such that
-    $$D(f)\subseteq\bigcup_{i=1}^{\infty}I_i\quad\text{and}\quad\sum_{i=1}^{\infty}v(I_i)=\sup_{n\in\N}\sum_{i=1}^nv(I_i)<\epsilon.$$
+    $$
+        D(f)\subseteq\bigcup_{i=1}^{\infty}I_i\quad\text{and}\quad\sum_{i=1}^{\infty}v(I_i)=\sup_{n\in\N}\sum_{i=1}^nv(I_i)<\epsilon.
+    $$
     A similar criterion holds for bounded functions on other <PreviewLink id="4.1.2">closed</PreviewLink> $n$-cubes than $[0,1]$.
 </Remark>
 
