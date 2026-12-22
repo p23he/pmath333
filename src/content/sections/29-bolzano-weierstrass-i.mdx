@@ -10,7 +10,7 @@ import Proof from '../../components/Proof';
 </Definition>
 
 <Lemma id="29.2">
-    Suppose $(\vec x_n)_{n\in\N}$ is a <PreviewLink id="23.1.1">convergent</PreviewLink> sequence in $\R^d$. Then every <PreviewLink id="29.1">subsequence</PreviewLink> of $(\vec x_n)_{n\in\N}$ converges to $\lim\limits_{n\to\infty}\vec x_n=:\vec x$.
+    Suppose $(\vec x_n)_{n\in\N}$ is a <PreviewLink id="23.1.1">convergent</PreviewLink> sequence in $\R^d$. Then every <PreviewLink id="29.1">subsequence</PreviewLink> of $(\vec x_n)_{n\in\N}$ converges to $\vec x\defeq\lim\limits_{n\to\infty}\vec x_n$.
     <Proof>
         Let $(\vec x_{f(k)})_{k\in\N}$ be a subsequence of $(\vec x_n)$, where $f:\N\to\N$ is strictly increasing. Then since $f(1)\geq1$ and $f(k+1)\geq f(k)+1$ for all $k\in\N$, by induction on $k$ we can prove that $f(k)\geq k$ for all $k\in\N$. Given $\epsilon>0$, since $\vec x_n\to\vec x$ as $n\to\infty$, there exists $N\in\N$ such that $\|\vec x-\vec x_n\|<\epsilon$ for all $n\geq N$. Thus, for all $k\geq N$, since $f(k)\geq k\geq N$, we get that $\|\vec x-\vec x_{f(k)}\|<\epsilon$. Thus $\vec x_{f(k)}\to\vec x$ as $k\to\infty$.
     </Proof>
@@ -50,7 +50,7 @@ import Proof from '../../components/Proof';
 <Theorem id="29.5" title="Bolzano-Weierstrass, d=1 case">
     Every <PreviewLink id="23.5.1">bounded sequence</PreviewLink> in $\R$ has a <PreviewLink id="23.1.1">convergent</PreviewLink> <PreviewLink id="29.1">subsequence</PreviewLink>.
     <Proof>
-        Let $(x_n)_{n\in\N}$ be a bounded sequence in $\R$. By definition of boundedness, there exists $R>0$ such that $x_n\in[-R,R]=:I_0$ for all $n\in\N$. <PreviewLink id="29.3">Remark 29.3</PreviewLink> implies that at least one of $[-R,0],[0,R]$ contains $x_n$ for <PreviewLink id="29.3.1">infinitely many</PreviewLink> $n$. Denote it by $I_1=[a_1,b_1]$. Note that $b_1-a_1=R$.
+        Let $(x_n)_{n\in\N}$ be a bounded sequence in $\R$. By definition of boundedness, there exists $R>0$ such that $I_0\defeq[-R,R]$ contains $x_n$ for all $n\in\N$. <PreviewLink id="29.3">Remark 29.3</PreviewLink> implies that at least one of $[-R,0],[0,R]$ contains $x_n$ for <PreviewLink id="29.3.1">infinitely many</PreviewLink> $n$. Denote it by $I_1\defeq[a_1,b_1]$. Note that $b_1-a_1=R$.
 
         Suppose we have constructed $I_k=[a_k,b_k]$ for some $k\geq1$ such that $x_n\in I_k$ for infinitely many $n\in\N$ and $b_k-a_k=2^{1-k}R$. Then at least one of $\left[a_k,\frac{a_k+b_k}{2}\right],\left[\frac{a_k+b_k}{2},b_k\right]$ contains $x_n$ for infinitely many $n\in\N$. Denote it by $I_{k+1}=[a_{k+1},b_{k+1}]$. Note that $I_{k+1}\subseteq I_k$ and
         $$

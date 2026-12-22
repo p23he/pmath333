@@ -20,7 +20,7 @@ import Example from '../../components/Example';
 </Definition>
 
 <Lemma id="22.3">
-    Given $E\subseteq\R$, define $-E=\{-x \ | \ x\in E\}$. Then
+    Given $E\subseteq\R$, define $-E\defeq\{-x \ | \ x\in E\}$. Then
     <Lemma.Substatement>
         <Lemma.Substatement.Item id="22.3.1">
             $a$ is a lower bound of $E$ if and only if $-a$ is an <PreviewLink id="15.1.1">upper bound</PreviewLink> of $-E$.
@@ -120,7 +120,7 @@ import Example from '../../components/Example';
                 Hence $\inf A-\delta$ is a lower bound of $\overline A \ \forall \delta\gt 0$. In particular, $\overline A$ is
                 bounded from below. By <PreviewLink id="22.4.2">Remark 22.4.2</PreviewLink>, $\inf \overline A$ exists, and so
                 $\inf \overline A\geq \inf A-\delta \ \forall \delta \gt 0$. This implies $\underline{\inf \overline A\geq \inf A}$
-                (If not, let $\delta=\frac{\inf A+\inf \overline A}{2}$, then $\delta \gt 0$ but
+                (If not, let $\delta\defeq\frac{\inf A+\inf \overline A}{2}$, then $\delta \gt 0$ but
                 $\inf A-\delta=\frac{\inf A+\inf \overline A}{2}\gt \inf \overline A$).
 
                 On the other hand, since $A\subseteq \overline A$, $\inf \overline A$ is a lower bound of

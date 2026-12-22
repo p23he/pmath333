@@ -11,6 +11,7 @@
 - Keep proof content inside the result's `<Proof>` component.
 - When migrating content from the source notes, do your best not to paraphrase. Preserve the original wording and structure, making only the syntax and rendering adaptations needed for MDX and React.
 - When invoking the Triangle Inequality in displayed mathematics, use `\triangleleq` or `\trianglegeq` rather than writing a raw annotated relation.
+- Use `\defeq` for definitional assignments and chosen constants, especially when selecting values such as $\delta$, rather than using `=` or `:=`.
 
 ## Validation
 

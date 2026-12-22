@@ -199,7 +199,7 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     id: '2.3',
     label: 'Euclidean Norm',
     title: 'Euclidean Norm',
-    previewText: 'Given $\\vec x\\in\\R^n$, define $\\|\\vec x\\|=(\\vec x\\cdot \\vec x)^{1/2}$.',
+    previewText: 'Given $\\vec x\\in\\R^n$, define $\\|\\vec x\\|\\defeq(\\vec x\\cdot \\vec x)^{1/2}$.',
   },
   '02-Rn#2.4': {
     slug: '02-Rn',
@@ -262,7 +262,7 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     slug: '02-Rn',
     id: '2.10',
     title: 'Example 2.10',
-    previewText: 'Let $\\|\\vec x\\|_1=\\sum_{i=1}^n |x_i|$ and $\\|\\vec x\\|_\\infty=\\max\\limits_{1\\leq i\\leq n}|x_i|$. Then $\\|\\cdot\\|_1$ and $\\|\\cdot\\|_\\infty$ are norms on $\\R^n$.\n(Proof left as an exercise for A1).',
+    previewText: 'Let $\\|\\vec x\\|_1\\defeq\\sum_{i=1}^n |x_i|$ and $\\|\\vec x\\|_\\infty\\defeq\\max\\limits_{1\\leq i\\leq n}|x_i|$. Then $\\|\\cdot\\|_1$ and $\\|\\cdot\\|_\\infty$ are norms on $\\R^n$.\n(Proof left as an exercise for A1).',
   },
   '03-cauchy-schwarz#notes-on-cs-proof': {
     slug: '03-cauchy-schwarz',
@@ -899,7 +899,7 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     slug: '18-completeness-consequences-ii',
     id: '18.3',
     title: 'Remark 18.3',
-    previewText: 'Given $E\\subseteq\\R^n$, a subset $A\\subseteq E$ is said to be dense in $E$ if $E\\subseteq\\overline A$.\nProposition 18.1 $\\implies$ Corollary 18.2. Conversely, assuming $\\overline \\Q=\\R$, given\n$x\\lt y$, we define $\\delta=\\frac{y-x}{2}$. Then $(x,y)=B_\\delta(\\frac{x+y}{2})$. The latter intersects $\\Q$ since\n$\\frac{x+y}{2}\\in\\overline \\Q$ by assumption. This implies $(x,y)\\cap\\Q\\neq\\emptyset$, which gives the statement of Proposition 18.1.',
+    previewText: 'Given $E\\subseteq\\R^n$, a subset $A\\subseteq E$ is said to be dense in $E$ if $E\\subseteq\\overline A$.\nProposition 18.1 $\\implies$ Corollary 18.2. Conversely, assuming $\\overline \\Q=\\R$, given\n$x\\lt y$, we define $\\delta\\defeq\\frac{y-x}{2}$. Then $(x,y)=B_\\delta(\\frac{x+y}{2})$. The latter intersects $\\Q$ since\n$\\frac{x+y}{2}\\in\\overline \\Q$ by assumption. This implies $(x,y)\\cap\\Q\\neq\\emptyset$, which gives the statement of Proposition 18.1.',
   },
   '18-completeness-consequences-ii#18.4': {
     slug: '18-completeness-consequences-ii',
@@ -975,7 +975,7 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     slug: '22-greatest-lower-bounds',
     id: '22.3',
     title: 'Lemma 22.3',
-    previewText: 'Given $E\\subseteq\\R$, define $-E=\\{-x \\ | \\ x\\in E\\}$. Then\n$a$ is a lower bound of $E$ if and only if $-a$ is an upper bound of $-E$.',
+    previewText: 'Given $E\\subseteq\\R$, define $-E\\defeq\\{-x \\ | \\ x\\in E\\}$. Then\n$a$ is a lower bound of $E$ if and only if $-a$ is an upper bound of $-E$.',
   },
   '22-greatest-lower-bounds#22.3.1': {
     slug: '22-greatest-lower-bounds',
@@ -1383,13 +1383,13 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     slug: '28-nested-sequences-of-closed-sets',
     id: '28.2',
     title: 'Remark 28.2',
-    previewText: 'Let $(\\vec x_n)_{n\\in\\N}$ be a sequence in $\\R^d$. Define $E_m=\\{\\vec x_n\\mid n\\geq m\\}$. Then $(E_m)_{m\\in\\N}$ is a nested sequence of subsets of $\\R^d$.\nIf $(E_m)_{m\\in\\N}$ is a nested sequence of subsets of $\\R^d$, then so is $(\\overline E_m)_{m\\in\\N}$. Indeed, since $E_{m+1}\\subseteq E_m\\subseteq\\overline E_m$ and $\\overline E_m$ is closed, we have $\\overline E_{m+1}\\subseteq\\overline E_m$.\nIf $(E_m)_{m\\in\\N}$ and $(F_m)_{m\\in\\N}$ are nested sequences of subsets of $\\R^d$, with $(F_m)_{m\\in\\N}$ having diameters going to zero, and with $E_m\\subseteq F_m$ for all $m\\in\\N$, then $(E_m)_{m\\in\\N}$ has diameters going to zero. Indeed, for all $\\epsilon>0$, there exist $N\\in\\N$ and $\\vec a\\in\\R^d$ such that $F_m\\subseteq B_\\epsilon(\\vec a)$ for all $m\\geq N$, which implies $E_m\\subseteq B_\\epsilon(\\vec a)$ for all $m\\geq N$ since $E_m\\subseteq F_m$ for all $m\\in\\N$.',
+    previewText: 'Let $(\\vec x_n)_{n\\in\\N}$ be a sequence in $\\R^d$. Define $E_m\\defeq\\{\\vec x_n\\mid n\\geq m\\}$. Then $(E_m)_{m\\in\\N}$ is a nested sequence of subsets of $\\R^d$.\nIf $(E_m)_{m\\in\\N}$ is a nested sequence of subsets of $\\R^d$, then so is $(\\overline E_m)_{m\\in\\N}$. Indeed, since $E_{m+1}\\subseteq E_m\\subseteq\\overline E_m$ and $\\overline E_m$ is closed, we have $\\overline E_{m+1}\\subseteq\\overline E_m$.\nIf $(E_m)_{m\\in\\N}$ and $(F_m)_{m\\in\\N}$ are nested sequences of subsets of $\\R^d$, with $(F_m)_{m\\in\\N}$ having diameters going to zero, and with $E_m\\subseteq F_m$ for all $m\\in\\N$, then $(E_m)_{m\\in\\N}$ has diameters going to zero. Indeed, for all $\\epsilon>0$, there exist $N\\in\\N$ and $\\vec a\\in\\R^d$ such that $F_m\\subseteq B_\\epsilon(\\vec a)$ for all $m\\geq N$, which implies $E_m\\subseteq B_\\epsilon(\\vec a)$ for all $m\\geq N$ since $E_m\\subseteq F_m$ for all $m\\in\\N$.',
   },
   '28-nested-sequences-of-closed-sets#28.2.1': {
     slug: '28-nested-sequences-of-closed-sets',
     id: '28.2.1',
     title: 'Remark 28.2.1',
-    previewText: 'Let $(\\vec x_n)_{n\\in\\N}$ be a sequence in $\\R^d$. Define $E_m=\\{\\vec x_n\\mid n\\geq m\\}$. Then $(E_m)_{m\\in\\N}$ is a nested sequence of subsets of $\\R^d$.',
+    previewText: 'Let $(\\vec x_n)_{n\\in\\N}$ be a sequence in $\\R^d$. Define $E_m\\defeq\\{\\vec x_n\\mid n\\geq m\\}$. Then $(E_m)_{m\\in\\N}$ is a nested sequence of subsets of $\\R^d$.',
   },
   '28-nested-sequences-of-closed-sets#28.2.2': {
     slug: '28-nested-sequences-of-closed-sets',
@@ -1407,7 +1407,7 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     slug: '28-nested-sequences-of-closed-sets',
     id: '28.3',
     title: 'Proposition 28.3',
-    previewText: 'Let $(\\vec x_n)_{n\\in\\N}$ be a sequence in $\\R^d$. For all $m\\in\\N$, define $E_m=\\{\\vec x_n\\mid n\\geq m\\}$. By Remark 28.2, $(\\overline E_m)_{m\\in\\N}$ is a nested sequence of subsets of $\\R^d$. Then $(\\vec x_n)_{n\\in\\N}$ is a Cauchy sequence if and only if the nested sequence $(\\overline E_m)_{m\\in\\N}$ has diameters going to zero.',
+    previewText: 'Let $(\\vec x_n)_{n\\in\\N}$ be a sequence in $\\R^d$. For all $m\\in\\N$, define $E_m\\defeq\\{\\vec x_n\\mid n\\geq m\\}$. By Remark 28.2, $(\\overline E_m)_{m\\in\\N}$ is a nested sequence of subsets of $\\R^d$. Then $(\\vec x_n)_{n\\in\\N}$ is a Cauchy sequence if and only if the nested sequence $(\\overline E_m)_{m\\in\\N}$ has diameters going to zero.',
   },
   '28-nested-sequences-of-closed-sets#28.4': {
     slug: '28-nested-sequences-of-closed-sets',
@@ -1432,7 +1432,7 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     slug: '29-bolzano-weierstrass-i',
     id: '29.2',
     title: 'Lemma 29.2',
-    previewText: 'Suppose $(\\vec x_n)_{n\\in\\N}$ is a convergent sequence in $\\R^d$. Then every subsequence of $(\\vec x_n)_{n\\in\\N}$ converges to $\\lim\\limits_{n\\to\\infty}\\vec x_n=:\\vec x$.',
+    previewText: 'Suppose $(\\vec x_n)_{n\\in\\N}$ is a convergent sequence in $\\R^d$. Then every subsequence of $(\\vec x_n)_{n\\in\\N}$ converges to $\\vec x\\defeq\\lim\\limits_{n\\to\\infty}\\vec x_n$.',
   },
   '29-bolzano-weierstrass-i#29.3-terminology': {
     slug: '29-bolzano-weierstrass-i',

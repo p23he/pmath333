@@ -18,9 +18,9 @@ import PreviewLink from '../../components/PreviewLink';
         Hence $E$ is open and $E^o=E$ by <PreviewLink id="6.3.3">Proposition 6.3.3</PreviewLink>.
 
         Consider the set $C=\{\vec x\in\R^n\ | \ \|\vec x\|\leq 1,x_2\geq 0\}.$ If $\vec x\in\overline E$, then $B_\delta(\vec x)\cap E\neq\emptyset$ for any $\delta>0$. 
-        If it were the case that $\|\vec x\|>1$, then we can choose $\delta=\frac{\|\vec x-1\|}{2}$
+        If it were the case that $\|\vec x\|>1$, then we can choose $\delta\defeq\frac{\|\vec x-1\|}{2}$
         which forces the intersection to be empty. Likewise, if it were the case that $x_2\lt 0$, 
-        then we can choose $\delta=\frac{-x_2}{2}$, also forcing the intersection to be empty. 
+        then we can choose $\delta\defeq\frac{-x_2}{2}$, also forcing the intersection to be empty.
         So it must be the case that $\vec x\in C\implies \overline E\subseteq C$.
 
         Now assume that $\vec x\in C$ instead i.e. $\|\vec x\|\leq 1$ and $x_2\geq 0$.
@@ -85,7 +85,7 @@ import PreviewLink from '../../components/PreviewLink';
             <Proof>
                 Proceed by induction. The base case is for $k=2$, in which $\{\vec a_1,\vec a_2\}$ being disconnected was proven in <PreviewLink id="11.2.1">Example 11.2.1</PreviewLink>. Now assume $\{\vec a_1,\dots,\vec a_k\}$ is disconnected. The proof concludes when we have shown that $A=\{\vec a_1,\dots,\vec a_{k+1}\}$ is also disconnected. Let
                 $$
-                \delta=\frac{1}{2}\min_{1\leq i\leq k}\|\vec a_{k+1}-\vec a_i\|.
+                \delta\defeq\frac{1}{2}\min_{1\leq i\leq k}\|\vec a_{k+1}-\vec a_i\|.
                 $$
                 Then $\vec a_i\notin B_\delta(\vec a_{k+1})$ and $\vec a_{k+1}\in B_\delta(\vec a_{k+1})$. This implies
                 $$

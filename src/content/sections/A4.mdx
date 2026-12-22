@@ -65,7 +65,7 @@ import PreviewLink from '../../components/PreviewLink';
             a\lt \sup E+\epsilon.
         $$
         This holds for every $\epsilon>0$. It immediately follows that $a\leq\sup E$ (since if otherwise $a\gt \sup E$, then we could
-        choose $\epsilon=a-\sup E\gt 0$ would give $a\lt\sup E+(a-\sup E)=a$, a contradiction).
+        choose $\epsilon\defeq a-\sup E\gt 0$ would give $a\lt\sup E+(a-\sup E)=a$, a contradiction).
 
         Thus we have achieved equality.
     </Proof>
@@ -219,7 +219,7 @@ import PreviewLink from '../../components/PreviewLink';
         $$
         for all $n>m\geq N$ for an $N\in \N$ which we will choose now. Letting $\epsilon>0$, by the proof in
         <PreviewLink id="22.5.2">Example 22.5.2</PreviewLink>,
-        we know $\exists N\in\N$ such that $r^N\lt \delta$ for any $\delta>0$. Using this $N$ and setting $\delta=\frac{1-r}{C}\epsilon$ yields
+        we know $\exists N\in\N$ such that $r^N\lt \delta$ for any $\delta>0$. Using this $N$ and setting $\delta\defeq\frac{1-r}{C}\epsilon$ yields
         $$
             \|\vec a_n-\vec a_m\|\leq \frac{Cr^N}{1-r}\lt  \epsilon.
         $$

@@ -50,7 +50,7 @@ import Remark from '../../components/Remark';
         We begin with the case $d=1$. By <PreviewLink id="27.1">Proposition 27.1</PreviewLink>, $(a_n)$ is bounded, so $\exists R>0$
         such that $-R\leq a_n\leq R \ \forall n\in\N$. Since $(a_n)$ is bounded, by <PreviewLink id="27.2">Lemma 27.2</PreviewLink>,
         $$
-            b_m:=\inf\{a_n\mid n\geq m\}
+            b_m\defeq\inf\{a_n\mid n\geq m\}
         $$
         exists and $(b_m)_{m\in\N}$ is increasing and bounded above. For later use, note that $b_m\leq a_n \ \forall n\geq m$.
 
@@ -63,7 +63,7 @@ import Remark from '../../components/Remark';
         $$
             \exists N'\in\N\text{ s.t. }|a_n-a_m|\lt \frac{\epsilon}{2} \ \forall n,m\geq N'\text{ (since $(a_n)$ is also Cauchy).}
         $$
-        Hence, $\forall n,m\geq \max\{N,N'\}=:M$, we have $a_m-\frac{\epsilon}{2}\lt a_n$, so
+        Hence, $\forall n,m\geq M\defeq\max\{N,N'\}$, we have $a_m-\frac{\epsilon}{2}\lt a_n$, so
         $$
             a_m-\frac{\epsilon}{2}\text{ is a lower bound of }\{a_n\mid n\geq M\} \ \forall m\geq M,
         $$

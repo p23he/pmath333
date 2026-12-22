@@ -35,7 +35,7 @@ import Remark from '../../components/Remark';
         $$
             [y,y+\delta)\cap [y,x_1)=[y,y+r)\cap [y,x_1]\subseteq E
         $$
-        where $\delta=\min\{r,x_1-y\}$. Now take $z=y+\frac{\delta}{2}$. Then $y\lt z\lt x_1$ so $z\not\in E$, but also $z\in[y,y+\delta)$
+        where $\delta\defeq\min\{r,x_1-y\}$. Now take $z=y+\frac{\delta}{2}$. Then $y\lt z\lt x_1$ so $z\not\in E$, but also $z\in[y,y+\delta)$
         so $z\in E$, and we have a contradiction.
         - If $y\in F$ then $y\neq x_0$ since $x_0\in E$ and $E\cap F=\emptyset$. This implies $y\gt x_0$ since $y\geq x_0$ to begin with.
         Note that $\forall z\in [x_0, y)$, $z$ is not an upper bound of $P$, so
@@ -57,7 +57,7 @@ import Remark from '../../components/Remark';
         $$
             (y-\delta,y]=(y-r,y]\cap (x_0,y]\subseteq F
         $$
-        where $\delta=\min\{r,y-x_0\}$. Take $z=y-\frac{\delta}{2}$. Then $x_0\lt z\lt y$ so $(z,y]\not\subseteq F$.
+        where $\delta\defeq\min\{r,y-x_0\}$. Take $z=y-\frac{\delta}{2}$. Then $x_0\lt z\lt y$ so $(z,y]\not\subseteq F$.
         But also $(z,y]\subseteq(y-\delta,y]\subseteq F$ and again we have a contradiction. 
 
         Thus, starting from the assumption that $I$ is disconnected we are led inevitably to a contradiction $\implies$ $I$ is connected. 

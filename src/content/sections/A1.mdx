@@ -267,7 +267,7 @@ import Problem from '../../components/Problem';
         $$
         Let 
         $$
-        \delta=\frac{r}{\min\limits_{1\leq i\leq n}|a_i|}.
+        \delta\defeq\frac{r}{\min\limits_{1\leq i\leq n}|a_i|}.
         $$
         Then $\forall \ \vec z \in B_\delta(\vec y)$, we have 
         $$
@@ -298,7 +298,7 @@ import Problem from '../../components/Problem';
             <Proof>
                 Assume that $A_1$ and $A_2$ are open in $\R$. By definition of openness,
                 $\forall x_i\in A_i \ \exists\delta_i > 0$ such that $B_{\delta_i}(x_i)\subseteq A_i$ for $i=1,2$.
-                Given $\vec x\in A_1\times A_2$, choose $\delta=\min\{\delta_1,\delta_2\}$. If $\vec y\in B_\delta(\vec x)$, then 
+                Given $\vec x\in A_1\times A_2$, choose $\delta\defeq\min\{\delta_1,\delta_2\}$. If $\vec y\in B_\delta(\vec x)$, then
                 $$
                 \begin{aligned}
                     \|\vec y - \vec x\|=\sqrt{(y_1-x_1)^2 + (y_2-x_2)^2}&\lt\delta\\
