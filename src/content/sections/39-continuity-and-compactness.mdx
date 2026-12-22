@@ -1,0 +1,114 @@
+import Corollary from '../../components/Corollary';
+import PreviewLink from '../../components/PreviewLink';
+import Proposition from '../../components/Proposition';
+import Proof from '../../components/Proof';
+
+<Proposition id="39.1">
+    Let $E\subseteq\R^m$ be <PreviewLink id="35.2b">compact</PreviewLink> and suppose $f:E\to\R^n$ is <PreviewLink id="38.3">continuous</PreviewLink> on $E$. Then $f(E)$ is compact.
+    <Proof>
+        Let $\mathcal U$ be an <PreviewLink id="35.1.1">open covering</PreviewLink> of $f(E)$. $\forall V\in\mathcal U$, since $V$ is <PreviewLink id="4.1.1">open</PreviewLink> and $f$ is continuous on $E$, by <PreviewLink id="38.4">Lemma 38.4</PreviewLink> we have $f^{-1}(V)$ is open relative to $E$. By <PreviewLink id="10.3">Proposition 10.3</PreviewLink>, $f^{-1}(V)=G_V\cap E$ for some $G_V$ open in $\R^m$. Next note that
+        $$
+            E\subseteq f^{-1}(f(E))
+            \subseteq f^{-1}\left(\bigcup_{V\in\mathcal U}V\right)
+            =\bigcup_{V\in\mathcal U}f^{-1}(V)
+            =\bigcup_{V\in\mathcal U}G_V\cap E.
+        $$
+        In particular, $\mathcal V\defeq\{G_V\mid V\in\mathcal U\}$ covers $E$. Since $E$ is compact, there exists a finite <PreviewLink id="35.1.2">subcovering</PreviewLink> of $\mathcal V$, which must have the form $\{G_V\mid V\in\mathcal U'\}$ for some finite subcollection $\mathcal U'$ of $\mathcal U$. We would be done if we can prove that $\mathcal U'$ covers $f(E)$. To that end, note that
+        $$
+            \underline{f(G_V\cap E)=f(f^{-1}(V))\subseteq V \quad (*)}
+        $$
+        for every $V\in\mathcal U$, and that
+        $$
+            E\subseteq\bigcup_{V\in\mathcal U'}G_V\cap E.
+        $$
+        $\implies
+        $$
+            f(E)
+            \subseteq f\left(\bigcup_{V\in\mathcal U'}G_V\cap E\right)
+            =\bigcup_{V\in\mathcal U'}f(G_V\cap E)
+            \overset{(*)}{\subseteq}\bigcup_{V\in\mathcal U'}V,
+        $$
+        so indeed $\mathcal U'$ covers $f(E)$.
+    </Proof>
+</Proposition>
+
+<Corollary id="39.2">
+    Let $\emptyset\neq E\subseteq\R^m$ be <PreviewLink id="35.2b">compact</PreviewLink> and suppose $f:E\to\R$ is <PreviewLink id="38.3">continuous</PreviewLink> on $E$.
+    <Corollary.Substatement>
+        <Corollary.Substatement.Item id="39.2.1">
+            $f$ is bounded on $E$, that is, $f(E)$ is a <PreviewLink id="15.1.2">bounded</PreviewLink> subset of $\R$. Consequently,
+            $$
+                \inf_{\vec x\in E}f(\vec x)\defeq\inf f(E)
+                \qquad\text{and}\qquad
+                \sup_{\vec x\in E}f(\vec x)\defeq\sup f(E)
+            $$
+            both exist.
+        </Corollary.Substatement.Item>
+        <Corollary.Substatement.Item id="39.2.2">
+            There exist $\vec x_*,\vec x^*\in E$ such that
+            $$
+                f(\vec x_*)=\inf_{\vec x\in E}f(\vec x)
+                \qquad\text{and}\qquad
+                f(\vec x^*)=\sup_{\vec x\in E}f(\vec x).
+            $$
+        </Corollary.Substatement.Item>
+    </Corollary.Substatement>
+    <Proof>
+        <ol>
+            <li>
+                By <PreviewLink id="39.1">Proposition 39.1</PreviewLink>, $f(E)\subseteq\R$ is compact, so it is <PreviewLink id="35.2b">compact</PreviewLink> and bounded (<PreviewLink id="36.2">Lemma 36.2</PreviewLink>). In particular, we get the first conclusion. Now since $E\neq\emptyset$, $f(E)\neq\emptyset$ as well $\implies\sup f(E)$ and $\inf f(E)$ both exist, since $f(E)$ is bounded from both above and below.
+            </li>
+            <li>
+                Recall from <PreviewLink id="15.5">Proposition 15.5</PreviewLink> that $\sup f(E)\in \overline{f(E)}$. From the proof of (1), $f(E)$ is closed, so in fact $\sup f(E)\in f(E)$, that is, $\exists \vec x^*$ such that $f(\vec x^*)=\sup f(E)$. Similarly, $\exists \vec x_*\in E$ such that $f(\vec x_*)=\inf f(E)$.
+            </li>
+        </ol>
+    </Proof>
+</Corollary>
+
+<Proposition id="39.3">
+    Let $f:A\subseteq\R^m\to\R^n$ be a function and suppose $\vec x_0\in A$. Then the following are equivalent:
+    <Proposition.Substatement>
+        <Proposition.Substatement.Item id="39.3.1">
+            $f$ is <PreviewLink id="38.3">continuous</PreviewLink> at $\vec x_0$ relative to $A$ according to <PreviewLink id="38.3.1">Definition 38.3.1</PreviewLink>.
+        </Proposition.Substatement.Item>
+        <Proposition.Substatement.Item id="39.3.2">
+            For every $\epsilon>0$, there exists $\delta>0$ such that
+            $$
+                \|f(\vec x)-f(\vec x_0)\|<\epsilon
+                \qquad\forall\vec x\in B_\delta(\vec x_0)\cap A.
+            $$
+        </Proposition.Substatement.Item>
+        <Proposition.Substatement.Item id="39.3.3">
+            $\lim\limits_{k\to\infty}f(\vec x_k)=f(\vec x_0)$ whenever $(\vec x_k)_{k\in\N}$ is a sequence in $A$ <PreviewLink id="23.1.1">converging</PreviewLink> to $\vec x_0$.
+        </Proposition.Substatement.Item>
+    </Proposition.Substatement>
+    <Proof>
+        $(1)\implies (2)$: Given $\epsilon > 0,B_\epsilon(f(\vec x_0))$ is a <PreviewLink id="38.2.1">neighbourhood</PreviewLink> of $f(\vec x_0)\implies f^{-1}(B_\epsilon(f(\vec x_0)))$ contains a neighbourhood of $\vec x_0$ relative to $A$. That is, $\exists G\subseteq \R^m$ <PreviewLink id="4.1.1">open</PreviewLink> such that
+        $$
+            \vec x_0\in G\cap A\subseteq f^{-1}(B_\epsilon(f(\vec x_0))).
+        $$
+        Since $G$ is open, $\exists\delta >0$ such that $B_\delta(\vec x_0)\subseteq G$. Thus $\forall \vec x\in B_\delta(\vec x_0)\cap A\subseteq f^{-1}(B_\epsilon(f(\vec x_0)))$, we have $f(\vec x)\in B_\epsilon(f(\vec x_0))$, that is, $\|f(\vec x)-f(\vec x_0)\|<\epsilon$.
+
+        $(2)\implies (1)$: Let $W$ be a neighbourhood of $f(\vec x_0)$. Then $\exists \epsilon>0$ such that $B_\epsilon(f(\vec x_0))\subseteq W$. By assumption, $\exists \delta>0$ such that
+        $$
+            f(\vec x)\in B_\epsilon(f(\vec x_0))
+            \qquad\forall\vec x\in B_\delta(\vec x_0)\cap A,
+        $$
+        and hence
+        $$
+            B_\delta(\vec x_0)\cap A
+            \subseteq f^{-1}(B_\epsilon(f(\vec x_0)))
+            \subseteq f^{-1}(W).
+        $$
+        Note that $B_\delta(\vec x_0)\cap A$ is a neighbourhood of $\vec x_0$ relative to $A$ since $B_\delta(\vec x_0)$ is a neighbourhood of $\vec x_0$ relative to $\R^m$.
+
+        $(2)\implies (3)$: Let $(\vec x_n)$ be a sequence in $A$ converging to $\vec x_0$. We want to prove that $(f(\vec x_n))$ converges to $f(\vec x_0)$. Given $\epsilon>0$, by assumption $\exists\delta>0$ such that
+        $$
+            \|f(\vec x)-f(\vec x_0)\|<\epsilon
+            \qquad\forall\vec x\in B_\delta(\vec x_0)\cap A.
+        $$
+        Since $(\vec x_n)$ converges to $\vec x_0,\exists N\in\N$ such that $\vec x_k\in B_\delta(\vec x_0)\cap A \ \forall k\geq N\implies \forall k\geq N,\|f(\vec x_k)-f(\vec x_0)\|<\epsilon$. Thus $(f(\vec x_k))$ converges to $f(\vec x_0)$.
+
+        $(3)\implies (2)$: Suppose (2) does not hold. Then $\exists\epsilon >0$ such that $\forall \delta>0,\|f(\vec x)-f(\vec x_0)\|\geq \epsilon$ for some $\vec x\in B_\delta(\vec x_0)\cap A$. $\forall k \in \N$, apply the above with $\delta=\frac{1}{k}$ and call the resulting point $\vec x_k$. Then $(\vec x_k)$ is a sequence in $A$. Also, $\|\vec x_k-\vec x_0\|<\frac{1}{k} \ \forall k$, so $(\vec x_k)$ converges to $\vec x_0$. However, $(f(\vec x_k))$ cannot converge to $f(\vec x_0)$ since $\|f(\vec x_k)-f(\vec x_0)\|\geq \epsilon \ \forall k$. This contradicts (3), which we are assuming.
+    </Proof>
+</Proposition>

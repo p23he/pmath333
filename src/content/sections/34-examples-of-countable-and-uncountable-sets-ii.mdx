@@ -44,24 +44,41 @@ import Remark from '../../components/Remark';
         $$
             E_{N,j}\defeq\{(a_n)_{n\in\N}\mid a_n=0\text{ or }1\ \forall n\in\N,\ a_n=j\ \forall n>N\}.
         $$
-        Then $E=\bigcup_{(N,j)\in\N\times\{0,1\}}E_{N,j}$. Moreover, for every $(N,j)$,
+        Then $E=\bigcup_{(N,j)\in\N\times\{0,1\}}E_{N,j}$. Moreover, $\forall (N,j)\in\N\times\{0,1\}$,
         $$
-            f_{N,j}:E_{N,j}\to\{0,1\}^N,\qquad
+            f_{N,j}:E_{N,j}\to\{0,1\}^N
+        $$
+        $$
             (a_n)_{n\in\N}\mapsto(a_1,\dots,a_N)
         $$
-        is a bijection. Indeed, each $(C_1,\dots,C_N)\in\{0,1\}^N$ determines the sequence $a_n=C_n$ for $n\leq N$ and $a_n=j$ for $n>N$, and equality of the first $N$ terms forces equality of the sequences. Thus $E_{N,j}$ is finite. Since $\N\times\{0,1\}$ is countable and each $E_{N,j}$ is finite, <PreviewLink id="34.2">Lemma 34.2</PreviewLink> shows that $E$ is at most countable.
+        is a bijection. Indeed, $\forall (C_1,\dots,C_N)\in\{0,1\}^N$, define
+        $$
+            a_n=\begin{cases}
+                C_n & n\leq N,\\
+                j & n>N.
+            \end{cases}
+        $$
+        Then $(a_n)\in E_{N,j}$ and $(C_1,\dots,C_N)=f_{N,j}((a_n))$. Hence $f_{N,j}$ is surjective. Also, if $(a_n),(a_n')\in E_{N,j}$ and $f_{N,j}((a_n))=f_{N,j}((a_n'))$, then $a_n=a_n' \ \forall n\leq N$. Thus $a_n=a_n' \ \forall n\in\N$, since $a_n=j=a_n' \ \forall n>N$. Hence $f_{N,j}$ is injective. Since $E_{N,j}$ is in bijection with $\{0,1\}^N$, which is finite, we deduce that $E_{N,j}$ is finite.\\\\ As $\N\times\{0,1\}$ is countable (at most countable because $\N\times\{0,1\}\subseteq\N\times\N$; infinite because $\N\times\{0,1\}\times\{0\}$) and $E_{N,j}$ is finite $\forall (N,j)\in\N\times\{0,1\}$, by <PreviewLink id="34.2">Lemma 34.2</PreviewLink>,
+        $$
+            E=\bigcup_{(N,j)\in\N\times\{0,1\}}E_{N,j}
+        $$
+        is at most countable.
     </Proof>
 </Example>
 
 <Proposition id="34.4">
     Let $E\subseteq\R^d$ be <PreviewLink id="32.1">uncountable</PreviewLink>. Then $\exists\vec x\in E$ such that $B_r(\vec x)\cap E$ is uncountable for every $r>0$.
     <Proof>
-        Assume towards a contradiction that for every $\vec x\in E$, there exists $r_{\vec x}>0$ such that $B_{r_{\vec x}}(\vec x)\cap E$ is at most countable. Let $\mathcal U\defeq\{B_{r_{\vec x}}(\vec x)\mid\vec x\in E\}$. Then $\mathcal U$ is a collection of open sets whose union contains $E$. By <PreviewLink id="34.5">Proposition 34.5</PreviewLink>, there is an at most countable subcollection $\mathcal U'\subseteq\mathcal U$ whose union still contains $E$. Hence
+        Assume towards a contradiction that $\forall \vec x\in E,\exists r_{\vec x}>0$ such that $B_{r_{\vec x}}(\vec x)\cap E$ is at most countable (*). Let $\mathcal U=\{B_{r_{\vec x}}(\vec x)\mid\vec x\in E\}$. Then $\mathcal U$ is a collection of open sets whose union contains $E$. The following will be proved next time: $\exists$ at most a countable subcollection $\mathcal U'\subseteq \mathcal U$ whose union still contains $E$ (**). Assuming (**) for the moment, then
         $$
             E=E\cap\left(\bigcup_{B\in\mathcal U'}B\right)
             =\bigcup_{B\in\mathcal U'}(B\cap E).
         $$
-        Each $B\cap E$ is at most countable by assumption, so <PreviewLink id="34.2">Lemma 34.2</PreviewLink> implies that $E$ is at most countable, a contradiction.
+        each $B\cap E=:E_B$ is at most countable by (*). Then, since $\mathcal U'$ is at most countable, we have by <PreviewLink id="34.2">Lemma 34.2</PreviewLink> that
+        $$
+            E=\bigcup_{B\in\mathcal U'}E_B
+        $$
+        is at most countable. This is a contradiction.
     </Proof>
 </Proposition>
 
@@ -70,11 +87,18 @@ import Remark from '../../components/Remark';
     <Proof>
         Let $\mathcal F\defeq\{B_r(\vec q)\mid\vec q\in\Q^d,r\in\Q_+\}$. By <PreviewLink id="A7.1.3">Assignment 7 Problem 1.3</PreviewLink>, $\mathcal F$ is countable, so $\exists$ a bijection $G:\N\to\mathcal F$.
 
-        For every $\vec x\in E$, choose $V\in\mathcal U$ with $\vec x\in V$. By openness of $V$ and <PreviewLink id="A3.5">Assignment 3 Problem 5</PreviewLink>, there exist $r\in\Q_+$ and $\vec q\in\Q^d$ such that $\vec x\in B_r(\vec q)\subseteq V$. Since $B_r(\vec q)\in\mathcal F$, there exists $n_{\vec x}\in\N$ such that $B_r(\vec q)=G(n_{\vec x})$. Let $J\defeq\{n_{\vec x}\mid\vec x\in E\}$. Then $J$ is at most countable, and for every $k\in J$ there exists $V_k\in\mathcal U$ such that $G(k)\subseteq V_k$. Let $\mathcal U'\defeq\{V_k\mid k\in J\}$. It is at most countable, and for every $\vec x\in E$,
+        $\forall \vec x\in E$, since $E\subseteq \bigcup_{V\in\mathcal U}V$, there exists $V\in \mathcal U$ such that $\vec x\in V$. By openness of $V$ and <PreviewLink id="A3.5">Assignment 3 Problem 5</PreviewLink>, there exists $r\in\Q^+$ and $\vec q\in\Q^d$ such that $\vec x\in B_r(\vec q)\subseteq V$.
+
+        Note that $B_r(\vec q)\in\mathcal F$, so $\exists n\in\N$ such that $B_r(\vec q)=G(n)$. To sum up, $\forall \vec x\in E,\exists n_{\vec x}\in\N$ such that $\vec x\in G(n_{\vec x})\subseteq V$ for some $V\in \mathcal U$ (*). Let $J=\{n_{\vec x}\mid \vec x\in E\}$. Then we have
+        <ol type="i">
+            <li>$J$ is at most countable (since $J\subseteq\N$).</li>
+            <li>$\forall k\in J,\exists V_k\in\mathcal U$ such that $G(k)\subseteq V_k$ by (*). (A choice is involved when we take $V_k$ since $\forall k\in J$ there could be more than one $V\in\mathcal U$ such that $G(k)\subseteq V$. This is where we throw away redundant open sets from $\mathcal U$ and get a $\mathcal U'$ that works.)</li>
+        </ol>
+        Let $\mathcal U'=\{V_k\mid k\in J\}$. Then $\mathcal U'$ is an at most countable subcollection of $\mathcal U$ (since $\mathcal U'=\bigcup_{k\in J}\{V_k\}$). Moreover, $\forall\vec x\in E$, we have $n_{\vec x}\in J$ and
         $$
-            \vec x\in G(n_{\vec x})\subseteq V_{n_{\vec x}}\subseteq\bigcup_{k\in J}V_k.
+            \vec x\in G(n_{\vec x})\subseteq V_{n_{\vec x}}\subseteq\bigcup_{k\in J}V_k
         $$
-        Therefore $\mathcal U'$ covers $E$.
+        which implies $E\subseteq\bigcup_{k\in J}V_k$, so the union of the open sets in $\mathcal U'$ contains $E$.
     </Proof>
 </Proposition>
 

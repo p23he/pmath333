@@ -44,6 +44,10 @@ import SectionThirtyFive from './sections/35-open-coverings-and-compactness.mdx'
 import SectionThirtySix from './sections/36-examples-of-compact-sets-heine-borel-i.mdx';
 import SectionThirtySeven from './sections/37-the-heine-borel-theorem-ii.mdx';
 import A8 from './sections/A8.mdx';
+import SectionThirtyEight from './sections/38-another-proof-heine-borel-continuity.mdx';
+import SectionThirtyNine from './sections/39-continuity-and-compactness.mdx';
+import SectionForty from './sections/40-examples-of-continuous-functions-i.mdx';
+import A9 from './sections/A9.mdx';
 
 
 export interface SectionMetadata {
@@ -324,5 +328,29 @@ export const sections: SectionMetadata[] = [
     title: 'Assignment 8',
     sectionNumber: 'A8',
     component: A8,
+  },
+  {
+    slug: '38-another-proof-heine-borel-continuity',
+    title: '38. Another Proof of Heine-Borel; Continuity',
+    sectionNumber: '38',
+    component: SectionThirtyEight,
+  },
+  {
+    slug: '39-continuity-and-compactness',
+    title: '39. Continuity and Compactness; Equivalent Definitions of Continuity',
+    sectionNumber: '39',
+    component: SectionThirtyNine,
+  },
+  {
+    slug: '40-examples-of-continuous-functions-i',
+    title: '40. Examples of Continuous Functions (I)',
+    sectionNumber: '40',
+    component: SectionForty,
+  },
+  {
+    slug: 'A9',
+    title: 'Assignment 9',
+    sectionNumber: 'A9',
+    component: A9,
   },
 ];

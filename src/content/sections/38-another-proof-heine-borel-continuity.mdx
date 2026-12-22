@@ -1,0 +1,95 @@
+import Definition from '../../components/Definition';
+import Lemma from '../../components/Lemma';
+import PreviewLink from '../../components/PreviewLink';
+import Proof from '../../components/Proof';
+import Remark from '../../components/Remark';
+
+<Proof>
+    <p><strong>Proof of compactness of $[-R,R]^d$ by successive bisection</strong></p>
+    Let $\mathcal U$ be an <PreviewLink id="35.1.1">open covering</PreviewLink> of $C_0\defeq[-R,R]^d$. Assume towards a contradiction that no finite subcollection of $\mathcal U$ covers $[-R,R]^d$. Bisect each side of $C_0$ to get $2^d$ congruent subcubes. Since these union to $C_0$, at least one of these cannot be covered by any subcollection of $\mathcal U$. Take one such subcube and call it $C_1$. Note that $\diam C_1=\frac12\diam C_0$.
+
+    Suppose we have constructed a cube $C_k$ which is not covered by any finite subcollection of $\mathcal U$, and satisfies $\diam C_k=2^{-k}\diam C_0$. Then at least one of the $2^d$ subcubes that result from bisecting each side of $C_k$ is not covered by any finite subcollection of $\mathcal U$. Take one such subcube and call it $C_{k+1}$. In particular, $C_{k+1}\subseteq C_k$ and
+    $$
+        \diam C_{k+1}=\frac12\diam C_k=2^{-k-1}\diam C_0.
+    $$
+
+    Inductively, we obtain cubes $C_1,C_2,\dots$ such that for every $k\in\N$,
+    <ol type="i">
+        <li>$C_{k+1}\subseteq C_k$.</li>
+        <li>$\diam C_k=2^{-k}\diam C_0$.</li>
+        <li>$C_k$ is not covered by any finite subcollection of $\mathcal U$.</li>
+    </ol>
+    By (i) and (ii), $(C_k)_{k\in\N}$ is a nested sequence with $\lim\limits_{k\to\infty}\diam C_k=0$. Also, each $C_k$ is non-empty and <PreviewLink id="4.1.2">closed</PreviewLink> (check closedness). Hence, by <PreviewLink id="28.4">Proposition 28.4</PreviewLink>,
+    $$
+        \bigcap_{k=1}^\infty C_k\subseteq C_0
+    $$
+    consists of exactly one element, say $\vec x_0$. Since $\vec x_0\in C_0$, which is covered by $\mathcal U$, there exists $V\in\mathcal U$ such that $\vec x_0\in V$. By <PreviewLink id="4.1.1">openness</PreviewLink> of $V$, there exists $\delta>0$ such that $B_\delta(\vec x_0)\subseteq V$.
+
+    Choose $N\in\N$ such that $2^{-N}\diam C_0<\delta$, which is possible as $\lim\limits_{k\to\infty}2^{-k}\diam C_0=0$. Then $C_N\subseteq B_\delta(\vec x_0)$: for every $\vec x\in C_N$, since $\vec x_0\in C_N$ as well,
+    $$
+        \|\vec x_0-\vec x\|\leq\diam C_N=2^{-N}\diam C_0<\delta.
+    $$
+    Thus $C_N\subseteq V$, that is, $C_N$ is covered by the finite subcollection $\{V\}$ of $\mathcal U$, contradicting (iii).
+</Proof>
+
+<Remark id="38.1">
+    Returning to <PreviewLink id="37.2">Lemma 37.2</PreviewLink>,
+    $$
+        \text{Suppose $E\subseteq\R^m$ is compact and that $\vec a\in\R^n$. Then $E\times\{\vec a\}\subseteq\R^{m+n}$ is compact.}
+    $$
+
+    Define $f:\R^m\to\R^{m+n}$ by $f(\vec x)=(\vec x,\vec a)$. Then $E\times\{\vec a\}$ is just $f(E)$, so <PreviewLink id="37.2">Lemma 37.2</PreviewLink> says that $f$ maps compact sets to compact sets. The key property of $f$ used in the proof of <PreviewLink id="37.2">Lemma 37.2</PreviewLink> is
+    $$
+        \text{$f^{-1}(V)$ is open in $\R^m$ whenever $V$ is open in $\R^{m+n}$.}
+    $$
+    This leads to the notion of continuity.
+</Remark>
+
+<Definition id="38.2" label="neighbourhoods" title="Neighbourhoods">
+    <Definition.Substatement>
+        <Definition.Substatement.Item id="38.2.1">
+            Given $\vec x\in\R^m$, a neighbourhood of $\vec x$ is an open subset of $\R^m$ containing $\vec x$.
+        </Definition.Substatement.Item>
+        <Definition.Substatement.Item id="38.2.2">
+            Given $A\subseteq\R^m$ and $\vec x\in A$, a neighbourhood of $\vec x$ relative to $A$ is a subset of $A$ that is <PreviewLink id="10.3">open relative</PreviewLink> to $A$ and contains $\vec x$.
+        </Definition.Substatement.Item>
+    </Definition.Substatement>
+</Definition>
+
+<Definition id="38.3" label="continuity" title="Continuity">
+    Let $f:A\subseteq\R^m\to\R^n$ be a function.
+    <Definition.Substatement>
+        <Definition.Substatement.Item id="38.3.1">
+            Given $\vec x_0\in A$, $f$ is said to be continuous at $\vec x_0$ relative to $A$ if $f^{-1}(W)$ contains a <PreviewLink id="38.2.1">neighbourhood</PreviewLink> of $\vec x_0$ relative to $A$ for all neighbourhoods $W$ of $f(\vec x_0)$.
+        </Definition.Substatement.Item>
+        <Definition.Substatement.Item id="38.3.2">
+            $f$ is said to be continuous on $A$ if $f$ is continuous at $\vec x_0$ relative to $A$ for all $\vec x_0\in A$.
+        </Definition.Substatement.Item>
+    </Definition.Substatement>
+</Definition>
+
+<Lemma id="38.4">
+    Let $f:\R^m\to\R^n$ be a function. Then $f$ is <PreviewLink id="38.3">continuous</PreviewLink> on $A$ if and only if $f^{-1}(V)$ is <PreviewLink id="10.3">open relative</PreviewLink> to $A$ for all $V$ <PreviewLink id="4.1.1">open</PreviewLink> in $\R^n$.
+    <Proof>
+        $(\Rightarrow)$: Given $V\subseteq\R^n$ open, we want to prove that $f^{-1}(V)$ is open relative to $A$. Take $\vec x\in f^{-1}(V)$. Then $f(\vec x)\in V$, so $V$ is a <PreviewLink id="38.2.1">neighbourhood</PreviewLink> of $f(\vec x)$. Since $f$ is continuous at $\vec x$, $f^{-1}(V)$ contains a neighbourhood of $\vec x$ relative to $A$. That is, by <PreviewLink id="10.3">Proposition 10.3</PreviewLink>, there exists $G_{\vec x}\subseteq\R^m$ open such that
+        $$
+            \vec x\in G_{\vec x}\cap A\subseteq f^{-1}(V).
+        $$
+        Therefore
+        $$
+            f^{-1}(V)\subseteq\bigcup_{\vec x\in f^{-1}(V)}G_{\vec x}\cap A
+            \subseteq f^{-1}(V)
+        $$
+        and hence
+        $$
+            f^{-1}(V)=\left(\bigcup_{\vec x\in f^{-1}(V)}G_{\vec x}\right)\cap A.
+        $$
+        Since $\bigcup_{\vec x\in f^{-1}(V)}G_{\vec x}$ is open in $\R^m$, $f^{-1}(V)$ is open relative to $A$.
+
+        $(\Leftarrow)$: Given $\vec x\in A$ and a neighbourhood $V$ of $f(\vec x)$, since $V$ is open in $\R^n$, by assumption $f^{-1}(V)$ is open relative to $A$. Since $f(\vec x)\in V$, we have $\vec x\in f^{-1}(V)$. Thus $f^{-1}(V)$ contains a neighbourhood of $\vec x$ relative to $A$, namely itself.
+    </Proof>
+</Lemma>
+
+<Remark id="38.5">
+    We will see next time that <PreviewLink id="38.3.1">Definition 38.3.1</PreviewLink> turns out to be equivalent to the "$\epsilon$-$\delta$" definition of continuity. Nonetheless, with Definition 38.3.1 it is easier to prove that continuous functions map compact sets to compact sets.
+</Remark>

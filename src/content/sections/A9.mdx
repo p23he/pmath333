@@ -1,0 +1,178 @@
+import PreviewLink from '../../components/PreviewLink';
+import Problem from '../../components/Problem';
+import Proof from '../../components/Proof';
+
+<Problem id="A9.1">
+    Let $(\vec a_n)_{n\in\N}$ be a <PreviewLink id="23.1.1">convergent</PreviewLink> sequence in $\R^m$, and denote its limit by $\vec a$. Prove that $\{\vec a\}\cup(\cup_{n=1}^\infty \overline{B_{\frac{1}{n}}(\vec a_n)})$ is <PreviewLink id="35.2b">compact</PreviewLink>.
+    <Proof>
+        By <PreviewLink id="23.6">Proposition 23.6</PreviewLink>, since $(\vec a_n)$ converges, it is <PreviewLink id="26.2">bounded</PreviewLink>, i.e. $\forall n\in\N, \|\vec a_n\|\leq R$ for some $R>0$. Now consider any $\vec x\in E:=\{\vec a\}\cup (\cup_{i=1}^\infty \overline{B_{\frac{1}{n}}(\vec a_n)})$. Then either $\vec x=\vec a$ or $\vec x$ is in one of the <PreviewLink id="4.1.2">closed</PreviewLink> balls. If $\vec x=\vec a$ then $\|\vec x\|=\|\vec a\|$. Otherwise,
+        $$
+            \begin{aligned}
+                \|\vec x\|&=\|\vec x+\vec a_n-\vec a_n\| \qquad \forall n\in\N\\
+                &\leq \|\vec x-\vec a_n\|+\|\vec a_n\|\\
+                &\leq \frac{1}{n}+R\\
+                &\leq 1+R
+            \end{aligned}
+        $$
+        so either way $\|\vec x\|\leq\max\{\|\vec a\|, 1+R\}$ and $E$ is bounded.
+
+        To show that $E$ is closed, let $\vec x\in\overline E$. Then $\exists$ a sequence $(\vec x_n)$ in $E$ that converges to $\vec x$. Then $\forall n\in\N$,
+        $$
+            \vec x_n=\{\vec a\}\text{, or }\vec x_n\in \overline{B_{\frac{1}{n_k}}(\vec a_{n_k})}
+        $$
+        for some $n_k\in\N$.
+
+        Now consider the sequence of indices $(n_k)$, which is either bounded or unbounded. If it is bounded, then some value $N$ occurs infinitely often, in which we can create a subsequence $(n_{k_\ell})$ of all $N$'s. Hence, there is a subsequence $(\vec x_{n_{k_\ell}})$ such that $\vec x_{n_{k_\ell}}\in \overline{B_{\frac{1}{N}}(\vec a_N)} \ \forall \ell\in\N$ for some $N\in\N$. Furthermore, note that since $(\vec x_n)$ converges to $\vec x$, so does $(\vec x_{n_{k_\ell}})$, i.e., $\forall \epsilon >0, \exists L\in\N$ such that $\|\vec x_{n_{k_\ell}}-\vec x\|<\epsilon \ \forall \ell\geq L$. Now, consider
+        $$
+            \begin{aligned}
+                \|\vec x-\vec a_N\|&\leq \|\vec x-\vec x_{n_{k_\ell}}\|+\|\vec x_{n_{k_\ell}}-\vec a_N\| \qquad \forall \ell\in\N\\
+                &\leq\|\vec x-\vec x_{n_{k_\ell}}\|+\frac{1}{N} \qquad \forall \ell\in \N\\
+                &<\epsilon +\frac{1}{N} \qquad \forall \ell\geq L
+            \end{aligned}
+        $$
+        which implies $\|\vec x-\vec a_N\|\leq\frac{1}{N}$ (since otherwise, we can set $\epsilon=\|\vec x-\vec a_N\|-\frac{1}{N}>0$ and reach a contradiction). Hence $\vec x\in \overline{B_{\frac{1}{N}}(\vec a_N)}$ for some $N\in\N$, and thus $\vec x\in E$.
+
+        If $(n_k)$ is unbounded, then by <PreviewLink id="26.2">definition</PreviewLink>, $\forall R>0,\exists K\in\N$ such that $n_k>R\implies \frac{1}{n_k}<\frac{1}{R} \ \forall k\geq K$. Let $\epsilon=\frac{1}{R}>0$.
+        $$
+            \begin{aligned}
+                \|\vec x_n-\vec a_{n_k}\|&\leq \frac{1}{n_k}\\
+                &<\epsilon \qquad \forall k\geq K.
+            \end{aligned}
+        $$
+        Remember that $(\vec a_{n_k})$ <PreviewLink id="29.2">converges to $\vec a$ as well, since it is a subsequence of the convergent sequence $(\vec a_n)$</PreviewLink>, i.e., $\forall \epsilon >0,\exists K'\in\N$ such that $\|\vec a_{n_k}-\vec a\|<\epsilon \ \forall k\geq K'$.
+
+        Finally, for any $\epsilon >0$, we look at
+        $$
+            \begin{aligned}
+                \|\vec x_{n_k}-\vec a\|&\leq \|\vec x_{n_k}-\vec a_{n_k}\| + \|\vec a_{n_k}-\vec a\|\\
+                &\leq 2\epsilon \qquad \forall k\geq \max\{K, K'\}
+            \end{aligned}
+        $$
+        so we have shown $(\vec x_{n_k})$ converges to $\vec a$ as $n\to\infty$. Again, since convergent sequences and their subsequences must converge to the same value, we have that $(\vec x_n)$ converges to $\vec a$ as well, which by the <PreviewLink id="23.5">uniqueness of limits</PreviewLink> implies $\vec x=\vec a\in E$. Thus we have shown $\overline E=E$ and $E$ is closed.
+    </Proof>
+</Problem>
+
+<Problem id="A9.2">
+    Let $A,B\subseteq\R^m$ be <PreviewLink id="35.2b">compact</PreviewLink>. Define
+    $$
+        C=\{t\vec a+(1-t)\vec b\mid \vec a\in A,\vec b\in B,t\in[0,1]\}.
+    $$
+    Prove that $C$ is compact.
+    <Proof>
+        We will show that $X\times Y$ is compact for any $X\subseteq\R^n,Y\subseteq\R^m$. <PreviewLink id="36.2">Since $X$ and $Y$ are compact, they are both closed and bounded</PreviewLink>. Let $(\vec z_n)=(\vec x_n,\vec y_n)\subset X\times Y$ be a sequence <PreviewLink id="23.1.1">converging</PreviewLink> to $\vec z=(\vec x,\vec y)$. Then $(\vec x_n)$ converges to $\vec x$ and $(\vec y_n)$ converges to $\vec y$. Since $X$ and $Y$ are closed, $\vec x\in X$ and $\vec y\in Y$. Therefore $(\vec x,\vec y)\in X\times Y$ so $X\times Y$ is closed.
+
+        Now since $X$ and $Y$ are bounded, $\exists\delta_1,\delta_2>0$ such that $X\subseteq B_{\delta_1}(\vec 0)\subseteq\R^n$ and $Y\subseteq B_{\delta_2}(\vec 0)\subseteq\R^m$. Let $\delta=\max\{\delta_1,\delta_2\}$. Then for any element $\vec z=(\vec x,\vec y)\in X\times Y$,
+        $$
+            \|\vec z\|^2=x_1^2+\dots+x_n^2+y_1^2+\dots y_m^2
+            =\sum_{i=1}^nx_i^2+\sum_{i=1}^my_i^2
+            =\|\vec x\|^2+\|\vec y\|^2<2\delta^2.
+        $$
+        Thus $X\times Y$ is bounded by $\sqrt 2\delta$. Hence the Cartesian product of any two compact sets is compact. From this we deduce $D:=A\times B\times[0,1]\subseteq\R^{2m+1}$ is compact.
+
+        Define $f:D\to \R^m$, where $\vec d=(\vec a,\vec b, t)\subseteq D$, by $f(\vec d)=t\vec a+(1-t)\vec b$. Clearly $f(D)=C$ by construction. We will show that $f$ is <PreviewLink id="39.3">continuous</PreviewLink>. The identity function $g:\R^m\to \R^m$ defined by $g(\vec x)=\vec x$ is continuous, since $\forall\epsilon>0$, we can choose $\delta=\epsilon$ so that $\|\vec x-\vec x_0\|<\delta\implies \|\vec g(\vec x)-g(\vec x_0)\|<\delta=\epsilon$. So $f$ is continuous by <PreviewLink id="40.7.3">Example 40.7.3</PreviewLink>, and so by <PreviewLink id="39.1">Proposition 39.1</PreviewLink>, $C=f(D)$ is compact.
+    </Proof>
+</Problem>
+
+<Problem id="A9.3">
+    Let $f:\R^m\to\R$ be a <PreviewLink id="39.3">continuous</PreviewLink> function on $\R^m$ with the following property: For all $\epsilon >0$, there exists $R>0$ such that $|f(\vec x)|<\epsilon$ whenever $\|\vec x\|\geq R$.
+    <Problem.Substatement>
+        <Problem.Substatement.Item id="A9.3.1">
+            Prove that $f$ is <PreviewLink id="15.1.2">bounded</PreviewLink> on $\R^m$.
+            <Proof>
+                Let $\epsilon>0$. By assumption, $\exists R>0$ with the described property above. Let $\vec x_0\in\R^m$. Now assume $\|\vec x_0\|> R$. By assumption $\|f(\vec x_0)\|<\epsilon$. Otherwise assume $\|\vec x_0\|\leq R$. Then $\vec x_0\in \overline{B_R(\vec 0)}$. Since $\overline{B_R(\vec 0)}$ is <PreviewLink id="4.1.2">closed</PreviewLink> and bounded, it is <PreviewLink id="35.2b">compact</PreviewLink> by the <PreviewLink id="36.4">Heine-Borel</PreviewLink> theorem. Thus by <PreviewLink id="39.2.1">Corollary 39.2.1</PreviewLink>, $f$ is bounded on $\overline{B_R(\vec 0)}$ by some $M_R>0$. Therefore $f$ is bounded by $\max\{\epsilon, M_R\}$ on $\R^m$.
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="A9.3.2">
+            Suppose $f(\vec x_0)>0$ for some $\vec x_0\in\R^m$. Prove that there exists $\vec x^*\in\R^m$ such that $f(\vec x^*)=\sup_{\vec x\in\R^m}f(\vec x)$.
+            <Proof>
+                Let $\epsilon=f(\vec x_0)$. By assumption $\exists R>0$ such that $\|\vec x\|\geq R\implies |f(\vec x)|<\epsilon$. In other words (by contrapositive), $\exists R>0$ such that $|f(\vec x)|\geq \epsilon\implies \|\vec x\|<R$. We deduce that $\|\vec x_0\|<R\implies \vec x_0\in B_R(\vec 0)\subseteq\overline{B_R(\vec 0)}$.
+
+                Since $\overline{B_R(\vec 0)}$ is closed and bounded, by <PreviewLink id="39.2.1">Corollary 39.2.1</PreviewLink> $\exists \vec x^*\in \overline{B_R(\vec 0)}$ such that $f(\vec x^*)\geq f(\vec x) \ \forall \vec x\in\overline{B_R(\vec 0)}$. Furthermore, $\forall \vec x$ such that $\|\vec x\|> R\implies \vec x\not\in \overline{B_R(\vec 0)}, |f(\vec x)|<\epsilon=f(\vec x_0)\leq f(\vec x^*)$.
+
+                So $f(\vec x^*)\geq \vec x$ whether $\vec x$ is in $\overline{B_R(\vec 0)}$ or not, i.e. $\forall \vec x\in\R^m$, and therefore $f(\vec x^*)=\sup_{\vec x\in\R^m}f(\vec x)$.
+            </Proof>
+        </Problem.Substatement.Item>
+    </Problem.Substatement>
+</Problem>
+
+<Problem id="A9.4">
+    Let $C$ be a non-empty closed subset of $\R^m$. Define $f:\R^m\to\R$ by
+    $$
+        f(\vec x)=\dist(\vec x,C).
+    $$
+    Prove that $f$ is continuous on $\R^m$. <em>(First prove that $|\dist(\vec x,C)-\dist(\vec y,C)|\leq \|\vec x-\vec y\|$ for all $\vec x,\vec y\in\R^m$.)</em>
+
+    <Proof>
+        Let $\vec a\in C,\vec x,\vec y\in\R^m$. By definition of $\dist(\vec x, C)=\inf\{\|\vec x-\vec a\| \mid \vec a\in C\}$,
+        $$
+            \begin{aligned}
+                \dist(\vec x,C)&\leq\|\vec x-\vec a\|\\
+                &\overset{\triangleleq}\leq \|\vec x-\vec y\|+\|\vec y-\vec a\|\\
+                &\leq \|\vec x-\vec y\| + \dist(\vec y, C)\\
+                \implies \dist(\vec x,C)-\dist(\vec y,C)&\leq \|\vec x-\vec y\|.
+            \end{aligned}
+        $$
+        By switching $\vec x$ and $\vec y$, we get the opposite inequality and thus the result given in the hint. Let $\vec x\in\R^m$ and $\epsilon>0$. Then letting $\delta=\epsilon$ and $\vec y\in B_\delta(\vec x)\subseteq\R^m$, we have
+        $$
+            \begin{aligned}
+                \|f(\vec x)-f(\vec y)\|&=|\dist(\vec x,C)-\dist(\vec y,C)|\\
+                &\leq \|\vec x-\vec y\|\\
+                &<\delta\\
+                &=\epsilon.
+            \end{aligned}
+        $$
+        Thus by the <PreviewLink id="39.3.2">$\epsilon$-$\delta$ definition of continuity</PreviewLink>, $f$ is continuous on $\R^m$.
+    </Proof>
+</Problem>
+
+<Problem id="A9.5">
+    Given a <PreviewLink id="4.1.2">closed</PreviewLink> set $A\subseteq\R^m$ and a function $f:A\to\R^n$ define
+    $$
+        \Gamma_f=\{(\vec x,f(\vec x))\in\R^{m+n}\mid \vec x\in A\}.
+    $$
+    <Problem.Substatement>
+        <Problem.Substatement.Item id="A9.5.1">
+            Suppose $f$ is <PreviewLink id="39.3">continuous</PreviewLink> on $A$. Prove that $\Gamma_f$ is closed.
+            <Proof>
+                Let $(\vec x_n, f(\vec x_n))_{n\in \N}$ be a sequence in $\Gamma_f$ that <PreviewLink id="23.1.1">converges</PreviewLink> to some point $(\vec x,\vec y)\in \R^{n+m}$. We will show $(\vec x, \vec y)\in \Gamma_f$. Since the sequence converges, the sequence $(\vec x_n)$ converges to some $\vec x\in\R^m$. <PreviewLink id="A4.4">Since $A$ is closed and $\vec x_n\in A \ \forall n\in\N$, $\vec x\in A$</PreviewLink>.
+
+                Moreover, since $f$ is continuous on $A$, by definition $(f(\vec x_n))$ converges to $f(\vec x)$ in $\R^n$. However $(f(\vec x_n))$ already converges to $\vec y$, so by <PreviewLink id="23.5">uniqueness of limits</PreviewLink>, $\vec y=f(\vec x)$. Thus $(\vec x, f(\vec x))$ is a point in $\Gamma_f$. Hence we have shown that any sequence in $\Gamma_f$ that converges to a point is a point in $\Gamma_f$, hence $\Gamma_f$ is closed.
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="A9.5.2">
+            Suppose instead that $\Gamma_f$ is closed and $f$ is <PreviewLink id="15.1.2">bounded</PreviewLink> on $A$. Prove that $f$ is continuous on $A$.
+            <Proof>
+                To the end of using <PreviewLink id="39.3.3">the sequential definition for continuity</PreviewLink>, let $(\vec x_k, f(\vec x_k))_{k\in\N}$ be a sequence in $\R^{m+n}$ such that $\vec x_k\in A \ \forall k\in \N$ and $\vec x_k\to \vec x$ as $k\to\infty$ for some $\vec x\in A$ (we will show that $f(\vec x_k)$ converges to $f(\vec x)$). Then the former sequence is a sequence in $\Gamma_f$. Moreover, since $f$ is bounded on $A$, then $f(\vec x_k)\leq R$ for some $R>0$. Then the sequence $(\vec x_k, f(\vec x_k))$ is bounded as well. Indeed,
+                $$
+                    \begin{aligned}
+                        \|(\vec x_k,f(\vec x_k))\|&=\sqrt{\left(\sum_{i=1}^m x_i^2\right)+\left(\sum_{i=1}^n(f(\vec x_k))_i^2\right)}\\
+                        &\leq\sqrt{\sum_{i=1}^n(f(\vec x_k))_i^2}\\
+                        &=\|f(\vec x_k)\|\\
+                        &\leq R.
+                    \end{aligned}
+                $$
+                Let $(\vec x_{g(k)}, f(\vec x_{g(k)}))$ be a convergent subsequence of $(\vec x_k, f(\vec x_k))$ whose limit is $(\vec x,\vec y)$ for some $\vec y\in\R^n$. We noted earlier that $(\vec x_k, f(\vec x_k))$ is a sequence in $\Gamma_f$, so the subsequence is in $\Gamma_f$ as well. Since $\Gamma_f$ is closed, the limit $(\vec x, \vec y)\in\Gamma_f$ and thus $\vec y=f(\vec x)$. Since $(\vec x_k, f(\vec x_k))$ is bounded, by the <PreviewLink id="29.1">Bolzano-Weierstrass theorem</PreviewLink> such a convergent subsequence and its limit exists.
+
+                Since this applies to any convergent subsequence, $(\vec x_k, f(\vec x_k))$ must converge to $(\vec x, f(\vec x))$ as well. Indeed, since otherwise, then there exists $\epsilon>0$ such that $\|f(\vec x)-f(\vec x_k)\|\geq\epsilon$ for infinitely many $k$ - which we can use as indices for a new subsequence, which we noted must converge, which is a contradiction. Since $\vec x\in A$, $f$ is continuous on $A$.
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="A9.5.3" title="(c)">
+            Find, with proof, a closed set $A\subseteq\R$ and a function $f:A\to\R$ such that $\Gamma_f$ is closed in $\R^2$, but that $f$ is discontinuous somewhere on $A$.
+            <Proof>
+                Let $A=[0,1]$ and $f:A\to\R$ by
+                $$
+                    f(x)=
+                    \begin{cases}
+                        \frac{1}{x} & x\neq 0,\\
+                        0 & x=0.
+                    \end{cases}
+                $$
+                Clearly $A$ is closed, and $f$ is unbounded since for any $R>0$ we can always choose $x$ such that $\frac{1}{x}>R$. Furthermore $f$ is discontinuous at $x=0$ since $\lim_{x\to 0}f(x)$ does not exist but $f(0)=0$. Otherwise, $f$ is continuous on $A\backslash\{0\}$ by <PreviewLink id="40.7">continuity of polynomials</PreviewLink>.
+
+                To show $\Gamma_f$ is closed, let $\vec\gamma=(\gamma_1,\gamma_2)\in \overline{\Gamma_f}$. Then there exists a sequence $(\vec \gamma_n)=((x_n, f(x_n)))$ in $\Gamma_f$ that converges to $\vec\gamma$. Then if $(x_n)$ converges to some $x\neq 0$, we get that $f(x_n)$ will converge to $\frac{1}{x}$ by construction.
+
+                On the other hand, if $(x_n)$ converges to $0$, then the sequence $(x_n, f(x_n))$ must converge to some $(0,y)$. Eventually $x_n=0$, since otherwise $x_n\neq 0$ for infinitely many $n$ and thus the sequence $(f(x_n))$ would be unbounded, contradicting our assumption of convergence. Since eventually $x_n=0$ we get that eventually $(x_n, f(x_n))=(0,f(0))=(0,0)\in \Gamma_f$. Either way, we get that $\vec\gamma\in\Gamma_f$ so $\Gamma_f$ is closed.
+            </Proof>
+        </Problem.Substatement.Item>
+    </Problem.Substatement>
+</Problem>

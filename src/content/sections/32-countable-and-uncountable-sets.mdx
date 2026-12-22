@@ -50,24 +50,21 @@ import Remark from '../../components/Remark';
         </ol>
         Since $f:\N\to[0,1)$ is a bijection, (1) and (2) give a contradiction and finish the proof.
 
-        For (1), by the same geometric-tail estimate as in <PreviewLink id="25.6">Example 25.6</PreviewLink>, $(q_n)$ is a <PreviewLink id="23.5.2">Cauchy</PreviewLink> sequence. Indeed, if $n>m$, then
+        For (1),
         $$
-            |q_n-q_m|
-            =\sum_{i=m+1}^n\frac{b_i}{10^i}
-            \leq 8\sum_{i=m+1}^n\frac1{10^i}
-            <\frac1{10^m}.
+            |q_{n+1}-q_n|=\frac{b_{n+1}}{10^{n+1}}\leq \frac{9}{10}\left(\frac{1}{10}\right)^n
         $$
-        Given $\epsilon>0$, choose $N\in\N$ such that $\frac1{10^N}<\epsilon$. Then $|q_n-q_m|<\epsilon$ for all $n>m\geq N$, and the cases $m>n$ and $m=n$ are immediate. Thus $(q_n)$ is Cauchy and converges. Let $x=\lim\limits_{n\to\infty}q_n$. For every $n\in\N$,
+        so $(q_n)$ is a <PreviewLink id="23.5.2">Cauchy</PreviewLink> sequence (<PreviewLink id="A5.5">A5P5</PreviewLink>) and converges. Let $x=\lim\limits_{n\to\infty}q_n$. $\forall n\in\N,$
         $$
             0\leq q_n\leq\sum_{i=1}^n\frac8{10^i}
             =\frac8{10}\frac{1-(\frac1{10})^{n+1}}{1-\frac1{10}}<\frac89
         $$
-        and hence
+        $\implies x\in\overline{\left[0,\frac89\right)}=\left[0,\frac89\right]\subseteq[0,1).$
         $$
             x\in\overline{\left[0,\frac89\right)}=\left[0,\frac89\right]\subseteq[0,1).
         $$
 
-        For (2), for every $k\in\N$, since $(a_{nk})_{n\in\N}$ and $(b_n)_{n\in\N}$ are not identical, let $n_0$ be the first index where the sequences differ. Thus $a_{nk}=b_n$ for all $n\leq n_0-1$, $a_{n_0k}\neq b_{n_0}$, and $|a_{n_0k}-b_{n_0}|\geq1$. Also, since $b_n\in\{1,\dots,8\}$, $|a_{nk}-b_n|\leq8$ for all $n$. For every $n>n_0$,
+        For (2), $\forall k\in\N,$ since $(a_{nk})_{n\in\N}$ and $(b_n)_{n\in\N}$ are not identical (i.e. $a_{kk}\neq b_k$), we can let $n_0$ be the first index where sequences differ. That is, $a_{nk}=b_n \ \forall n\leq n_0-1, a_{n_0k}\neq b_{n_0}$. In particular, $|a_{n_0k}-b_{n_0}|\geq 1$. Also, since $b_n\in\{1,\dots,8\} \ \forall n\in\N$, we have $|a_{nk}-b_n|\leq 8 \ \forall n$. Now $\forall n>n_0,$
         $$
         \begin{aligned}
             \sum_{i=1}^n\frac{a_{ik}}{10^i}-\sum_{i=1}^n\frac{b_i}{10^i}
@@ -81,13 +78,13 @@ import Remark from '../../components/Remark';
                 =\frac1{10^{n_0}}\frac19.
         \end{aligned}
         $$
-        Recall that $\sum_{i=1}^n\frac{a_{ik}}{10^i}\to f(k)$ and $\sum_{i=1}^n\frac{b_i}{10^i}\to x$ as $n\to\infty$. We get
+        Recall that $\sum_{i=1}^n\frac{a_{ik}}{10^i}\to f(k)$ and $\sum_{i=1}^n\frac{b_i}{10^i}\to x$ as $n\to \infty$, we get
         $$
             |f(k)-x|
             =\lim_{n\to\infty}\left|\sum_{i=1}^n\frac{a_{ik}}{10^i}-\sum_{i=1}^n\frac{b_i}{10^i}\right|
-            \geq\frac1{10^{n_0}}\frac19>0,
+            \geq\frac1{10^{n_0}}\frac19>0
+            \implies f(k)\neq x.
         $$
-        which implies $f(k)\neq x$.
     </Proof>
 </Proposition>
 
