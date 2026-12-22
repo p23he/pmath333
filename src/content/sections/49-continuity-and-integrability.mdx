@@ -12,7 +12,7 @@ import Remark from '../../components/Remark';
         Given $\epsilon>0$, by <PreviewLink id="42.1">uniform continuity</PreviewLink>, there exists $\delta>0$ such that $|f(\vec x)-f(\vec y)|<\frac{\epsilon}{1+v(S)}$ for all $\vec x,\vec y\in S$ such that $\|\vec x-\vec y\|<\delta$.
 
         Then for any subset $P\subseteq S$ with $\diam P<\delta$, we have
-        $$\sup_{\vec x\in P}f(\vec x)\leq\inf_{\vec x\in P}f(\vec x)+\frac{\epsilon}{1+v(S)}.\tag{*}$$
+        $$\sup_{\vec x\in P}f(\vec x)\leq\inf_{\vec x\in P}f(\vec x)+\frac{\epsilon}{1+v(S)}.$$
         Now for $i\in\{1,\dots,n\}$, choose $N_i\in\N$ such that $\frac{b_i-a_i}{N_i}<\frac{\delta}{\sqrt n}$. Let
         $$\mathcal P_i=\left\{\left[a_i+\frac{k-1}{N_i}(b_i-a_i),a_i+\frac{k}{N_i}(b_i-a_i)\right]\mid k=1,\dots,N_i\right\}$$
         and
@@ -40,13 +40,13 @@ import Remark from '../../components/Remark';
         $$V_i=[0,1]\cap\left(a_i-\min\left\{r,\frac{\epsilon}{8kM}\right\},a_i+\min\left\{r,\frac{\epsilon}{8kM}\right\}\right),$$
         $$P_i=[0,1]\cap\left[a_i-\min\left\{r,\frac{\epsilon}{8kM}\right\},a_i+\min\left\{r,\frac{\epsilon}{8kM}\right\}\right].$$
         More precisely,
-        $$\sum_{i=1}^k(\sup_{P_i}f-\inf_{P_i}f)v(P_i)\leq2M\sum_{i=1}^kv(P_i)\leq2M\cdot k\cdot\frac{\epsilon}{4kM}=\frac{\epsilon}{2}.\tag{1}$$
+        $$\sum_{i=1}^k(\sup_{P_i}f-\inf_{P_i}f)v(P_i)\leq2M\sum_{i=1}^kv(P_i)\leq2M\cdot k\cdot\frac{\epsilon}{4kM}=\frac{\epsilon}{2}.$$
         Note that $\{P_1,\dots,P_k\}$ is not yet a partition of $[0,1]$. Nonetheless, for every $\delta>0$ we can find a partition $\mathcal P$ of $[0,1]$ such that $P_1,\dots,P_k\in\mathcal P$ and $\diam P<\delta$ for every $P\in\mathcal P\setminus\{P_1,\dots,P_k\}$.
 
         By assumption, $f$ is continuous on $[0,1]\setminus\bigcup_{i=1}^kV_i$. Since the latter is compact, $f$ is uniformly continuous on it by <PreviewLink id="42.4">Proposition 42.4</PreviewLink>. Hence there exists $\delta>0$ such that
-        $$|f(x)-f(x')|<\frac{\epsilon}{3}\qquad\forall x,x'\in[0,1]\setminus\bigcup_{i=1}^kV_i\text{ with }|x-x'|<\delta.\tag{2}$$
+        $$|f(x)-f(x')|<\frac{\epsilon}{3}\qquad\forall x,x'\in[0,1]\setminus\bigcup_{i=1}^kV_i\text{ with }|x-x'|<\delta.$$
         With this $\delta$, let $\mathcal P$ be a partition as above. Then for every $P\in\mathcal P\setminus\{P_1,\dots,P_k\}$, (2) gives $\sup_Pf-\inf_Pf\leq\frac{\epsilon}{3}$, and therefore
-        $$\sum_{P\in\mathcal P\setminus\{P_1,\dots,P_k\}}(\sup_Pf-\inf_Pf)v(P)\leq\frac{\epsilon}{3}\sum_{P\in\mathcal P\setminus\{P_1,\dots,P_k\}}v(P)\leq\frac{\epsilon}{3}v([0,1]).\tag{3}$$
+        $$\sum_{P\in\mathcal P\setminus\{P_1,\dots,P_k\}}(\sup_Pf-\inf_Pf)v(P)\leq\frac{\epsilon}{3}\sum_{P\in\mathcal P\setminus\{P_1,\dots,P_k\}}v(P)\leq\frac{\epsilon}{3}v([0,1]).$$
         Combining (1) and (3), we get
         $$U(f,\mathcal P)-L(f,\mathcal P)\leq\frac{\epsilon}{3}+\frac{\epsilon}{2}<\epsilon.$$
         By <PreviewLink id="48.4.2">Lemma 48.4.2</PreviewLink>, $f$ is integrable on $[0,1]$.
