@@ -1,0 +1,121 @@
+import Definition from '../../components/Definition';
+import Example from '../../components/Example';
+import Lemma from '../../components/Lemma';
+import PreviewLink from '../../components/PreviewLink';
+import Proposition from '../../components/Proposition';
+import Proof from '../../components/Proof';
+import Remark from '../../components/Remark';
+
+<Definition id="42.1">
+    A function $f:A\subseteq\R^m\to\R^n$ is said to be uniformly continuous on $A$ if $\forall \epsilon>0,\exists\delta>0$ such that $\forall \vec x,\vec y\in A$ with $\|\vec x-\vec y\|<\delta$, we have $\|f(\vec x)-f(\vec y)\|<\epsilon$.
+</Definition>
+
+<Remark id="42.remark" numbered={false}>
+    Compare with <PreviewLink id="39.3">continuity</PreviewLink> on $A$: $\forall\vec x\in A,\forall\epsilon>0,\exists\delta>0$ such that $\forall \vec y\in A$ with $\|\vec x-\vec y\|<\delta$, we have $\|f(\vec x)-f(\vec y)\|<\epsilon$. In this case, $\delta$ is allowed to vary with $\vec x$.
+</Remark>
+
+<Lemma id="42.2">
+    If $f$ is <PreviewLink id="42.1">uniformly continuous</PreviewLink> on $A$, then $f$ is <PreviewLink id="39.3">continuous</PreviewLink> on $A$.
+    <Proof>
+        Given $\vec x_0\in A$ and $\epsilon>0$, by uniform continuity, $\exists\delta>0$ such that $\|f(\vec x)-f(\vec y)\|<\epsilon \ \forall\vec x,\vec y\in A$ with $\|\vec x-\vec y\|<\delta$. In particular, $\|f(\vec x)-f(\vec x_0)\|<\epsilon \ \forall \vec x\in B_\delta(\vec x_0)\cap A$. Thus $f$ is continuous at $\vec x_0 \ \forall \vec x_0\in A$.
+    </Proof>
+</Lemma>
+
+<Example id="42.3">
+    <Example.Substatement>
+        <Example.Substatement.Item id="42.3.1">
+            Let $f(x)=x^2$. Then $f$ is <PreviewLink id="39.3">continuous</PreviewLink> on $\R$. However it is not <PreviewLink id="42.1">uniformly continuous</PreviewLink> on $\R$.
+            <Proof>
+                To see this, we need to find an $\epsilon>0$ such that $\forall\delta>0,|f(x)-f(y)|\geq\epsilon$ for some $x,y\in\R$ with $|x-y|<\delta$. Note that $\forall\delta>0$, we have $(x+\frac{\delta}{2})^2-x^2=(2x+\frac{\delta}{2})\frac{\delta}{2}>x\delta \ \forall x>0$. Choosing $x=\frac{1}{\delta}$ we get $f(\frac{1}{\delta}+\frac{\delta}{2})+f(\frac{1}{\delta})>1$. Note also that $|(\frac{1}{\delta}+\frac{\delta}{2})-\frac{1}{\delta}|<\delta$ so we have proved the statement with $\epsilon=1$.
+            </Proof>
+        </Example.Substatement.Item>
+        <Example.Substatement.Item id="42.3.2">
+            Let $\rho:\R^m\to\R$ be a <PreviewLink id="2.8">norm</PreviewLink>. Then $\rho$ is <PreviewLink id="42.1">uniformly continuous</PreviewLink> on $\R^m$.
+            <Proof>
+                Recall from <PreviewLink id="A5.1">A5P1</PreviewLink> and <PreviewLink id="A1.1">A1P1</PreviewLink> that there exists $M>0$ such that
+                $$
+                    |\rho(\vec x)-\rho(\vec y)|\leq M\|\vec x-\vec y\| \ \forall \vec x,\vec y\in\R^m.
+                $$
+                $\forall\epsilon>0$, take $\delta\defeq\frac{\epsilon}{M}$. Then $\forall \vec x,\vec y\in\R^m$ with $\|\vec x-\vec y\|<\delta$, we have $|\rho(\vec x)-\rho(\vec y)|<M\frac{\epsilon}{M}=\epsilon$. Hence $\rho$ is uniformly continuous on $\R^m$.
+            </Proof>
+        </Example.Substatement.Item>
+        <Example.Substatement.Item id="42.3.3">
+            Suppose $k\in\N\backslash\{1\}$. Define $f:[0,\infty)\to\R$ by $f(x)=x^{1/k}$. $f$ is <PreviewLink id="42.1">uniformly continuous</PreviewLink> on $[0,\infty)$.
+            <Proof>
+                Recall from <PreviewLink id="40.3">Example 40.3</PreviewLink> that $\forall x,y\geq 0, |x^{1/k}-y^{1/k}|\leq|x-y|^{1/k}\implies\forall\epsilon>0$, let $\delta\defeq\epsilon^k$. Then $\forall x,y\geq 0$ with $|x-y|<\delta,|f(x)-f(y)|<\delta^{1/k}=\epsilon$.
+            </Proof>
+        </Example.Substatement.Item>
+        <Example.Substatement.Item id="42.3.4">
+            Define $g:(0,1]\to\R$ by letting
+            $$
+                g(x)=2^{n+1}\dist\left(x,\R\backslash\left(\frac{1}{2^n},\frac{1}{2^{n-1}}\right)\right)
+                \qquad\forall x\in\left(\frac{1}{2^n},\frac{1}{2^{n-1}}\right],\ \forall n\in\N.
+            $$
+            Then $g$ is <PreviewLink id="39.3">continuous</PreviewLink> on $(0,1]$, but not <PreviewLink id="42.1">uniformly continuous</PreviewLink>.
+            <Proof>
+                Note that $g(\frac{1}{2^n})=0,g(\frac{3}{2^{n+1}})=1 \ \forall n\in\N$. To see that $g$ is continuous on $(0,1]$, we introduce, for $n\in\N$, $f_n:\R\to\R$ given by
+                $$
+                    f_n(x)=2^{n+1}\dist\left(x,\R\backslash\left(\frac{1}{2^n},\frac{1}{2^{n-1}}\right)\right).
+                $$
+                By <PreviewLink id="A9.4">A9P4</PreviewLink>, $f_n$ is continuous on $\R$. Next let $g_n=f_1+\dots+f_n$. Then $g_n$ is again continuous on $\R$. Also, observe that $g(x)=g_n(x) \ \forall x\in(\frac{1}{2^n},1]$.
+
+                Indeed, $\forall x,\exists$ a unique $k\in\{1,\dots,n\}$ such that $x\in(\frac{1}{2^k},\frac{1}{2^{k-1}}]\implies g(x)=f_k(x)$. On the other hand, if $j\in\N$ and $j\neq k$, then either $\frac{1}{2^{j-1}}\leq\frac{1}{2^k}$ or $\frac{1}{2^j}\geq\frac{1}{2^{k-1}}$. In either case, $x\in\R\backslash(\frac{1}{2^j},\frac{1}{2^{j-1}})$, so $f_j(x)=0\implies g_n(x)=f_k(x)=g(x)$.
+
+                Now given $x\in(0,1]$, choose $n\in\N$ such that $\frac{1}{2^n}<x$. Let $(x_k)$ be a sequence in $(0,1]$ <PreviewLink id="23.1.1">converging</PreviewLink> to $x$. Then $\exists k_0\in\N$ such that $|x_k-x|<x-\frac{1}{2^n} \ \forall k\geq k_0\implies x_k\in(\frac{1}{2^n},1] \ \forall k\geq k_0\implies \forall k\geq k_0,g(x_k)=g_n(x_k)\overset{k\to\infty}{\longrightarrow}g_n(x)=g(x)$.
+
+                Hence $g$ is continuous on $(0,1]$. However, $g$ is not uniformly continuous. Indeed, $\forall\delta>0$, choose $n\in\N$ such that $\frac{1}{2^{n+1}}<\delta$. Then
+                $$
+                    \left|\frac{1}{2^n}-\frac{3}{2^{n+1}}\right|=\frac{1}{2^{n+1}}<\delta,
+                $$
+                but $\left|g(\frac{1}{2^n})-g(\frac{3}{2^{n+1}})\right|=1$, so the definition of uniform continuity is violated for $\epsilon=1$.
+            </Proof>
+        </Example.Substatement.Item>
+    </Example.Substatement>
+</Example>
+
+<Proposition id="42.4">
+    Suppose $E\subseteq\R^m$ is <PreviewLink id="35.2b">compact</PreviewLink> and that $f:E\to\R^n$ is <PreviewLink id="39.3">continuous</PreviewLink> on $E$. Then $f$ is <PreviewLink id="42.1">uniformly continuous</PreviewLink> on $E$.
+    <Proof>
+        Given $\epsilon>0, \forall \vec x\in E$, since $f$ is continuous at $\vec x$, $\exists\delta_{\vec x}>0$ such that
+        $$
+            \|f(\vec y)-f(\vec x)\|<\frac{\epsilon}{2}
+            \qquad\forall \vec y\in B_{\delta_{\vec x}}(\vec x)\cap E.\tag{i}
+        $$
+        Then $\mathcal U\defeq\{B_{\delta_{\vec x}/2}(\vec x)\mid \vec x\in E\}$ is an <PreviewLink id="35.1.1">open covering</PreviewLink> of $E$. By compactness of $E,\exists$ a finite subset $F\subseteq E$ such that $E\subseteq\bigcup_{\vec z\in F}B_{\delta_{\vec z}/2}(\vec z)$. Let $\delta\defeq\min\{\frac{\delta_{\vec z}}{2}\mid \vec z\in F\}$. Then $\forall \vec x,\vec y\in E$ with $\|\vec x-\vec y\|<\delta$, there exists $\vec z\in F$ such that $\vec x\in B_{\delta_{\vec z}/2}(\vec z)$.
+
+        By the triangle inequality and the fact that $\delta\leq\frac{\delta_{\vec z}}{2}$, we get
+        $$
+            \vec y\in B_{\frac{\delta_{\vec z}}{2}+\|\vec x-\vec y\|}(\vec z)
+            \subseteq B_{\frac{\delta_{\vec z}}{2}+\delta}(\vec z)
+            \subseteq B_{\delta_{\vec z}}(\vec z).
+        $$
+        Since $\vec x,\vec y\in B_{\delta_{\vec z}}(\vec z)\cap E$, by $(i)$ we get $\|f(\vec x)-f(\vec z)\|<\frac{\epsilon}{2}$ and $\|f(\vec y)-f(\vec z)\|<\frac{\epsilon}{2}$. Therefore
+        $$
+            \|f(\vec x)-f(\vec y)\|
+            \triangleleq \|f(\vec x)-f(\vec z)\|+\|f(\vec y)-f(\vec z)\|
+            <\frac{\epsilon}{2}+\frac{\epsilon}{2}=\epsilon.
+        $$
+        Thus $\|f(\vec x)-f(\vec y)\|<\epsilon \ \forall \vec x,\vec y\in E$ with $\|\vec x-\vec y\|<\delta$.
+    </Proof>
+</Proposition>
+
+<Proposition id="42.5">
+    Suppose $f:(0,1)\to\R$ is <PreviewLink id="39.3">continuous</PreviewLink> on $(0,1)$.
+    <Proposition.Substatement>
+        <Proposition.Substatement.Item id="42.5.1">
+            There is at most one continuous function $F:[0,1]\to\R$ such that $F(x)=f(x) \ \forall x\in(0,1)$.
+        </Proposition.Substatement.Item>
+        <Proposition.Substatement.Item id="42.5.2">
+            If $f$ is <PreviewLink id="42.1">uniformly continuous</PreviewLink>, then there exists a function $F$ as in (1).
+        </Proposition.Substatement.Item>
+    </Proposition.Substatement>
+    <Proof>
+        (1) Suppose $F,G$ are continuous on $[0,1]$ such that $F(x)=f(x)=G(x) \ \forall x\in(0,1)\implies F(\frac{1}{k})=G(\frac{1}{k}) \ \forall k\in\N\backslash\{1\}$. By continuity of $F,G$ at $0$, $F(0)=\lim\limits_{k\to\infty}G(\frac{1}{k})=\lim\limits_{k\to\infty}G(\frac{1}{k})=G(0)$. Similarly, from $F(1-\frac{1}{k})=G(1-\frac{1}{k}) \ \forall k\in\N\backslash\{1\}$ and continuity at $F,G$ at 1, we infer that $F(1)=G(1)$. Recalling that $F(x)=G(x) \ \forall x\in(0,1)$, we get that $F(x)=G(x) \ \forall x\in[0,1]$.
+
+        (2) For $x\in[0,1]$ and $k\in\N$, define $A_{k,x}\defeq f((x-\frac{1}{k},x+\frac{1}{k})\cap(0,1))$. Then $\forall x\in[0,1],(\overline{A_{k,x}})_{k\in\N}$ is a <PreviewLink id="28.1.1">nested sequence</PreviewLink> of <PreviewLink id="4.1.2">closed</PreviewLink> sets, and each $\overline{A_{k,x}}$ is non-empty since $x\in[0,1]=\overline{(0,1)}$.
+
+        Next we prove that $\forall\epsilon>0,\exists N\in\N$ such that $\diam(\overline{A_{k,x}})<\epsilon \ \forall k\geq N$ and $x\in[0,1]$. For $\epsilon>0$, uniform continuity of $f$ gives $\delta>0$ such that $|f(x)-f(x')|<\frac{\epsilon}{2}$ for all $x,x'\in(0,1)$ with $|x-x'|<\delta$. Choose $N\in\N$ such that $\frac{1}{N}<\frac{\delta}{2}$. Then $\forall k\geq N,x\in[0,1]$ and pair of points $x',x''\in(x-\frac{1}{k},x+\frac{1}{k})\cap(0,1)$, since $|x'-x''|<\frac{2}{k}<\delta$ we have $|f(x')-f(x'')|<\frac{\epsilon}{2}$. Hence $\diam A_{k,x}\leq\frac{\epsilon}{2}$, and therefore $\diam\overline{A_{k,x}}\leq\frac{\epsilon}{2}<\epsilon$. In particular, $\forall x\in[0,1],\lim\limits_{k\to\infty}\diam\overline{A_{k,x}}=0$. Hence, by <PreviewLink id="28.4">Proposition 28.4</PreviewLink>, $\bigcap_{k=1}^\infty\overline{A_{k,x}}$ consists of exactly one element, which we denote by $F(x)$.
+
+        $\forall x\in(0,1)$, since $f(x)\in\overline{A_{k,x}} \ \forall k$, we must have $F(x)=f(x)$. To finish, we will prove that $F$ is uniformly continuous on $[0,1]$. Given $\epsilon>0$, by the preceding estimate, $\exists N\in\N$ such that $\diam\overline{A_{k,x}}<\frac{\epsilon}{2} \ \forall k\geq N$ and $x\in[0,1]$. $\forall x,x'\in[0,1]$ with $|x-x'|<\frac{1}{2N}$, since $x'\in\overline{(0,1)}$, we can find $a'\in(x'-\frac{1}{2N},x'+\frac{1}{2N})\cap(0,1)$. Then $f(a')\in A_{2N,x'}$, so $|f(a')-F(x')|\leq\diam\overline{A_{2N,x'}}<\frac{\epsilon}{2}$. Also, since $|a'-x|\leq|a'-x'|+|x'-x|<\frac{1}{2N}+\frac{1}{2N}=\frac{1}{N}$, we have $f(a')\in A_{N,x}$, so $|f(a')-F(x)|\leq\diam\overline{A_{N,x}}<\frac{\epsilon}{2}$. Hence $|F(x)-F(x')|\leq|F(x)-f(a')|+|f(a')-F(x')|<\frac{\epsilon}{2}+\frac{\epsilon}{2}=\epsilon$.
+    </Proof>
+</Proposition>

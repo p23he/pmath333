@@ -49,6 +49,9 @@ import SectionThirtyEight from './sections/38-another-proof-heine-borel-continui
 import SectionThirtyNine from './sections/39-continuity-and-compactness.mdx';
 import SectionForty from './sections/40-examples-of-continuous-functions-i.mdx';
 import A9 from './sections/A9.mdx';
+import SectionFortyOne from './sections/41-examples-of-continuous-functions-ii.mdx';
+import SectionFortyTwo from './sections/42-uniform-continuity-i.mdx';
+import A10 from './sections/A10.mdx';
 
 
 export interface SectionMetadata {
@@ -359,5 +362,23 @@ export const sections: SectionMetadata[] = [
     title: 'Assignment 9',
     sectionNumber: 'A9',
     component: A9,
+  },
+  {
+    slug: '41-examples-of-continuous-functions-ii',
+    title: '41. Examples of Continuous Functions (II)',
+    sectionNumber: '41',
+    component: SectionFortyOne,
+  },
+  {
+    slug: '42-uniform-continuity-i',
+    title: '42. Uniform Continuity (I)',
+    sectionNumber: '42',
+    component: SectionFortyTwo,
+  },
+  {
+    slug: 'A10',
+    title: 'Assignment 10',
+    sectionNumber: 'A10',
+    component: A10,
   },
 ];

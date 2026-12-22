@@ -3,7 +3,7 @@ import Problem from '../../components/Problem';
 import Proof from '../../components/Proof';
 
 <Problem id="A9.1">
-    Let $(\vec a_n)_{n\in\N}$ be a <PreviewLink id="23.1.1">convergent</PreviewLink> sequence in $\R^m$, and denote its limit by $\vec a$. Prove that $\{\vec a\}\cup(\cup_{n=1}^\infty \overline{B_{\frac{1}{n}}(\vec a_n)})$ is <PreviewLink id="35.2b">compact</PreviewLink>.
+    (6 pts) Let $(\vec a_n)_{n\in\N}$ be a <PreviewLink id="23.1.1">convergent</PreviewLink> sequence in $\R^m$, and denote its limit by $\vec a$. Prove that $\{\vec a\}\cup(\cup_{n=1}^\infty \overline{B_{\frac{1}{n}}(\vec a_n)})$ is <PreviewLink id="35.2b">compact</PreviewLink>.
     <Proof>
         By <PreviewLink id="23.6">Proposition 23.6</PreviewLink>, since $(\vec a_n)$ converges, it is <PreviewLink id="26.2">bounded</PreviewLink>, i.e. $\forall n\in\N, \|\vec a_n\|\leq R$ for some $R>0$. Now consider any $\vec x\in E:=\{\vec a\}\cup (\cup_{i=1}^\infty \overline{B_{\frac{1}{n}}(\vec a_n)})$. Then either $\vec x=\vec a$ or $\vec x$ is in one of the <PreviewLink id="4.1.2">closed</PreviewLink> balls. If $\vec x=\vec a$ then $\|\vec x\|=\|\vec a\|$. Otherwise,
         $$
@@ -53,7 +53,7 @@ import Proof from '../../components/Proof';
 </Problem>
 
 <Problem id="A9.2">
-    Let $A,B\subseteq\R^m$ be <PreviewLink id="35.2b">compact</PreviewLink>. Define
+    (6 pts) Let $A,B\subseteq\R^m$ be <PreviewLink id="35.2b">compact</PreviewLink>. Define
     $$
         C=\{t\vec a+(1-t)\vec b\mid \vec a\in A,\vec b\in B,t\in[0,1]\}.
     $$
@@ -74,7 +74,7 @@ import Proof from '../../components/Proof';
 </Problem>
 
 <Problem id="A9.3">
-    Let $f:\R^m\to\R$ be a <PreviewLink id="39.3">continuous</PreviewLink> function on $\R^m$ with the following property: For all $\epsilon >0$, there exists $R>0$ such that $|f(\vec x)|<\epsilon$ whenever $\|\vec x\|\geq R$.
+    (12 pts) Let $f:\R^m\to\R$ be a <PreviewLink id="39.3">continuous</PreviewLink> function on $\R^m$ with the following property: For all $\epsilon >0$, there exists $R>0$ such that $|f(\vec x)|<\epsilon$ whenever $\|\vec x\|\geq R$.
     <Problem.Substatement>
         <Problem.Substatement.Item id="A9.3.1">
             Prove that $f$ is <PreviewLink id="15.1.2">bounded</PreviewLink> on $\R^m$.
@@ -96,7 +96,7 @@ import Proof from '../../components/Proof';
 </Problem>
 
 <Problem id="A9.4">
-    Let $C$ be a non-empty closed subset of $\R^m$. Define $f:\R^m\to\R$ by
+    (8 pts) Let $C$ be a non-empty closed subset of $\R^m$. Define $f:\R^m\to\R$ by
     $$
         f(\vec x)=\dist(\vec x,C).
     $$
@@ -126,7 +126,7 @@ import Proof from '../../components/Proof';
 </Problem>
 
 <Problem id="A9.5">
-    Given a <PreviewLink id="4.1.2">closed</PreviewLink> set $A\subseteq\R^m$ and a function $f:A\to\R^n$ define
+    (18 pts) Given a <PreviewLink id="4.1.2">closed</PreviewLink> set $A\subseteq\R^m$ and a function $f:A\to\R^n$ define
     $$
         \Gamma_f=\{(\vec x,f(\vec x))\in\R^{m+n}\mid \vec x\in A\}.
     $$

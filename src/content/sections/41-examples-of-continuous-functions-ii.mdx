@@ -1,0 +1,97 @@
+import Example from '../../components/Example';
+import PreviewLink from '../../components/PreviewLink';
+import Proof from '../../components/Proof';
+
+<Example id="41.1" title="Dirichlet Function">
+    Define
+    $$
+        f(x)=
+        \begin{cases}
+            1 & x\in\Q\\
+            0 & x\in\R\backslash\Q.
+        \end{cases}
+    $$
+    Then $f$ is <PreviewLink id="39.3">discontinuous</PreviewLink> everywhere on $\R$.
+    <Proof>
+        Given $x\in\Q$, recall that $\overline{\R\backslash\Q}=\R\implies\exists$ a sequence $(x_k)$ in $\R\backslash\Q$ <PreviewLink id="23.1.1">converging</PreviewLink> to $x$. In particular $f(x_k)=0 \ \forall k\implies \lim\limits_{k\to\infty}f(x_k)=0\neq 1=f(x)$. Hence $f$ is discontinuous at $x$. Similarly, $f$ is discontinuous at every $x\in\R\backslash\Q$.
+    </Proof>
+</Example>
+
+<Example id="41.2">
+    Define $f:\R\to\R$ as follows. If $x\in\R\backslash\Q$, let $f(x)=0$. If $x\in\Q$, write $x=\frac{p}{q}$ in lowest terms with $p\in\Z,q\in\N$, and define $f(x)=\frac{1}{q}$. Then $f$ is <PreviewLink id="39.3">continuous</PreviewLink> at $x_0$ if and only if $x_0\in\R\backslash\Q$.
+    <Proof>
+        ($\Rightarrow$, contrapositive): If $x_0\in\Q$, as in <PreviewLink id="41.1">Example 41.1</PreviewLink>, $\exists$ a sequence $(x_k)$ in $\R\backslash\Q$ <PreviewLink id="23.1.1">converging</PreviewLink> to $x_0\implies f(x_k)=0 \ \forall k\implies \lim\limits_{k\to\infty}f(x_k)=0<f(x_0)$, so $f$ is discontinuous at $x_0$.
+
+        ($\Leftarrow$): Suppose $x_0\in\R\backslash\Q$. $\forall q\in\N$, by the <PreviewLink id="18.1">Archimedean property</PreviewLink>, $\exists m\in\Z$ such that $\frac{m-1}{q}<x_0<\frac{m}{q}$ (both inequalities are strict since $x_0\not\in\Q$). Let $\delta_q\defeq\min\{\frac{m}{q}-x_0,x_0-\frac{m-1}{q}\}$. Then $\forall p\in\Z, |\frac{p}{q}-x_0|\geq \delta_q$. In other words, if $|x-x_0|<\delta_q$, then $x\not\in\{\frac{p}{q}\mid p\in\Z\}$.
+
+        Now $\forall N\in\N$, if $|x-x_0|<\min\{\delta_1,\dots,\delta_N\}$, then $x\not\in\{\frac{p}{q}\mid p\in\Z\}$ for $q=1,\dots,N\implies$ either $x\not\in\Q$, in which case $f(x)=0$, or $x=\frac{p}{q}$ (lowest terms) for some $p\in\Z$ and $q>N$, in which case $f(x)<\frac{1}{N}$.
+
+        Thus, given $\epsilon>0$, first choose $N\in\N$ such that $N>\frac{1}{\epsilon}$ and then let $\delta\defeq\min\{\delta_1,\dots,\delta_N\}$. Then by the above discussion,
+        $$
+            |f(x)-f(x_0)|=f(x)
+            \begin{cases}
+                =0 & x\in B_\delta(x_0)\backslash\Q,\\
+                <\frac{1}{N} & x\in B_\delta(x_0)\cap\Q
+            \end{cases}
+            <\epsilon.
+        $$
+        Hence $f$ is continuous at $x_0$.
+    </Proof>
+</Example>
+
+<Example id="41.3">
+    Define $f:\R^2\to\R$ by
+    $$
+        f(x,y)=
+        \begin{cases}
+            \frac{xy}{x^2+y^2} & (x,y)\neq(0,0)\\
+            0 & (x,y)=(0,0).
+        \end{cases}
+    $$
+    <Proof>
+        $xy,x^2+y^2$ are both continuous on $\R^2$, and $x^2+y^2\neq 0 \ \forall (x,y)\neq(0,0)\implies f$ is continuous at $(x,y) \ \forall (x,y)\neq(0,0)$. At $(0,0)$ note that $\forall k\in\N, f(\frac{1}{k},0)=0, f(\frac{1}{k},\frac{1}{k})=\frac{1}{2}\implies \lim\limits_{k\to\infty}f(\frac{1}{k},0)=0\neq\frac{1}{2}=\lim\limits_{k\to\infty}f(\frac{1}{k},\frac{1}{k})\dots (*)$.
+
+        Since both $((\frac{1}{k},0))_{k\in\N}$ and $((\frac{1}{k},\frac{1}{k}))_{k\in\N}$ <PreviewLink id="23.1.1">converge</PreviewLink> to $(0,0)$, $(*)$ implies that $f$ is discontinuous at $(0,0)$, for otherwise $(f(\frac{1}{k},0))$ and $(f(\frac{1}{k},\frac{1}{k}))$ would converge to the same limit.
+    </Proof>
+</Example>
+
+<Example id="41.4">
+    Define $f:\R^2\to\R$ by
+    $$
+        f(x,y)=
+        \begin{cases}
+            \frac{(y^2-x)^2}{y^4+x^2} & (x,y)\neq(0,0)\\
+            1 & (x,y)=(0,0).
+        \end{cases}
+    $$
+    <Proof>
+        $(y^2-x)^2,y^4+x^2$ are both continuous on $\R^2$, and $y^4+x^2\neq 0 \ \forall (x,y)\neq(0,0)\implies f$ is continuous at $(x,y) \ \forall (x,y)\neq(0,0)$.
+
+        At $(0,0)$, we first note that $\forall v\in\R^2\backslash\{(0,0)\}$, the function
+        $$
+            \begin{aligned}
+                g_v:\R&\to\R\\
+                t&\mapsto f(tv)
+            \end{aligned}
+        $$
+        is continuous at $t=0$. Write $v=(a,b)$. By definition,
+        $$
+            \begin{aligned}
+                g_v(t)&=\frac{(b^2t^2-at)^2}{(bt)^4+(at)^2}\\
+                &=\frac{b^4t^4-2ab^2t^3+a^2t^2}{b^4t^4+a^2t^2}\\
+                &=\frac{b^4t^2-2ab^2t+a^2}{b^4t^2+a^2}.
+            \end{aligned}
+        $$
+        If $a=0$, then $b\neq 0$ since $v\neq(0,0)$, so $g_v(t)=1=g_v(0) \ \forall t\in\R$. If $a\neq 0$, then $\forall t\neq 0$,
+        $$
+            |g_v(t)-g_v(0)|=|g_v(t)-1|=\frac{|2ab^2t|}{b^4t^2+a^2}\leq \frac{2b^2}{|a|}|t|.
+        $$
+        Given $\epsilon>0$, let $\delta\defeq\frac{|a|}{2b^2+1}\epsilon$. Then $\forall t\in(-\delta,\delta)$, if $t=0$ we of course have $|g_v(t)-g_v(0)|=0<\epsilon$. If $t\neq 0$, we have $|g_v(t)-g_v(0)|\leq \frac{2b^2}{2b^2+1}\epsilon<\epsilon$. Hence $g_v$ is continuous at $t=0$.
+
+        Nonetheless, $f$ is discontinuous at $(0,0)$. Indeed, note that
+        $$
+            \lim\limits_{k\to\infty}f(\frac{1}{k},0)=1\neq 0=\lim\limits_{k\to\infty}f(\frac{1}{k^2},\frac{1}{k}).
+        $$
+        Since $((\frac{1}{k},0))_{k\in\N}$ and $((\frac{1}{k^2},\frac{1}{k}))_{k\in\N}$ both <PreviewLink id="23.1.1">converge</PreviewLink> to $(0,0)$, we conclude as in <PreviewLink id="41.3">Example 41.3</PreviewLink> that $f$ is discontinuous at $(0,0)$.
+    </Proof>
+</Example>

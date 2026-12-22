@@ -1,0 +1,177 @@
+import PreviewLink from '../../components/PreviewLink';
+import Problem from '../../components/Problem';
+import Proof from '../../components/Proof';
+
+<Problem id="A10.1">
+    Let $m\in\N\backslash\{1\}$. For this problem, we think of the set of $m\times m$ matrices as $\R^{m^2}$. For example, in the case $m=2$, this means identifying $\left(\begin{array}{cc}a&b\\c&d\end{array}\right)$ with $(a,b,c,d)$.
+    <Problem.Substatement>
+        <Problem.Substatement.Item id="A10.1.1">
+            (5 pts) Define $f:\R^{m^2}\to\R^{m^2}$ by $f(A)=A^TA$, where $A^T$ denotes the transpose of $A$. Prove that $f$ is <PreviewLink id="39.3">continuous</PreviewLink> on $\R^{m^2}$, and that $f^{-1}(\{I\})$ is <PreviewLink id="35.2b">compact</PreviewLink>. Here $I$ denotes the identity matrix.
+            <Proof>
+                Denote the entries of $A\in\R^{m^2}$ by $A=(a_{ij})_{1\leq i,j\leq m}$. Then the $(i,j)$-th entry of $A^TA$ is
+                $$
+                    (A^TA)_{ij}=\sum_{k=1}^ma_{ki}a_{kj}.
+                $$
+                Each entry is a sum of products, and thus a polynomial. Since <PreviewLink id="40.5">polynomials are continuous</PreviewLink>, every entry of $f(A)$ is continuous, and thus $f$ itself is continuous.
+
+                To show $f^{-1}(\{I\})$ is <PreviewLink id="4.1.2">closed</PreviewLink> and <PreviewLink id="15.1.2">bounded</PreviewLink>, note that
+                $$
+                    K\defeq f^{-1}(\{I\})=\{A\in\R^{m^2}\mid A^TA=I\}.
+                $$
+                Let $(A_n)$ be a sequence in $K$ <PreviewLink id="23.1.1">converging</PreviewLink> to $A\in\R^{m^2}$. Then $A_n^TA_n=f(A_n)=I \ \forall n\in\N$. As noted before, $f$ is continuous, so $A_n^TA_n=f(A_n)\to f(A)=A^TA$ as $n\to\infty$. But $A_n^TA_n=I \ \forall n\in\N$, so it must be the case that $A^TA=I$. <PreviewLink id="A4.4">Thus $A\in K$ and $K$ must be closed</PreviewLink>.
+
+                To show that $K$ is bounded, note that each diagonal entry of $A^TA$ is 1, i.e.
+                $$
+                    \sum_{i=1}^ma_{ij}^2=1 \qquad\forall 1\leq j\leq m.
+                $$
+                Summing over $j$ we get
+                $$
+                    \sum_{j=1}^m\sum_{i=1}^ma_{ij}^2=m.
+                $$
+                This is exactly the square of the Euclidean norm of any matrix in $\R^{m^2}$, so $\|A\|=\sqrt m$. Thus $K=f^{-1}(\{I\})$ is bounded as well, and so by the <PreviewLink id="36.4">Heine-Borel theorem</PreviewLink>, it is compact.
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="A10.1.2">
+            (5 pts) Define $g:\R^{m^2}\to\R$ by $g(A)=\det(A)$. Prove that $g$ is continuous on $\R^{m^2}$, but that $g^{-1}(\{1\})$ is non-compact. <em>For continuity, start from the case $m=2$ and use expansion by cofactors together with induction on $m$.</em>
+            <Proof>
+                For $m=2,\det(A)=ad-bc$ which is clearly continuous. Now assume $g$ is continuous on $\R^{m^2}$ for some $m\in\N$. We wish to show $h:\R^{(m+1)^2}\to\R$ where $h(A)=\det A$ is continuous. Then by expansion by cofactors of the determinant, letting $M_{1j}\in\R^{m^2}$ be the matrix after removing the first row and $j$-th column, we get
+                $$
+                    \begin{aligned}
+                        h(A)&=\det(A)\\
+                        &=\sum_{j=1}^{m+1}(-1)^{1+j}a_{1j}\det(M_{1j})\\
+                        &=\sum_{j=1}^{m+1}(-1)^{1+j}a_{1j}g(M_{1j}).
+                    \end{aligned}
+                $$
+                By <PreviewLink id="40.7">continuity of polynomials</PreviewLink> and <PreviewLink id="40.5">linear combinations of continuous functions</PreviewLink>, $h$ is continuous. So we have shown $g$ is continuous on $\R^{m^2}$ for all $m\in\N$ by induction.
+
+                Following a similar argument as in part a), we can show $G\defeq g^{-1}(\{1\})$ is closed. However, consider the matrix $D(t)=\operatorname{diag}(t,1,\dots,1,\frac{1}{t})$. Then its determinant is 1, so $D(t)\in G$, but its Euclidean norm
+                $$
+                    \|D(t)\|=\sqrt{t^2+(m-2)+t^{-2}}
+                $$
+                is unbounded. So $G$ cannot be compact.
+            </Proof>
+        </Problem.Substatement.Item>
+    </Problem.Substatement>
+</Problem>
+
+<Problem id="A10.2">
+    Let $f,g$ be two functions from $A\subseteq\R^m$ to $\R$, both <PreviewLink id="39.3">continuous</PreviewLink> at some $\vec x_0\in A$. Define $h:A\to\R$ by
+    $$
+        h(\vec x)=\min\{f(\vec x),g(\vec x)\}.
+    $$
+    <Problem.Substatement>
+        <Problem.Substatement.Item id="A10.2.1">
+            (6 pts) Prove that $h$ is continuous at $\vec x_0$.
+            <Proof>
+                Let $\epsilon>0$. By definition,
+                $$
+                    \begin{aligned}
+                        &\exists\delta_1>0 \text{ such that } |f(\vec x)-f(\vec x_0)|<\epsilon \ \forall \vec x\in B_{\delta_1}(\vec x_0)\cap A,\\
+                        &\exists\delta_2>0 \text{ such that } |g(\vec x)-g(\vec x_0)|<\epsilon \ \forall \vec x\in B_{\delta_2}(\vec x_0)\cap A.
+                    \end{aligned}
+                $$
+                Let $\delta\defeq\min\{\delta_1,\delta_2\}$. Note that $|\min(a,b)-\min(c,d)|\leq|a-c|+|b-d|$ for any $a,b,c,d\in\R$, which can be verified case by case. Using this inequality,
+                $$
+                    \begin{aligned}
+                        |h(\vec x)-h(\vec x_0)|
+                        &\leq |f(\vec x)-f(\vec x_0)|+|g(\vec x)-g(\vec x_0)|\\
+                        &<\epsilon+\epsilon=2\epsilon
+                    \end{aligned}
+                $$
+                for all $\vec x\in B_\delta(\vec x_0)\cap A$, which concludes the proof.
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="A10.2.2">
+            (4 pts) Define $f:[0,1]\to\R$ by letting $f(1)=1$ and $f(x)=0$ elsewhere. Prove that $f$ is discontinuous at $x=1$, and find, with proof, continuous functions $f_1,f_2,\dots$ on $[0,1]$ such that $f(x)=\inf\{f_n(x)\mid n\in\N\}$ for all $x\in[0,1]$.
+            <Proof>
+                Choose any $\epsilon<1$. Then $|f(1)-f(x)|=1$ for any value $x\in[0,1)$, which is greater than our chosen $\epsilon$, so $f$ is discontinuous at $x=1$.
+
+                Define for each $n\in\N$,
+                $$
+                    f_n(x)\defeq x^n \qquad\forall x\in[0,1].
+                $$
+                <PreviewLink id="40.7">Each $f_n$ is continuous as they are polynomials</PreviewLink>. Moreover, $f_n(1)=1 \ \forall n\in\N$, so at $x=1$, $\inf\{f_n(1)\mid n\in\N\}=1=f(1)$. When $x\in[0,1)$, by <PreviewLink id="22.5">Example 22.5.2</PreviewLink> the greatest lower bound is 0, i.e. $\inf\{f_n(x)\mid n\in\N\}=0=f(x) \ \forall x\in[0,1)$.
+            </Proof>
+        </Problem.Substatement.Item>
+    </Problem.Substatement>
+</Problem>
+
+<Problem id="A10.3">
+    Define $f(\vec x)=(1-\|\vec x\|^2)^{1/2}$ for $\vec x\in\overline{B_1(\vec 0)}\subseteq\R^m$.
+    <Problem.Substatement>
+        <Problem.Substatement.Item id="A10.3.1">
+            (5 pts) Prove that $f$ is <PreviewLink id="39.3">continuous</PreviewLink> on $\overline{B_1(\vec 0)}$.
+            <Proof>
+                To prove the required statement, remember that <PreviewLink id="40.2">norms are continuous on $\R^m$</PreviewLink> and <PreviewLink id="40.5">linear combinations of continuous functions are continuous</PreviewLink>. Moreover, $(1-\|\vec x\|^2)\geq0 \ \forall \vec x\in\overline{B_1(\vec 0)}$, which satisfies the requirements of <PreviewLink id="40.3">Example 40.3</PreviewLink>. By <PreviewLink id="40.6">Proposition 40.6</PreviewLink>, we have that $f$ is continuous on $\overline{B_1(\vec 0)}$.
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="A10.3.2">
+            (5 pts) Define $F(\vec x)=f(\vec x)$ if $\|\vec x\|\leq1$ and $F(\vec x)=0$ if $\|\vec x\|>1$. Prove that $F$ is continuous on $\R^m$.
+            <Proof>
+                By part a), we already know $F$ is continuous when $\|\vec x_0\|<1$. When $\|\vec x_0\|>1$, $F$ is the constant function 0 which is trivially continuous on any such point $\vec x_0$. It remains to show that $F$ is continuous at $\vec x_0$ when $\|\vec x_0\|=1$. In this case, $F(\vec x_0)=0$.
+
+                Consider $|F(\vec x)-F(\vec x_0)|$ for some $\vec x\in\R^m$. If $\|\vec x\|\leq1$, then
+                $$
+                    F(\vec x)=\sqrt{1-\|\vec x\|^2}=\sqrt{(1-\|\vec x\|)(1+\|\vec x\|)}
+                    \leq\sqrt{2(1-\|\vec x\|)}.
+                $$
+                But $1-\|\vec x\|=\|\vec x_0\|-\|\vec x\|\leq\|\vec x_0-\vec x\|$, so
+                $$
+                    |F(\vec x)-F(\vec x_0)|=F(\vec x)\leq\sqrt{2(1-\|\vec x\|)}\leq\sqrt{2\|\vec x_0-\vec x\|}.
+                $$
+                When $\|\vec x\|>1$ then $F(\vec x)=0=F(\vec x_0)$, so the same inequality trivially holds. For any $\epsilon>0$, choosing $\delta\defeq\frac{\epsilon^2}{2}$ so that $\|\vec x_0-\vec x\|<\delta\implies|F(\vec x)-F(\vec x_0)|<\epsilon$ completes the proof.
+            </Proof>
+        </Problem.Substatement.Item>
+    </Problem.Substatement>
+</Problem>
+
+<Problem id="A10.4">
+    (10 pts) Define $f:\R^m\backslash\{\vec 0\}\to\R$ by $f(\vec x)=\frac{1}{\|\vec x\|}$. Prove that $f$ is <PreviewLink id="42.1">uniformly continuous</PreviewLink> on $\R^m\backslash B_r(\vec 0)$ for all $r>0$, but is not uniformly continuous on $\R^m\backslash\{\vec 0\}$.
+    <Proof>
+        Let $r>0$ and let $\epsilon>0,\vec x,\vec y\in\R^m\backslash B_r(\vec 0)$. Note that $\|\vec x\|,\|\vec y\|\geq r\implies\frac{1}{\|\vec x\|\|\vec y\|}\leq\frac{1}{r^2}$.
+        $$
+            \begin{aligned}
+                |f(\vec x)-f(\vec y)|
+                &=\left|\frac{1}{\|\vec x\|}-\frac{1}{\|\vec y\|}\right|\\
+                &=\left|\frac{\|\vec y\|-\|\vec x\|}{\|\vec x\|\|\vec y\|}\right|\\
+                &\triangleleq \frac{\|\vec x-\vec y\|}{\|\vec x\|\|\vec y\|}.
+            \end{aligned}
+        $$
+        Setting $\delta\defeq\epsilon r^2$, we get that if $\|\vec x-\vec y\|<\delta$, then
+        $$
+            \begin{aligned}
+                |f(\vec x)-f(\vec y)|
+                &<\frac{\delta}{\|\vec x\|\|\vec y\|}\\
+                &<\frac{\delta}{r^2}\\
+                &\leq\frac{\epsilon r^2}{r^2}=\epsilon.
+            \end{aligned}
+        $$
+        So $f$ is uniformly continuous on $\R^m\backslash B_r(\vec 0)$.
+
+        If $\vec x,\vec y$ were simply not the zero vector instead, then the value $\frac{1}{\|\vec x\|\|\vec y\|}$ would become unbounded, and we would be unable to find any such $\delta$. Indeed, let $\epsilon=0.5$ and assume $\exists\delta>0$ such that $\|\vec x-\vec y\|<\delta\implies|f(\vec x)-f(\vec y)|<\epsilon$. By the <PreviewLink id="18.1">Archimedean property</PreviewLink> we can choose $n\in\N$ such that $0<\frac{1}{n(n+1)}<\delta$ and set $\vec x=(\frac{1}{n},0,\dots,0)$ and $\vec y=(\frac{1}{n+1},0,\dots,0)$. Then $\vec x,\vec y$ and $\|\vec x-\vec y\|$ satisfy all the aforementioned conditions but $|f(\vec x)-f(\vec y)|=1\geq\epsilon$, reaching a contradiction.
+    </Proof>
+</Problem>
+
+<Problem id="A10.5">
+    (10 points) Let $A=[0,1]\times[0,1]$. Suppose $f:A\to\R$ is <PreviewLink id="39.3">continuous</PreviewLink> on $A$. Define $F:[0,1]\to\R$ by $F(y)=\sup_{x\in[0,1]}f(x,y)$. Prove that $F$ is continuous on $[0,1]$.
+    <Proof>
+        In the proof of <PreviewLink id="A9.2">A9P2</PreviewLink>, we showed that the cross product of two compact sets is compact. By the <PreviewLink id="36.4">Heine-Borel theorem</PreviewLink>, closed intervals are compact, so $A$ is compact as well. Since $f$ is continuous on $A$, by <PreviewLink id="42.4">Proposition 42.4</PreviewLink>, $f$ is actually <PreviewLink id="42.1">uniformly continuous</PreviewLink> on $A$. Hence, fixing $\epsilon>0$, there exists $\delta>0$ such that
+        $$
+            \|(x,y)-(x',y')\|<\delta\implies|f(x,y)-f(x',y')|<\epsilon
+            \qquad\forall (x,y),(x',y')\in A.
+        $$
+        Let $y_0\in[0,1]$. We will show that $F$ is continuous at $y_0$, which was chosen arbitrarily. Assuming $|y-y_0|<\delta \ \forall y\in[0,1]$, we get:
+        $$
+            \begin{aligned}
+                &\|(x,y)-(x,y_0)\|=|y-y_0|<\delta &&\forall x,y\in[0,1]\\
+                \implies\ &|f(x,y)-f(x,y_0)|<\epsilon &&\forall x,y\in[0,1]\\
+                \implies\ &-\epsilon<f(x,y)-f(x,y_0)<\epsilon &&\forall x,y\in[0,1]\\
+                \implies\ &f(x,y_0)-\epsilon<f(x,y)<f(x,y_0)+\epsilon &&\forall x,y\in[0,1]\\
+                \implies\ &\sup_{x\in[0,1]}f(x,y_0)-\epsilon<\sup_{x\in[0,1]}f(x,y)<\sup_{x\in[0,1]}f(x,y_0)+\epsilon &&\forall y\in[0,1]\\
+                \implies\ &F(y_0)-\epsilon<F(y)<F(y_0)+\epsilon &&\forall y\in[0,1]\\
+                \implies\ &|F(y)-F(y_0)|<\epsilon &&\forall y\in[0,1].
+            \end{aligned}
+        $$
+        Thus we have shown $F$ is continuous at $y_0\in[0,1]$ by the $\epsilon$-$\delta$ definition of continuity.
+    </Proof>
+</Problem>
