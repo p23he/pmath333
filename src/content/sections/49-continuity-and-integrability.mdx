@@ -26,7 +26,8 @@ import Remark from '../../components/Remark';
         $$\mathcal P_i=\left\{\left[a_i+\frac{k-1}{N_i}(b_i-a_i),a_i+\frac{k}{N_i}(b_i-a_i)\right]\mid k=1,\dots,N_i\right\}$$
         and
         $$\mathcal P=\{I_1\times\dots\times I_n\mid I_1\in\mathcal P_1,\dots,I_n\in\mathcal P_n\}.$$
-        Then each $P\in\mathcal P$ satisfies $\diam P<\delta$ (for every $P\in\mathcal P$, by definition of $\mathcal P$ there exist $I_1\in\mathcal P_1,\dots,I_n\in\mathcal P_n$ such that $P=I_1\times\dots\times I_n. Thus for every $\vec x,\vec x'\in P$ and $i\in\{1,\dots,n\}$,
+        Then each $P\in\mathcal P$ satisfies $\diam P<\delta$ (for every $P\in\mathcal P$, by definition of $\mathcal P$ there exist $I_1\in\mathcal P_1,\dots,I_n\in\mathcal P_n$ such that $P=I_1\times\dots\times I_n$.
+        Thus for every $\vec x,\vec x'\in P$ and $i\in\{1,\dots,n\}$,
         $$\color{orange}{|x_i-x_i'|\leq\diam I_i\leq\frac{b_i-a_i}{N_i}<\frac{\delta}{\sqrt n}},$$
         so
         $$\color{orange}{\|\vec x-\vec x'\|^2=\sum_{i=1}^n|x_i-x_i'|^2<n\cdot\frac{\delta^2}{n}=\delta^2},$$
