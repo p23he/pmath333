@@ -104,13 +104,22 @@ Some basic inequalities:
                 $$
                 \begin{aligned}
                     \|\vec x\|&=\|\vec x-\vec y+\vec y\|\\
-                    &\leq \|\vec x-\vec y\|+\|\vec y\|\\
-                    \implies \|\vec x\|-\|\vec y\|&\leq \|\vec x-\vec y\|.
+                    &\triangleleq \|\vec x-\vec y\|+\|\vec y\|\\
+                    \implies \|\vec x\|-\|\vec y\|&\triangleleq \|\vec x-\vec y\|.
                 \end{aligned}
                 $$
-                Similarly, we have $\|\vec y\|-\|\vec x\|\leq \|\vec y-\vec x\|=\|\vec x-\vec y\|$. Combining the two inequalities yields $|\|\vec x\|-\|\vec y\||\leq \|\vec x-\vec y\|$.
+                Similarly, we have $\|\vec y\|-\|\vec x\|\triangleleq \|\vec y-\vec x\|=\|\vec x-\vec y\|$. Combining the two inequalities yields $|\|\vec x\|-\|\vec y\||\leq \|\vec x-\vec y\|$.
     </Proof>
 </Proposition>
+
+<Remark id="2.7-notation" title="Notation" numbered={false}>
+    In what follows, we will use $\triangleleq$ and $\trianglegeq$ to indicate that the <PreviewLink id="2.7">Triangle Inequality</PreviewLink> has been invoked:
+    $$
+        \|\vec x+\vec y\|\triangleleq\|\vec x\|+\|\vec y\|,
+        \qquad
+        \|\vec x\|\trianglegeq\|\vec x+\vec y\|-\|\vec y\|.
+    $$
+</Remark>
 
 <Definition id="2.8" label="Norms">
     A function $\rho:\R^n\to[0,\infty)$ is called a norm if

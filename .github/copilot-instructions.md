@@ -9,6 +9,8 @@
 - Use `<PreviewLink id="...">` for every internal result reference. Do not use hard-coded internal `href` values or label-based lookup.
 - For each referenced result, the first reference in the result group must be a preview link. Treat the statement and its proof as one group, so the first occurrence may be in either the statement or the proof.
 - Keep proof content inside the result's `<Proof>` component.
+- When migrating content from the source notes, do your best not to paraphrase. Preserve the original wording and structure, making only the syntax and rendering adaptations needed for MDX and React.
+- When invoking the Triangle Inequality in displayed mathematics, use `\triangleleq` or `\trianglegeq` rather than writing a raw annotated relation.
 
 ## Validation
 

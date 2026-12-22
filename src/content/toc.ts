@@ -32,6 +32,10 @@ import SectionTwentySix from './sections/26-monotone-sequences.mdx'
 import SectionTwentySeven from './sections/27-cauchy-sequences-in-rd.mdx'
 import A5 from './sections/A5.mdx';
 import SectionTwentyEight from './sections/28-nested-sequences-of-closed-sets.mdx';
+import SectionTwentyNine from './sections/29-bolzano-weierstrass-i.mdx';
+import SectionThirty from './sections/30-bolzano-weierstrass-ii.mdx';
+import SectionThirtyOne from './sections/31-applications-of-bolzano-weierstrass.mdx';
+import A6 from './sections/A6.mdx';
 
 
 export interface SectionMetadata {
@@ -240,5 +244,29 @@ export const sections: SectionMetadata[] = [
     title: '28. Nested Sequences of Closed Sets in Euclidean Space',
     sectionNumber: '28',
     component: SectionTwentyEight,
+  },
+  {
+    slug: '29-bolzano-weierstrass-i',
+    title: '29. The Bolzano-Weierstrass Theorem (I)',
+    sectionNumber: '29',
+    component: SectionTwentyNine,
+  },
+  {
+    slug: '30-bolzano-weierstrass-ii',
+    title: '30. The Bolzano-Weierstrass Theorem (II)',
+    sectionNumber: '30',
+    component: SectionThirty,
+  },
+  {
+    slug: '31-applications-of-bolzano-weierstrass',
+    title: '31. Applications of the Bolzano-Weierstrass Theorem',
+    sectionNumber: '31',
+    component: SectionThirtyOne,
+  },
+  {
+    slug: 'A6',
+    title: 'Assignment 6',
+    sectionNumber: 'A6',
+    component: A6,
   },
 ];

@@ -1,0 +1,158 @@
+import PreviewLink from '../../components/PreviewLink';
+import Problem from '../../components/Problem';
+import Proof from '../../components/Proof';
+
+<Problem id="A6.1">
+    Let $C$ be a non-empty, <PreviewLink id="4.1.2">closed</PreviewLink> subset of $\R^d$. Suppose $\vec x\notin C$.
+    <Problem.Substatement>
+        <Problem.Substatement.Item id="A6.1.1">
+            (10 points) Prove that there exists $\vec a\in C$ such that $\dist(\vec x,C)=\|\vec x-\vec a\|$. (Hint: from lecture, the proof for <PreviewLink id="31.1">Proposition 31.1</PreviewLink> is pretty general and can be used. However in this case the set $C$, not being bounded, is not good enough. We hope that the function used here will help you).
+            <Proof>
+                Denote $J=\{\|\vec x-\vec a\|\mid\vec a\in C\}$. By definition, $\dist(\vec x,C)=\inf J$ and exists by <PreviewLink id="A4.3">Assignment 4 Problem 3</PreviewLink>. By <PreviewLink id="22.6">Proposition 22.6</PreviewLink>, for every $n\in\N$, there exists $t_n$ such that
+                $$
+                    \dist(\vec x,C)\leq t_n<\dist(\vec x,C)+\frac1n.
+                $$
+                By definition of $J$, there exists $\vec a_n\in C$ such that $\|\vec x-\vec a_n\|=t_n$. Hence we get
+                $$
+                    t_n=\|\vec x-\vec a_n\|
+                    \geq\|\vec a_n\|-\|\vec x\|
+                    \implies
+                    \|\vec a_n\|\leq t_n+\|\vec x\|
+                    <\dist(\vec x,C)+\frac1n+\|\vec x\|\qquad\forall n\in\N.
+                $$
+                Thus the sequence $(\vec a_n)$ is <PreviewLink id="15.1.2">bounded from above</PreviewLink> by $\dist(\vec x,C)+\|\vec x\|+1$, and by the <PreviewLink id="30.1">Bolzano-Weierstrass theorem</PreviewLink>, $(\vec a_n)$ has a subsequence $(\vec a_{f(k)})$ converging to some $\vec a$. Since $\vec a$ is the limit of a sequence in $C$ and $C$ is closed, $\vec a\in\overline C=C$.
+
+                By <PreviewLink id="24.4">Proposition 24.4</PreviewLink>, $\vec x-\vec a_{f(k)}\to\vec x-\vec a$ as $k\to\infty$. By <PreviewLink id="A5.1.2">Assignment 5 Problem 1.2</PreviewLink>, $\|\vec x-\vec a_{f(k)}\|\to\|\vec x-\vec a\|$ as $k\to\infty$. By the <PreviewLink id="25.5">squeeze theorem</PreviewLink>, since $\dist(\vec x,C),\dist(\vec x,C)+\frac1n\to\dist(\vec x,C)$ as $n\to\infty$, we have $t_n=\|\vec x-\vec a_n\|\to\dist(\vec x,C)$ as $n\to\infty$ as well. So by <PreviewLink id="29.2">Lemma 29.2</PreviewLink>, the subsequence $(\|\vec x-\vec a_{f(k)}\|)$ converges to $\dist(\vec x,C)$. By the <PreviewLink id="23.4">uniqueness of limits</PreviewLink>, $\|\vec x-\vec a\|=\dist(\vec x,C)$.
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="A6.1.2">
+            (5 points) Assume in addition that $C$ is <PreviewLink id="13.1">convex</PreviewLink>. Prove that there is at most one $\vec a\in C$ such that $\|\vec x-\vec a\|=\dist(\vec x,C)$.
+            <Proof>
+                Let $\vec a,\vec a'\in C$ such that $\|\vec x-\vec a\|=\|\vec x-\vec a'\|=\dist(\vec x,C)$, which is possible by part a). By convexity $\frac{\vec a+\vec a'}2\in C$. Thus we have
+                $$
+                    \left\|\vec x-\frac{\vec a+\vec a'}2\right\|\geq\dist(\vec x,C)
+                $$
+                by definition. On the other hand, we have
+                $$
+                    \begin{aligned}
+                    \left\|\vec x-\frac{\vec a+\vec a'}2\right\|
+                    &=\frac12\|\vec x-\vec a+\vec x-\vec a'\|\\
+                    &\triangleleq\frac12(\|\vec x-\vec a\|+\|\vec x-\vec a'\|)\\
+                    &=\frac12(\dist(\vec x,C)+\dist(\vec x,C))\\
+                    &=\dist(\vec x,C).
+                    \end{aligned}
+                $$
+                Hence we conclude that $\left\|\vec x-\frac{\vec a+\vec a'}2\right\|=\dist(\vec x,C)$. This implies that the above inequality, given by the triangle inequality, is an equality as well, so we have
+                $$
+                    \|\vec x-\vec a+\vec x-\vec a'\|=\|\vec x-\vec a\|+\|\vec x-\vec a'\|.
+                $$
+                Equality for the triangle inequality is achieved when equality is achieved for the Cauchy-Schwarz inequality. This satisfies the hypothesis of <PreviewLink id="A1.3">Assignment 1 Problem 3</PreviewLink>, thus there exists $\alpha\in\R$ such that
+                $$
+                    \vec x-\vec a=\alpha(\vec x-\vec a').
+                $$
+                Note that $\|\vec x-\vec a\|=0$ implies that $\vec x=\vec a$, but $\vec a\in C$ and $\vec x\notin C$, thus $\|\vec x-\vec a\|,\|\vec x-\vec a'\|>0$. From this we deduce that $\alpha=1$ and so $\vec x-\vec a=\vec x-\vec a'$, which implies $\vec a=\vec a'$.
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="A6.1.3">
+            (5 points) Find, with proof, a non-convex $C\subseteq\R^2$ and some $\vec x\notin C$ so that there exist distinct elements $\vec a,\vec a'\in C$ with $\dist(\vec x,C)=\|\vec x-\vec a\|=\|\vec x-\vec a'\|$ ($C$ could be as simple as a finite set of points).
+            <Proof>
+                Let $C=\{\vec0,\vec1\}$ and $\vec x=(\frac12,\frac12)$. Then because $\{\vec0\}$ and $\{\vec1\}$ are closed (<PreviewLink id="8.1">Example 8.1</PreviewLink>), and $C=\{\vec0\}\cup\{\vec1\}$, we have that $C$ is closed (<PreviewLink id="5.2">Corollary 5.2</PreviewLink>). Let $t=\frac12$. Then
+                $$
+                    \frac12\vec0+\frac12\vec1=\vec x\notin C,
+                $$
+                so $C$ is non-convex.
+
+                Now we have $\|\vec x-\vec0\|=\|\vec x\|$ and
+                $$
+                    \|\vec x-\vec1\|=\|(-\tfrac12,-\tfrac12)\|=\|\vec x\|.
+                $$
+                Also,
+                $$
+                    \dist(\vec x,C)=\inf\{\|\vec x-\vec a\|\mid\vec a\in C\}
+                    =\inf\{\|\vec x-\vec0\|,\|\vec x-\vec1\|\}
+                    =\|\vec x\|.
+                $$
+                Since $\vec0\neq\vec1$, we are done.
+            </Proof>
+        </Problem.Substatement.Item>
+    </Problem.Substatement>
+</Problem>
+
+<Problem id="A6.2">
+    (10 points) Let $(\vec x_n)$ be a <PreviewLink id="23.5.1">bounded</PreviewLink> sequence in $\R^d$. Suppose there exists some $\vec x\in\R^d$ such that every <strong><em>convergent</em></strong> <PreviewLink id="29.1">subsequence</PreviewLink> of $(\vec x_n)$ has limit $\vec x$. Prove that $(\vec x_n)$ converges to $\vec x$. <em>(Suppose $(\vec x_n)$ does not converge to $\vec x$. To get a contradiction, first find a subsequence that stays at least some $\epsilon$ away from $\vec x$.)</em>
+    <Proof>
+        Suppose towards a contradiction that $(\vec x_n)$ does not converge to $\vec x$. By definition, since $(\vec x_n)$ does not converge to $\vec x$, there exists $\epsilon>0$ such that $\|\vec x_n-\vec x\|\geq\epsilon$ for <PreviewLink id="29.3.1">infinitely many</PreviewLink> $n$. Define such a set as
+        $$
+            I=\{n\in\N\mid\|\vec x_n-\vec x\|\geq\epsilon\},
+        $$
+        which is infinite in size, and define $f:\N\to\N$ so that $f(k)$ is the $k$-th smallest element in $I$. So by construction, for every $k\in\N$, $\|\vec x_{f(k)}-\vec x\|\geq\epsilon$, where $f$ is strictly increasing. Thus, we can create a sequence $(\vec x_{f(k)})_{k\in\N}$ that is a subsequence of $(\vec x_n)$ that also does not converge to $\vec x$.
+
+        By the <PreviewLink id="30.1">Bolzano-Weierstrass theorem</PreviewLink>, since $(\vec x_{f(k)})$ must also be bounded, there exists a subsequence $(\vec x_{(f\circ g)(k)})$ of $(\vec x_{f(k)})$ that converges. Since $\|\vec x_{f(k)}-\vec x\|\geq\epsilon$ for all $k\in\N$, it must be the case that $\|\vec x_{(f\circ g)(k)}-\vec x\|\geq\epsilon$ for all $k\in\N$, no matter the choice of $g$. Thus $(\vec x_{(f\circ g)(k)})$ does not converge to $\vec x$ as well. However, $(\vec x_{(f\circ g)(k)})$ is a subsequence of $(\vec x_n)$. Since it converges, it must converge to $\vec x$ by assumption, which is a contradiction.
+    </Proof>
+</Problem>
+
+<Problem id="A6.3">
+    (6 points) Let $(\vec x_n)$ be a sequence in $\R^d$. Given $\vec y\in\R^d$, prove that $(\vec x_n)$ has a <PreviewLink id="29.1">subsequence</PreviewLink> <PreviewLink id="23.1.1">converging</PreviewLink> to $\vec y$ if and only if for all $\epsilon>0$, the open ball $B_\epsilon(\vec y)$ contains $\vec x_n$ for <PreviewLink id="29.3.1">infinitely many</PreviewLink> $n$.
+    <Proof>
+        $(\Rightarrow)$: Let $\epsilon>0$ and assume $(\vec x_n)$ has a subsequence $(\vec x_{f(k)})$ that converges to $\vec y$. By definition, there exists $K\in\N$ such that $\|\vec x_{f(k)}-\vec y\|<\epsilon$ for all $k\geq K$. It is clear to see, since there are an infinite number of $k$'s greater than $K$, that there are an infinite number of elements in $B_\epsilon(\vec y)$.
+
+        More precisely, let $N\in\N$. Since $f$ is strictly <PreviewLink id="26.1.1">increasing</PreviewLink>, it is possible to find a $K'$ such that $f(K')\geq N$. Then let $k=\max\{K,K'\}$ and $n=f(k)$, which means both $\|\vec x_{n=f(k)}-\vec y\|<\epsilon$ (as $k\geq K$) and $n=f(k)\geq f(K')\geq N$ are satisfied (as $f$ is strictly increasing). Thus by definition, $\|\vec x_n-\vec y\|<\epsilon$ for infinitely many $n$.
+
+        $(\Leftarrow)$: Assume for any given $\epsilon>0$ that $\vec x_n\in B_\epsilon(\vec y)$ for infinitely many $n$. We will mirror the proof of <PreviewLink id="29.4">subsequence extraction</PreviewLink>. We first use our assumption for $\epsilon_1=1$. By our assumption, there exists $f(1)\in\N$ such that $\vec x_{f(1)}\in B_1(\vec y)$.
+
+        Now assume we have defined $f(k)\in\N$ such that $\vec x_{f(k)}\in B_{1/k}(\vec y)$. Then for $\epsilon_{k+1}=\frac1{k+1}$, by our original assumption, $\vec x_n\in B_{\epsilon_{k+1}}(\vec y)$ for infinitely many $n$. More precisely, we are able to choose $f(k+1)\geq f(k)+1$ such that $\vec x_{f(k+1)}\in B_{\epsilon_{k+1}}(\vec y)$. So we have inductively created a function $f:\N\to\N$ such that
+        <ol type="i">
+            <li id="A6.3.1">$f(k+1)>f(k)$ for all $k\in\N$ and</li>
+            <li id="A6.3.2">$\vec x_{f(k)}\in B_{1/k}(\vec y)$ for all $k\in\N$.</li>
+        </ol>
+        By (i), $(\vec x_{f(k)})_{k\in\N}$ is a proper subsequence. Mirroring <PreviewLink id="25.3">Example 25.3</PreviewLink>, we can use (ii) to show convergence. Let $\epsilon>0$. By the <PreviewLink id="17.1">Archimedean property</PreviewLink>, there exists $K\in\N$ such that $\frac1K<\epsilon$. Thus
+        $$
+            \|\vec x_{f(k)}-\vec y\|\leq\frac1k\leq\frac1K<\epsilon\qquad\forall k\geq K,
+        $$
+        and so we have shown $\vec x_{f(k)}\to\vec y$ as $k\to\infty$.
+    </Proof>
+</Problem>
+
+<Problem id="A6.4">
+    (14 points) <em>(An alternative proof of the one-dimensional case of the <PreviewLink id="30.1">Bolzano-Weierstrass theorem</PreviewLink>.)</em> Let $(a_n)$ be a <PreviewLink id="23.5.1">bounded sequence</PreviewLink> in $\R$. Recall from <PreviewLink id="27.2">Lemma 27.2</PreviewLink> that
+    $$
+        b_m=\inf\{a_n\mid n\geq m\}
+    $$
+    exists for all $m\in\N$ and that $(b_m)$ is <PreviewLink id="26.1.1">increasing</PreviewLink> and <PreviewLink id="23.5.1">bounded from above</PreviewLink>. Denote $y$ the limit of $(b_m)$.
+    <Problem.Substatement>
+        <Problem.Substatement.Item id="A6.4.1">
+            Prove that for all $\epsilon>0$, there exists $N\in\N$ such that $a_n>y-\epsilon$ for all $n\geq N$.
+            <Proof>
+                Let $\epsilon>0$. Note that $a_n\geq b_m$ for all $n\geq m$. By definition of $y$, there exists $N\in\N$ such that
+                $$
+                    |y-b_m|<\epsilon\qquad\forall m\geq N.
+                $$
+                Therefore
+                $$
+                    y-\epsilon<b_m<a_n\qquad\forall n\geq m\geq N,
+                $$
+                and hence $a_n>y-\epsilon$ for all $n\geq N$.
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="A6.4.2">
+            Prove that for all $\epsilon>0$ and $N\in\N$, there exists $n\geq N$ such that $a_n<y+\epsilon$.
+            <Proof>
+                Let $\epsilon>0$ and $N\in\N$. Consider $b_N=\inf\{a_n\mid n\geq N\}$. By <PreviewLink id="22.6">Proposition 22.6</PreviewLink>, there exists $x\in\{a_n\mid n\geq N\}$ such that $x<b_N+\epsilon$. So there exists $n\geq N$ such that $a_n<b_N+\epsilon$. Since $(b_m)$ is increasing and bounded from above, by <PreviewLink id="26.4">Proposition 26.4</PreviewLink>, we have $b_N\leq y$. Thus we can conclude
+                $$
+                    a_n<b_N+\epsilon\leq y+\epsilon.
+                $$
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="A6.4.3">
+            Prove that there exists a <PreviewLink id="29.1">subsequence</PreviewLink> of $(a_n)$ <PreviewLink id="23.1.1">converging</PreviewLink> to $y$. <em>(In particular, $(a_n)$ has a convergent subsequence!)</em>
+            <Proof>
+                By part a), there exists $N\in\N$ such that $y-\epsilon<a_n$ for all $n\geq N$. For each $n\geq N$, by part b), there exists $n'\geq n$ such that $a_{n'}<y+\epsilon$. Define $f:\N\to\N$ so that for each of these particular $n'\geq n$, $f(k)=n'$. So by construction, because $n'\geq N\geq1$ and $f(k+1)\geq f(k)+1>f(k)$, $f$ is increasing. Furthermore,
+                $$
+                    y-\epsilon<a_{f(k)}<y+\epsilon
+                    \implies |a_{f(k)}-y|<\epsilon.
+                $$
+                Therefore we have constructed a subsequence $(a_{f(k)})_{k\in\N}$ of $(a_n)_{n\in\N}$ such that it converges to $y$.
+            </Proof>
+        </Problem.Substatement.Item>
+    </Problem.Substatement>
+</Problem>

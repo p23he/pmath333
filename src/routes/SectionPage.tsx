@@ -32,7 +32,7 @@ export default function SectionPage() {
       </header>
 
       <section className="section-content">
-        <StatementNumberingProvider sectionNumber={section.sectionNumber}>
+        <StatementNumberingProvider key={section.slug} sectionNumber={section.sectionNumber}>
           <SectionContent />
         </StatementNumberingProvider>
       </section>

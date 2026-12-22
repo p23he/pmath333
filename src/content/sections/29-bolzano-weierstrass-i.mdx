@@ -1,0 +1,74 @@
+import Definition from '../../components/Definition';
+import Lemma from '../../components/Lemma';
+import PreviewLink from '../../components/PreviewLink';
+import Remark from '../../components/Remark';
+import Theorem from '../../components/Theorem';
+import Proof from '../../components/Proof';
+
+<Definition id="29.1" label="subsequence" title="Subsequences">
+    Let $(\vec x_n)_{n\in\N}$ be a sequence in $\R^d$. A subsequence of $(\vec x_n)$ is a sequence of the form $(\vec x_{f(k)})_{k\in\N}$ where $f:\N\to\N$ is strictly <PreviewLink id="26.1.1">increasing</PreviewLink> (that is, $f(k+1)>f(k)$ for all $k\in\N$).
+</Definition>
+
+<Lemma id="29.2">
+    Suppose $(\vec x_n)_{n\in\N}$ is a <PreviewLink id="23.1.1">convergent</PreviewLink> sequence in $\R^d$. Then every <PreviewLink id="29.1">subsequence</PreviewLink> of $(\vec x_n)_{n\in\N}$ converges to $\lim\limits_{n\to\infty}\vec x_n=:\vec x$.
+    <Proof>
+        Let $(\vec x_{f(k)})_{k\in\N}$ be a subsequence of $(\vec x_n)$, where $f:\N\to\N$ is strictly increasing. Then since $f(1)\geq1$ and $f(k+1)\geq f(k)+1$ for all $k\in\N$, by induction on $k$ we can prove that $f(k)\geq k$ for all $k\in\N$. Given $\epsilon>0$, since $\vec x_n\to\vec x$ as $n\to\infty$, there exists $N\in\N$ such that $\|\vec x-\vec x_n\|<\epsilon$ for all $n\geq N$. Thus, for all $k\geq N$, since $f(k)\geq k\geq N$, we get that $\|\vec x-\vec x_{f(k)}\|<\epsilon$. Thus $\vec x_{f(k)}\to\vec x$ as $k\to\infty$.
+    </Proof>
+</Lemma>
+
+<Remark id="29.3-terminology" title="Terminology" numbered={false}>
+    Given a sequence $(\vec x_n)_{n\in\N}$ in $\R^d$,
+    <Remark.Substatement>
+        <Remark.Substatement.Item id="29.3.1" title="Infinitely Many">
+            We say that $\vec x_n$ has a certain property for <strong>infinitely many</strong> $n\in\N$ if for every $N\in\N$, there exists $n\geq N$ such that the property holds for $\vec x_n$. For example, negating "$\vec x_n\to\vec x$ as $n\to\infty$" gives an $\epsilon>0$ such that for every $N\in\N$, there exists $n\geq N$ with $\|\vec x_n-\vec x\|\geq\epsilon$, and we can say $\|\vec x_n-\vec x\|\geq\epsilon$ for infinitely many $n$.
+        </Remark.Substatement.Item>
+        <Remark.Substatement.Item id="29.3.2" title="Eventually">
+            We say that <strong>eventually</strong> $\vec x_n$ has a certain property if there exists $N\in\N$ such that the property holds for $\vec x_n$ for all $n\geq N$. For example, if $\vec x_n\to\vec x$ as $n\to\infty$, then for every $\epsilon>0$, eventually $\|\vec x_n-\vec x\|<\epsilon$.
+        </Remark.Substatement.Item>
+    </Remark.Substatement>
+</Remark>
+
+<Remark id="29.3">
+    Let $E=E_1\cup\dots\cup E_k$. Suppose $\vec x_n\in E$ for <PreviewLink id="29.3.1">infinitely many</PreviewLink> $n$. Then there exists $j\in\{1,\dots,k\}$ such that $\vec x_n\in E_j$ for infinitely many $n$.
+    <Proof>
+        Indeed, if not then for every $j\in\{1,\dots,k\}$, there exists $N_j\in\N$ such that $\vec x_n\notin E_j$ for all $n\geq N_j$. Hence $\vec x_n\notin E$, contradicting the assumption.
+    </Proof>
+</Remark>
+
+<Lemma id="29.4" title="Subsequence Extraction">
+    Suppose $(E_m)_{m\in\N}$ is a sequence of subsets of $\R^d$, and $(\vec x_n)_{n\in\N}$ is a sequence in $\R^d$ such that for every $m\in\N$, $\vec x_n\in E_m$ for <PreviewLink id="29.3.1">infinitely many</PreviewLink> $n$. Then there exists a <PreviewLink id="29.1">subsequence</PreviewLink> $(\vec x_{f(k)})_{k\in\N}$ of $(\vec x_n)$ such that $\vec x_{f(k)}\in E_k$ for all $k\in\N$.
+    <Proof>
+        By the assumption with $m=1$, there exists $f(1)\in\N$ such that $\vec x_{f(1)}\in E_1$. Suppose we have defined $f(k)\in\N$ such that $\vec x_{f(k)}\in E_k$. By the assumption with $m=k+1$, there exists $f(k+1)\geq f(k)+1$ such that $\vec x_{f(k+1)}\in E_{k+1}$. Inductively, we get $f:\N\to\N$ such that
+        <ol type="i">
+            <li id="29.4.1">$f(k+1)>f(k)$ for all $k\in\N$;</li>
+            <li id="29.4.2">$\vec x_{f(k)}\in E_k$ for all $k\in\N$.</li>
+        </ol>
+        By (i), $f$ is strictly increasing, so $(\vec x_{f(k)})_{k\in\N}$ is a subsequence of $(\vec x_n)$. By (ii) it has the desired property.
+    </Proof>
+</Lemma>
+
+<Theorem id="29.5" title="Bolzano-Weierstrass, d=1 case">
+    Every <PreviewLink id="23.5.1">bounded sequence</PreviewLink> in $\R$ has a <PreviewLink id="23.1.1">convergent</PreviewLink> <PreviewLink id="29.1">subsequence</PreviewLink>.
+    <Proof>
+        Let $(x_n)_{n\in\N}$ be a bounded sequence in $\R$. By definition of boundedness, there exists $R>0$ such that $x_n\in[-R,R]=:I_0$ for all $n\in\N$. <PreviewLink id="29.3">Remark 29.3</PreviewLink> implies that at least one of $[-R,0],[0,R]$ contains $x_n$ for <PreviewLink id="29.3.1">infinitely many</PreviewLink> $n$. Denote it by $I_1=[a_1,b_1]$. Note that $b_1-a_1=R$.
+
+        Suppose we have constructed $I_k=[a_k,b_k]$ for some $k\geq1$ such that $x_n\in I_k$ for infinitely many $n\in\N$ and $b_k-a_k=2^{1-k}R$. Then at least one of $\left[a_k,\frac{a_k+b_k}{2}\right],\left[\frac{a_k+b_k}{2},b_k\right]$ contains $x_n$ for infinitely many $n\in\N$. Denote it by $I_{k+1}=[a_{k+1},b_{k+1}]$. Note that $I_{k+1}\subseteq I_k$ and
+        $$
+            b_{k+1}-a_{k+1}=\frac12(b_k-a_k)=2^{1-(k+1)}R.
+        $$
+
+        Inductively, we obtain a sequence $(I_k=[a_k,b_k])_{k\in\N}$ of <PreviewLink id="4.1.2">closed</PreviewLink> intervals such that for every $k\in\N$ the following hold:
+        <ol type="i">
+            <li id="29.5.1">$I_{k+1}\subseteq I_k$;</li>
+            <li id="29.5.2">$b_k-a_k=2^{1-k}R$, and hence $|x-y|\leq2^{1-k}R$ for all $x,y\in I_k$;</li>
+            <li id="29.5.3">$x_n\in I_k$ for infinitely many $n\in\N$.</li>
+        </ol>
+        By (iii) and <PreviewLink id="29.4">Lemma 29.4</PreviewLink>, there exists a subsequence $(x_{f(k)})$ of $(x_n)$ such that $x_{f(k)}\in I_k$ for all $k\in\N$.
+
+        We now prove that $(x_{f(k)})_{k\in\N}$ is a <PreviewLink id="23.5.2">Cauchy</PreviewLink> sequence. For every $\epsilon>0$, with $N$ to be determined later, we note that if $k,\ell\geq N$ then $x_{f(k)}\in I_k\subseteq I_N$ and $x_{f(\ell)}\in I_\ell\subseteq I_N$, so by (ii),
+        $$
+            |x_{f(k)}-x_{f(\ell)}|\leq2^{1-N}R=\frac{2R}{2^N}.
+        $$
+        By <PreviewLink id="22.5">Example 22.5</PreviewLink>, we can choose $N\in\N$ such that $\frac1{2^N}<\frac{\epsilon}{2R}$. The above argument then shows that $|x_{f(k)}-x_{f(\ell)}|<\epsilon$ for all $k,\ell\geq N$. Hence $(x_{f(k)})_{k\in\N}$ is a Cauchy sequence and <PreviewLink id="27.4">thus converges</PreviewLink>.
+    </Proof>
+</Theorem>

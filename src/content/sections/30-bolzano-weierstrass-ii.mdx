@@ -1,0 +1,75 @@
+import PreviewLink from '../../components/PreviewLink';
+import Proposition from '../../components/Proposition';
+import Proof from '../../components/Proof';
+import Remark from '../../components/Remark';
+import Theorem from '../../components/Theorem';
+
+<Theorem id="30.1" label="Bolzano-Weierstrass Theorem">
+    Every <PreviewLink id="23.5.1">bounded sequence</PreviewLink> in $\R^d$ has a <PreviewLink id="23.1.1">convergent</PreviewLink> <PreviewLink id="29.1">subsequence</PreviewLink>.
+    <Proof>
+        Let $(\vec x_n)_{n\in\N}$ be a bounded sequence in $\R^d$. Then there exists $R>0$ such that $\|\vec x_n\|\leq R$ for all $n\in\N$, which implies
+        $$
+            |x_{ni}|\leq\|\vec x_n\|\leq R\qquad \forall i\in\{1,\dots,d\},\ n\in\N. \tag{*}
+        $$
+        In particular, $(x_{n1})_{n\in\N}$ is a bounded sequence in $\R$. By the <PreviewLink id="29.5">1-d case of the theorem</PreviewLink>, $(x_{n1})_{n\in\N}$ has a convergent subsequence $(x_{f_1(k),1})_{k\in\N}$.
+
+        Now, instead of repeating the same argument with $(x_{n2})_{n\in\N}$, we consider $(x_{f_1(k),2})_{k\in\N}$. By (*), it is bounded, so again by the 1-d case of the theorem, $(x_{f_1(k),2})$ has a convergent subsequence $(x_{f_1(f_2(k)),2})$.
+
+        Note that $(x_{f_1(k),1})$ converges since it is a subsequence of a convergent sequence $(x_{f_1(k),1})$ (<PreviewLink id="29.2">Lemma 29.2</PreviewLink>). Also, $f_1\circ f_2:\N\to\N$ is strictly increasing since both $f_1,f_2$ are, so $(\vec x_{f_1(f_2(k)),2})$ is again a subsequence of $(\vec x_n)$.
+
+        Suppose for some $j\geq2$ we have found a subsequence $(\vec x_{g(k)})$ of $(\vec x_n)$ such that $(x_{g(k),1}),\dots,(x_{g(k),j})$ converge. By (*), $(x_{g(k),j+1})$ is a bounded sequence in $\R$, and hence has a convergent subsequence $(x_{g(f(k)),j+1})_{k\in\N}$. For every $i\in\{1,\dots,j\}$, since $(x_{g(f(k)),i})_{k\in\N}$ is a subsequence of $(x_{g(k),i})_{n\in\N}$, and the latter converges, we see by <PreviewLink id="29.2">Lemma 29.2</PreviewLink> that $(x_{g(f(k)),i})$ converges. Thus the subsequence $(\vec x_{(g\circ f)(k)})$ of $(\vec x_n)$ has the property that $(x_{(g\circ f)(k),i})_{k\in\N}$ converges for every $i\in\{1,\dots,j+1\}$.
+
+        Continuing this way, we arrive at a subsequence $(\vec x_{h(k)})$ of $(\vec x_n)$ such that $(x_{h(k),1}),\dots,(x_{h(k),d})$ all converge. Therefore $(\vec x_{h(k)})$ converges since all its component sequences converge.
+    </Proof>
+</Theorem>
+
+<Remark id="30.2">
+    Alternatively, we can again use a successive bisection argument to prove the general case. As a preparation we note that
+    $$
+        \diam([a_1,b_1]\times\dots\times[a_d,b_d])
+        =\sqrt{\sum_{i=1}^d(b_i-a_i)^2}. \tag{**}
+    $$
+    <Proof>
+        $(\vec x_n)$ is <PreviewLink id="23.5.1">bounded</PreviewLink>, so as in the above proof, there exists $R>0$ such that $|x_{ni}|\leq R$ for all $n\in\N$ and $i\in\{1,\dots,d\}$. Hence
+        $$
+            \vec x_n\in[-R,R]\times\dots\times[-R,R]=:I_0\qquad\forall n\in\N.
+        $$
+        Bisect each side of the "cube" $I_0$ to get $2^d$ congruent "subcubes". Then at least one of these contains $\vec x_n$ for <PreviewLink id="29.3.1">infinitely many</PreviewLink> $n$. Pick one such subcube and denote it by $I_1$. Note that $\diam I_1=\frac12\diam I_0$ by (**).
+
+        Suppose we have constructed a cube $I_k$ such that $\vec x_n\in I_k$ for infinitely many $n$, and that $\diam I_k=2^{-k}\diam I_0$. Bisect each side of $I_k$. Then at least one of the $2^d$ resulting subcubes contains $\vec x_n$ for infinitely many $n$. Pick one such subcube and call it $I_{k+1}$. Then by (**),
+        $$
+            \diam I_{k+1}=\frac12\diam I_k=2^{-(k+1)}\diam I_0.
+        $$
+        Also, $I_{k+1}\subseteq I_k$. Inductively, we get cubes $I_1,I_2,\dots$ such that for every $k\in\N$ there hold
+        <ol type="i">
+            <li id="30.2.1">$I_{k+1}\subseteq I_k$;</li>
+            <li id="30.2.2">$\diam I_k=2^{-k}\diam I_0$;</li>
+            <li id="30.2.3">$\vec x_n\in I_k$ for infinitely many $n$.</li>
+        </ol>
+        By (iii) and the <PreviewLink id="29.4">subsequence extraction lemma</PreviewLink>, there exists a subsequence $(\vec x_{f(k)})$ of $(\vec x_n)$ such that $\vec x_{f(k)}\in I_k$ for all $k\in\N$. Using (i) and (ii), we can argue as in the proof of the 1-d case to show that $(\vec x_{f(k)})$ is a <PreviewLink id="23.5.2">Cauchy</PreviewLink> sequence in $\R^d$, and <PreviewLink id="27.4">hence converges</PreviewLink>.
+    </Proof>
+</Remark>
+
+<Proposition id="30.3">
+    Let $(F_n)_{n\in\N}$ be a <PreviewLink id="28.1.1">nested sequence</PreviewLink> (i.e., $F_{n+1}\subseteq F_n$ for all $n$) of non-empty <PreviewLink id="4.1.2">closed</PreviewLink> subsets of $\R^d$ with $F_1$ <PreviewLink id="23.5.1">bounded</PreviewLink>. Then $\bigcap_{n=1}^\infty F_n\neq\emptyset$ (compare this with <PreviewLink id="28.4">Proposition 28.4</PreviewLink>).
+    <Proof>
+        Since $F_1$ is bounded, there exists $R>0$ such that $F_1\subseteq\overline{B_R(0)}$. The assumption that $(F_n)$ is nested implies $F_n\subseteq F_1$ for all $n$, and hence $F_n\subseteq\overline{B_R(0)}$ for all $n\in\N$. Next, for every $n\in\N$, pick any $\vec x_n\in F_n$, which is possible since $F_n\neq\emptyset$. Then $\|\vec x_n\|\leq R$ for all $n\in\N$. By the <PreviewLink id="30.1">Bolzano-Weierstrass theorem</PreviewLink>, $(\vec x_n)$ has a subsequence $(\vec x_{f(k)})$ converging to some $\vec x\in\R^d$.
+
+        We next prove that $\vec x\in\bigcap_{n=1}^\infty F_n$. Given $n\in\N$, note that for all $k\geq n$ we have $f(k)\geq k\geq n$, so
+        $$
+            \vec x_{f(k)}\in F_{f(k)}\subseteq F_n.
+        $$
+        Thus $(\vec x_{f(k)})_{k\geq n}$ is a sequence in $F_n$, so its limit, $\vec x$, lies in $\overline F_n=F_n$ (<PreviewLink id="7.1.2">because $F_n$ is closed</PreviewLink>).
+    </Proof>
+</Proposition>
+
+<Remark id="30.4" numbered={false} title="Examples">
+    <ol>
+        <li id="30.4.1">
+            The closedness assumption is necessary. For example, let $F_n=(0,\frac1n)$. Then $(F_n)$ is a nested sequence of non-empty subsets of $\R$. Each $F_n$ is bounded, but none of them are closed ($0\in\overline F_n$ but $0\notin F_n$). Note that $\bigcap_{n=1}^\infty F_n=\emptyset$.
+        </li>
+        <li id="30.4.2">
+            The boundedness assumption is necessary. For example, let $F_n=[n,\infty)$. Then $(F_n)$ is a nested sequence of non-empty closed sets in $\R$, but each $F_n$ is unbounded. Note that $\bigcap_{n=1}^\infty[n,\infty)=\emptyset$.
+        </li>
+    </ol>
+</Remark>

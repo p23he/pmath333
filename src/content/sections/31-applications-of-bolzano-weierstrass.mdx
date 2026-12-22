@@ -1,0 +1,83 @@
+import PreviewLink from '../../components/PreviewLink';
+import Proposition from '../../components/Proposition';
+import Proof from '../../components/Proof';
+import Remark from '../../components/Remark';
+
+<Proposition id="31.1">
+    Let $\rho$ be a <PreviewLink id="2.8">norm</PreviewLink> on $\R^d$. Then there exists $\alpha>0$ such that $\rho(\vec x)\geq\alpha\|\vec x\|$ for all $\vec x\in\R^d$ (compare with <PreviewLink id="A5.1.1">Assignment 5 Problem 1.1</PreviewLink>).
+    <Proof>
+        It suffices to prove that there exists $\alpha>0$ such that
+        $$
+            \rho(\vec x)\geq\alpha\qquad\forall\vec x\in\partial B_1(\vec0). \tag{*}
+        $$
+        Indeed, then for every $\vec x\in\R^d$, if $\vec x=\vec0$ we have $\rho(\vec x)=0=\alpha\|\vec x\|$, and if $\vec x\neq\vec0$ then
+        $$
+            \rho(\vec x)=\|\vec x\|\rho\left(\frac{\vec x}{\|\vec x\|}\right)\geq\alpha\|\vec x\|
+        $$
+        by (*).
+
+        Let $J=\{\rho(\vec x)\mid\vec x\in\partial B_1(\vec0)\}$. To prove (*) it is enough to prove that there exists $\vec x_0\in\partial B_1(\vec0)$ such that
+        $$
+            \rho(\vec x_0)=\inf J. \tag{**}
+        $$
+        The <PreviewLink id="22.6">infimum</PreviewLink> exists since $J\neq\emptyset$ and is <PreviewLink id="15.1.1">bounded below</PreviewLink> by $0$. Indeed, since $\vec x_0\neq\vec0$, we get from (**) that $\inf J>0$, which implies (*) with $\alpha=\inf J$.
+
+        We now prove (**). For every $n\in\N$, <PreviewLink id="22.6">there exists $t_n\in J$ such that $\inf J\leq t_n<\inf J+\frac1n$</PreviewLink>. By definition of $J$, there exists $\vec x_n\in\partial B_1(\vec0)$ such that $t_n=\rho(\vec x_n)$. Since $\|\vec x_n\|=1$ for all $n$, $(\vec x_n)$ is <PreviewLink id="23.5.1">bounded</PreviewLink>, so by the <PreviewLink id="30.1">Bolzano-Weierstrass theorem</PreviewLink>, it has a subsequence $(\vec x_{f(k)})$ converging to some $\vec x_0$. Consequently, by <PreviewLink id="A5.1.2">Assignment 5 Problem 1.2</PreviewLink> (a norm of the limit is the limit of the norm),
+        <ol type="i">
+            <li id="31.1.1">$\|\vec x_{f(k)}\|\to\|\vec x_0\|$ as $k\to\infty$;</li>
+            <li id="31.1.2">$\rho(\vec x_{f(k)})\to\rho(\vec x_0)$ as $k\to\infty$.</li>
+        </ol>
+        Since $\|\vec x_{f(k)}\|=1$ for all $k$, we have from (i) that $\|\vec x_0\|=1$, which implies $\vec x_0\in\partial B_1(\vec0)$. We next prove that $\rho(\vec x_0)=\inf J$. Recalling that $\inf J\leq\rho(\vec x_n)<\inf J+\frac1n$, we get by the <PreviewLink id="25.5">squeeze theorem</PreviewLink> that $\rho(\vec x_n)\to\inf J$ as $n\to\infty$, and hence the subsequence $(\rho(\vec x_{f(k)}))$ converges to $\inf J$ as well (<PreviewLink id="29.2">Lemma 29.2</PreviewLink>). Combining this with (ii) gives $\rho(\vec x_0)=\inf J$, and we have proved (**).
+    </Proof>
+</Proposition>
+
+<Remark id="31.2">
+    Combining <PreviewLink id="31.1">Proposition 31.1</PreviewLink> with <PreviewLink id="A5.1">Assignment 5 Problem 1</PreviewLink>, given any <PreviewLink id="2.8">norm</PreviewLink> $\rho$ there exist $C,\alpha>0$ such that
+    $$
+        \alpha\|\vec x\|\leq\rho(\vec x)\leq C\|\vec x\|\qquad\forall\vec x\in\R^d.
+    $$
+    This gives the following inclusions for every $\vec x_0\in\R^d$:
+    $$
+        B_{\frac rC}(\vec x_0)
+        \subseteq\{\vec x\in\R^d\mid\rho(\vec x-\vec x_0)<r\}
+        \subseteq B_{\frac r\alpha}(\vec x_0).
+    $$
+    It can be shown with these that using $\rho$ instead of $\|\cdot\|$ to define balls results in the same notion of openness.
+</Remark>
+
+<Proposition id="31.3">
+    Let $A\subseteq\R^d$ be non-empty, <PreviewLink id="4.1.2">closed</PreviewLink>, and <PreviewLink id="23.5.1">bounded</PreviewLink>. Then there exist $\vec x_0,\vec y_0\in A$ such that $\|\vec x_0-\vec y_0\|=\diam A$.
+    <Proof>
+        Let $J=\{\|\vec x-\vec y\|\mid\vec x,\vec y\in A\}$, so that $\sup J=\diam A$. Then for every $n\in\N$, there exists $t_n$ such that
+        $$
+            \diam A-\frac1n<t_n\leq\diam A.
+        $$
+        Since $\diam A-\frac1n\to\diam A$ as $n\to\infty$, by the <PreviewLink id="25.5">squeeze theorem</PreviewLink>, $t_n\to\diam A$ as $n\to\infty$.
+
+        Next, for every $n\in\N$, there exist $\vec x_n,\vec y_n\in A$ such that $t_n=\|\vec x_n-\vec y_n\|$. Since $A$ is bounded, there exists $R>0$ such that $A\subseteq\overline{B_R(0)}$. In particular, $\|\vec x_n\|,\|\vec y_n\|\leq R$ for all $n\in\N$, so by the <PreviewLink id="30.1">Bolzano-Weierstrass theorem</PreviewLink>, $(\vec x_n)$ has a <PreviewLink id="23.1.1">convergent</PreviewLink> <PreviewLink id="29.1">subsequence</PreviewLink> $(\vec x_{f(k)})$.
+
+        Since $\|\vec y_{f(k)}\|\leq R$ for all $k\in\N$, by the Bolzano-Weierstrass theorem again, $(\vec y_{f(k)})$ has a subsequence $(\vec y_{(f\circ g)(k)})$ that converges.
+
+        Then $(\vec x_{(f\circ g)(k)})$ still converges, as it is a subsequence of the convergent subsequence $(\vec x_{f(k)})$. Below, we write $h=f\circ g$, which is still strictly <PreviewLink id="26.1.1">increasing</PreviewLink>, and let
+        $$
+            \vec x_0=\lim_{k\to\infty}\vec x_{h(k)},\qquad
+            \vec y_0=\lim_{k\to\infty}\vec y_{h(k)}.
+        $$
+
+        Since $\vec x_0,\vec y_0$ are limits of sequences in $A$ and $A$ is closed, we have $\vec x_0,\vec y_0\in\overline A=A$. We next prove that $\|\vec x_0-\vec y_0\|=\diam A$. Noting that $\vec x_{h(k)}-\vec y_{h(k)}\to\vec x_0-\vec y_0$, by <PreviewLink id="A5.1.2">Assignment 5 Problem 1.2</PreviewLink> we have
+        $$
+            \|\vec x_{h(k)}-\vec y_{h(k)}\|\to\|\vec x_0-\vec y_0\|. \tag{*}
+        $$
+        On the other hand, $(\|\vec x_{h(k)}-\vec y_{h(k)}\|)$ is a subsequence of $(\|\vec x_n-\vec y_n\|)=(t_n)$, which converges to $\diam A$, so by <PreviewLink id="29.2">Lemma 29.2</PreviewLink>,
+        $$
+            \|\vec x_{h(k)}-\vec y_{h(k)}\|\to\diam A. \tag{**}
+        $$
+        By (*), (**), $\|\vec x_0-\vec y_0\|=\diam A$.
+    </Proof>
+</Proposition>
+
+<Remark id="31.4" numbered={false} title="Example">
+    The closedness assumption is necessary. For example, let $A=(0,1)\times(0,1)$. It was shown in <PreviewLink id="A3.2.2">Assignment 3 Problem 2.2</PreviewLink> that $\diam A=\sqrt2$. However, for all $\vec x,\vec y\in A$, we have $0<x_i,y_i<1$ for $i=1,2$, which implies $|x_i-y_i|<1$ for $i=1,2$, and hence $\|\vec x-\vec y\|<\sqrt2$. Thus the diameter of $A$ is not realized by any pair of points in $A$.
+
+    Note that $A$ is not closed since $\vec0\in\overline A$ but $\vec0\notin A$.
+</Remark>

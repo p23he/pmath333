@@ -59,14 +59,14 @@ import Remark from '../../components/Remark';
         $$
         In particular, $E_N\subseteq B_{\frac{\epsilon}{2}}(\vec a)$, so for all $n,m\geq N$, since $\vec x_n,\vec x_m\in E_N$, we have $\|\vec x_n-\vec a\|,\|\vec x_m-\vec a\|<\frac{\epsilon}{2}$. Therefore, by the <PreviewLink id="2.7">Triangle Inequality</PreviewLink>,
         $$
-            \|\vec x_n-\vec x_m\|\leq\|\vec x_n-\vec a\|+\|\vec a-\vec x_m\|<\frac{\epsilon}{2}+\frac{\epsilon}{2}=\epsilon\qquad \forall n,m\geq N.
+            \|\vec x_n-\vec x_m\|\triangleleq\|\vec x_n-\vec a\|+\|\vec a-\vec x_m\|<\frac{\epsilon}{2}+\frac{\epsilon}{2}=\epsilon\qquad \forall n,m\geq N.
         $$
         Hence $(\vec x_n)_{n\in\N}$ is a Cauchy sequence.
     </Proof>
 </Proposition>
 
 <Proposition id="28.4">
-    Let $(F_n)_{n\in\N}$ be a <PreviewLink id="28.1.1">nested sequence</PreviewLink> of non-empty, <PreviewLink id="7.1.2">closed</PreviewLink> subsets of $\R^d$, and assume that $(F_n)_{n\in\N}$ has <PreviewLink id="28.1.2">diameters going to zero</PreviewLink>. Then $\bigcap_{n=1}^\infty F_n$ consists of exactly one (i.e., at most and at least one) element.
+    Let $(F_n)_{n\in\N}$ be a <PreviewLink id="28.1.1">nested sequence</PreviewLink> of non-empty, <PreviewLink id="4.1.2">closed</PreviewLink> subsets of $\R^d$, and assume that $(F_n)_{n\in\N}$ has <PreviewLink id="28.1.2">diameters going to zero</PreviewLink>. Then $\bigcap_{n=1}^\infty F_n$ consists of exactly one (i.e., at most and at least one) element.
     <Proof>
         (At most one): Suppose $\vec x,\vec x'\in\bigcap_{n=1}^\infty F_n$. By assumption, for every $\epsilon>0$ there exist $N\in\N$ and $\vec a\in\R^d$ such that
         $$
@@ -74,7 +74,7 @@ import Remark from '../../components/Remark';
         $$
         In particular, $F_N\subseteq B_{\frac{\epsilon}{2}}(\vec a)$. Since $\vec x,\vec x'\in F_N$, we have $\|\vec x-\vec a\|,\|\vec x'-\vec a\|<\frac{\epsilon}{2}$, so
         $$
-            \|\vec x-\vec x'\|\leq\|\vec x-\vec a\|+\|\vec a-\vec x'\|<\frac{\epsilon}{2}+\frac{\epsilon}{2}=\epsilon.
+            \|\vec x-\vec x'\|\triangleleq\|\vec x-\vec a\|+\|\vec a-\vec x'\|<\frac{\epsilon}{2}+\frac{\epsilon}{2}=\epsilon.
         $$
         Hence $\|\vec x-\vec x'\|<\epsilon$ for every $\epsilon>0$, which implies $\|\vec x-\vec x'\|\leq 0$ (otherwise let $\epsilon=\|\vec x-\vec x'\|$ to get a contradiction). Since $\|\vec x-\vec x'\|\geq0$, it follows that $\|\vec x-\vec x'\|=0$, and so $\vec x=\vec x'$.
 
@@ -100,7 +100,7 @@ import Remark from '../../components/Remark';
 
         Moreover, for all $n\geq N$ and $\vec x,\vec y\in E_n$, by the <PreviewLink id="2.7">Triangle Inequality</PreviewLink>,
         $$
-            \|\vec x-\vec y\|\leq\|\vec x-\vec b\|+\|\vec b-\vec y\|\leq\frac{\epsilon}{3}+\frac{\epsilon}{3}=\frac{2\epsilon}{3}.
+            \|\vec x-\vec y\|\triangleleq\|\vec x-\vec b\|+\|\vec b-\vec y\|\leq\frac{\epsilon}{3}+\frac{\epsilon}{3}=\frac{2\epsilon}{3}.
         $$
         Hence $\frac{2\epsilon}{3}$ is an upper bound of $\{\|\vec x-\vec y\|\mid \vec x,\vec y\in E_n\}$ for all $n\geq N$, so
         $$

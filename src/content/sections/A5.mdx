@@ -29,7 +29,7 @@ import PreviewLink from '../../components/PreviewLink';
                 $$
                     \exists N\in\N\text{ such that }\|\vec x_n-\vec a\|\lt \frac{\epsilon}{M\sqrt d}\qquad \forall n\geq N.
                 $$
-                By the general triangle inequality for norms, $|\rho(\vec y)-\rho(\vec z)|\leq \rho(\vec y-\vec z)$. Combining this with part (a), we get
+                By the general triangle inequality for norms, $|\rho(\vec y)-\rho(\vec z)|\triangleleq \rho(\vec y-\vec z)$. Combining this with part (a), we get
                 $$
                 \begin{aligned}
                     |\rho(\vec x_n)-\rho(\vec a)|
@@ -285,9 +285,9 @@ import PreviewLink from '../../components/PreviewLink';
                 $$
                     \begin{aligned}
                         \|\vec x_0-\vec y_0\|&=\|\vec x_0-\vec x+\vec x-\vec y_0\|\\
-                        &\leq \|\vec x_0-\vec x\|+\|\vec x-\vec y_0\|\\
+                        &\triangleleq \|\vec x_0-\vec x\|+\|\vec x-\vec y_0\|\\
                         &=\|\vec x_0-\vec x\|+\|\vec x-\vec y+\vec y-\vec y_0\|\\
-                        &\leq \|\vec x_0-\vec x\|+\|\vec x-\vec y\|+\|\vec y-\vec y_0\|\\
+                        &\triangleleq \|\vec x_0-\vec x\|+\|\vec x-\vec y\|+\|\vec y-\vec y_0\|\\
                         &<\delta+\delta+\diam A.
                     \end{aligned}
                 $$
