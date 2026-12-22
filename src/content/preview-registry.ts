@@ -880,7 +880,7 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     slug: '17-completeness-consequences-i',
     id: '17.3',
     title: 'Corollary 17.3',
-    previewText: 'Let $V_k=(-\\frac{1}{k},\\frac{1}{k})$ for $k\\in\\N$. Then $$\\bigcap_{k=1}^{\\infty}V_k=\\{0\\}$$.',
+    previewText: 'Let $V_k=(-\\frac{1}{k},\\frac{1}{k})$ for $k\\in\\N$. Then\n$$\n\\bigcap_{k=1}^{\\infty}V_k=\\{0\\}\n$$\n.',
   },
   '18-completeness-consequences-ii#18.1': {
     slug: '18-completeness-consequences-ii',
@@ -2296,7 +2296,7 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     slug: '48-integrability',
     id: '48.1',
     title: 'Definition 48.1',
-    previewText: 'Let $S$ be a closed $n$-cube with $v(S)>0$ and suppose $f:S\\to\\R$ is a bounded function. Given a partition $\\mathcal P$ of $S$, define\n$$U(f,\\mathcal P)=\\sum_{P\\in\\mathcal P}(\\sup_{\\vec x\\in P}f(\\vec x))v(P)\\quad\\text{and}\\quad L(f,\\mathcal P)=\\sum_{P\\in\\mathcal P}(\\inf_{\\vec x\\in P}f(\\vec x))v(P).$$',
+    previewText: 'Let $S$ be a closed $n$-cube with $v(S)>0$ and suppose $f:S\\to\\R$ is a bounded function. Given a partition $\\mathcal P$ of $S$, define\n$$\nU(f,\\mathcal P)=\\sum_{P\\in\\mathcal P}(\\sup_{\\vec x\\in P}f(\\vec x))v(P)\n\\quad\\text{and}\\quad\nL(f,\\mathcal P)=\\sum_{P\\in\\mathcal P}(\\inf_{\\vec x\\in P}f(\\vec x))v(P).\n$$',
   },
   '48-integrability#48.2': {
     slug: '48-integrability',
@@ -2374,13 +2374,13 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     slug: '49-continuity-and-integrability',
     id: '49.3',
     title: 'Dirichlet Function',
-    previewText: 'Define $f:[0,1]\\to\\R$ by\n$$f(x)=\\begin{cases}1&x\\in\\Q,\\\\0&x\\notin\\Q.\\end{cases}$$\nThen $f$ is not integrable on $[0,1]$.',
+    previewText: 'Define $f:[0,1]\\to\\R$ by\n$$\nf(x)=\\begin{cases}1&x\\in\\Q,\\\\0&x\\notin\\Q.\\end{cases}\n$$\nThen $f$ is not integrable on $[0,1]$.',
   },
   '49-continuity-and-integrability#49.4': {
     slug: '49-continuity-and-integrability',
     id: '49.4',
     title: 'Remark 49.4',
-    previewText: 'In general, for a bounded function $f:[0,1]\\to\\R$ to be integrable, the set of points at which $f$ is discontinuous, $D(f)$, needs to have "measure zero" in the sense that for every $\\epsilon>0$, there exists an at most countable collection $\\{I_i\\}_{i\\in\\N}$ of open intervals such that\n$$D(f)\\subseteq\\bigcup_{i=1}^{\\infty}I_i\\quad\\text{and}\\quad\\sum_{i=1}^{\\infty}v(I_i)=\\sup_{n\\in\\N}\\sum_{i=1}^nv(I_i)<\\epsilon.$$\nA similar criterion holds for bounded functions on other closed $n$-cubes than $[0,1]$.',
+    previewText: 'In general, for a bounded function $f:[0,1]\\to\\R$ to be integrable, the set of points at which $f$ is discontinuous, $D(f)$, needs to have "measure zero" in the sense that for every $\\epsilon>0$, there exists an at most countable collection $\\{I_i\\}_{i\\in\\N}$ of open intervals such that\n$$\nD(f)\\subseteq\\bigcup_{i=1}^{\\infty}I_i\\quad\\text{and}\\quad\\sum_{i=1}^{\\infty}v(I_i)=\\sup_{n\\in\\N}\\sum_{i=1}^nv(I_i)<\\epsilon.\n$$\nA similar criterion holds for bounded functions on other closed $n$-cubes than $[0,1]$.',
   },
   'A1#A1.1': {
     slug: 'A1',
@@ -2404,7 +2404,7 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     slug: 'A1',
     id: 'A1.2.2',
     title: 'Problem A1.2.2',
-    previewText: 'Prove that $$\\|\\vec x\\|\\leq \\|\\vec x\\|_1\\leq \\sqrt n\\|\\vec x\\|.$$',
+    previewText: 'Prove that\n$$\n\\|\\vec x\\|\\leq \\|\\vec x\\|_1\\leq \\sqrt n\\|\\vec x\\|.\n$$',
   },
   'A1#A1.3': {
     slug: 'A1',
