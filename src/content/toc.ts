@@ -36,6 +36,9 @@ import SectionTwentyNine from './sections/29-bolzano-weierstrass-i.mdx';
 import SectionThirty from './sections/30-bolzano-weierstrass-ii.mdx';
 import SectionThirtyOne from './sections/31-applications-of-bolzano-weierstrass.mdx';
 import A6 from './sections/A6.mdx';
+import SectionThirtyTwo from './sections/32-countable-and-uncountable-sets.mdx';
+import SectionThirtyThree from './sections/33-examples-of-countable-and-uncountable-sets-i.mdx';
+import A7 from './sections/A7.mdx';
 
 
 export interface SectionMetadata {
@@ -268,5 +271,23 @@ export const sections: SectionMetadata[] = [
     title: 'Assignment 6',
     sectionNumber: 'A6',
     component: A6,
+  },
+  {
+    slug: '32-countable-and-uncountable-sets',
+    title: '32. Countable and Uncountable Sets',
+    sectionNumber: '32',
+    component: SectionThirtyTwo,
+  },
+  {
+    slug: '33-examples-of-countable-and-uncountable-sets-i',
+    title: '33. Some Examples of Countable and Uncountable Sets (I)',
+    sectionNumber: '33',
+    component: SectionThirtyThree,
+  },
+  {
+    slug: 'A7',
+    title: 'Assignment 7',
+    sectionNumber: 'A7',
+    component: A7,
   },
 ];

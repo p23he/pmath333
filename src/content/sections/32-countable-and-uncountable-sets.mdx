@@ -1,0 +1,127 @@
+import Corollary from '../../components/Corollary';
+import Definition from '../../components/Definition';
+import PreviewLink from '../../components/PreviewLink';
+import Proposition from '../../components/Proposition';
+import Proof from '../../components/Proof';
+import Remark from '../../components/Remark';
+
+<Definition id="32-functions" numbered={false}>
+    Recall that given a function $f:X\to Y$ is
+    <ul>
+        <li id="32-functions.1"><strong>injective</strong> (or one-to-one) if $\forall \vec x_1,\vec x_2\in X$, if $f(\vec x_1)=f(\vec x_2)$ then $\vec x_1=\vec x_2$ (distinct inputs have distinct outputs),</li>
+        <li id="32-functions.2"><strong>surjective</strong> (or onto) if $\forall \vec y\in Y,\exists \vec x\in X$ such that $f(\vec x)=\vec y$ (every possible output has at least one corresponding input),</li>
+        <li id="32-functions.3"><strong>bijective</strong> if it is both injective and surjective (there is a perfect pairing from input to output).</li>
+    </ul>
+</Definition>
+
+<Definition id="32.1">
+    A set $E$ is said to be
+    <ol>
+        <li id="32.1.1">countable if $\exists$ a bijection $f:\N\to E$, or equivalently, $\exists$ a bijection $g:E\to\N$.</li>
+        <li id="32.1.2">at most countable if $E$ is finite or countable.</li>
+        <li id="32.1.3">uncountable if $E$ is neither finite nor countable.</li>
+    </ol>
+</Definition>
+
+<Proposition id="32.2">
+    $[0,1)$ is <PreviewLink id="32.1">uncountable</PreviewLink>.
+    <Proof>
+        Assume towards a contradiction that $[0,1)$ is at most countable. Then $[0,1)$ is countable since it is infinite. By definition of countability, $\exists$ a bijection $f:\N\to[0,1)$. For every $k\in\N$, consider the decimal expansion of $f(k)$. Specifically, as $f(k)\in[0,1)$, by <PreviewLink id="21.1">Proposition 21.1</PreviewLink> there exists a unique sequence $(a_{nk})_{n\in\N}$ in $\{0,\dots,9\}$ such that
+        $$
+            \sum_{i=1}^n\frac{a_{ik}}{10^i}\leq f(k)<\sum_{i=1}^n\frac{a_{ik}}{10^i}+\frac{1}{10^n}
+            \qquad\forall n\in\N.
+        $$
+        In particular,
+        $$
+            \left|\sum_{i=1}^n\frac{a_{ik}}{10^i}-f(k)\right|<\frac{1}{10^n},
+        $$
+        so $\lim\limits_{n\to\infty}\sum_{i=1}^n\frac{a_{ik}}{10^i}=f(k)$. Next define $b:\N\to\{0,\dots,9\}$ by
+        $$
+            b_n\defeq
+            \begin{cases}
+                a_{nn}+1 & \text{if }a_{nn}\in\{0,\dots,5\},\\
+                a_{nn}-1 & \text{if }a_{nn}\in\{6,\dots,9\}.
+            \end{cases}
+        $$
+        Then $\forall k\in\N$, $(b_n)$ differs from $(a_{nk})$ in the $k$-th term. Also, $b_n\in\{1,\dots,8\}$ (repeating 0's or 9's cause ambiguity so we avoid them altogether). We will prove that
+        <ol>
+            <li id="32.2.1">letting $q_n=\sum_{i=1}^n\frac{b_i}{10^i}$, then $(q_n)$ <PreviewLink id="23.1.1">converges</PreviewLink> to some $x\in[0,1)$;</li>
+            <li id="32.2.2">$x\neq f(k)$ for all $k\in\N$.</li>
+        </ol>
+        Since $f:\N\to[0,1)$ is a bijection, (1) and (2) give a contradiction and finish the proof.
+
+        For (1), by the same geometric-tail estimate as in <PreviewLink id="25.6">Example 25.6</PreviewLink>, $(q_n)$ is a <PreviewLink id="23.5.2">Cauchy</PreviewLink> sequence. Indeed, if $n>m$, then
+        $$
+            |q_n-q_m|
+            =\sum_{i=m+1}^n\frac{b_i}{10^i}
+            \leq 8\sum_{i=m+1}^n\frac1{10^i}
+            <\frac1{10^m}.
+        $$
+        Given $\epsilon>0$, choose $N\in\N$ such that $\frac1{10^N}<\epsilon$. Then $|q_n-q_m|<\epsilon$ for all $n>m\geq N$, and the cases $m>n$ and $m=n$ are immediate. Thus $(q_n)$ is Cauchy and converges. Let $x=\lim\limits_{n\to\infty}q_n$. For every $n\in\N$,
+        $$
+            0\leq q_n\leq\sum_{i=1}^n\frac8{10^i}
+            =\frac8{10}\frac{1-(\frac1{10})^{n+1}}{1-\frac1{10}}<\frac89
+        $$
+        and hence
+        $$
+            x\in\overline{\left[0,\frac89\right)}=\left[0,\frac89\right]\subseteq[0,1).
+        $$
+
+        For (2), for every $k\in\N$, since $(a_{nk})_{n\in\N}$ and $(b_n)_{n\in\N}$ are not identical, let $n_0$ be the first index where the sequences differ. Thus $a_{nk}=b_n$ for all $n\leq n_0-1$, $a_{n_0k}\neq b_{n_0}$, and $|a_{n_0k}-b_{n_0}|\geq1$. Also, since $b_n\in\{1,\dots,8\}$, $|a_{nk}-b_n|\leq8$ for all $n$. For every $n>n_0$,
+        $$
+        \begin{aligned}
+            \sum_{i=1}^n\frac{a_{ik}}{10^i}-\sum_{i=1}^n\frac{b_i}{10^i}
+                &=\frac{a_{n_0k}-b_{n_0}}{10^{n_0}}+\sum_{i=n_0+1}^n\frac{a_{ik}-b_i}{10^i},\\
+            \left|\sum_{i=1}^n\frac{a_{ik}}{10^i}-\sum_{i=1}^n\frac{b_i}{10^i}\right|
+                &\trianglegeq\frac{|a_{n_0k}-b_{n_0}|}{10^{n_0}}-\sum_{i=n_0+1}^n\frac{|a_{ik}-b_i|}{10^i}\\
+                &\geq\frac1{10^{n_0}}-\sum_{i=n_0+1}^n\frac8{10^i}\\
+                &>\frac1{10^{n_0}}-\frac1{10^{n_0}}\frac89
+                =\frac1{10^{n_0}}\frac19.
+        \end{aligned}
+        $$
+        Recall that $\sum_{i=1}^n\frac{a_{ik}}{10^i}\to f(k)$ and $\sum_{i=1}^n\frac{b_i}{10^i}\to x$ as $n\to\infty$. We get
+        $$
+            |f(k)-x|
+            =\lim_{n\to\infty}\left|\sum_{i=1}^n\frac{a_{ik}}{10^i}-\sum_{i=1}^n\frac{b_i}{10^i}\right|
+            \geq\frac1{10^{n_0}}\frac19>0,
+        $$
+        which implies $f(k)\neq x$.
+    </Proof>
+</Proposition>
+
+<Remark id="32.3">
+    Note that if $E$ is <PreviewLink id="32.1">countable</PreviewLink> and $F$ is in bijection with $E$, then $F$ is countable as well.
+    <Proof>
+        Indeed, by assumption we have bijections $f:E\to\N$ and $g:F\to E$, so $f\circ g:F\to\N$ is a bijection. Similarly, if $F$ is in bijection with a finite set then $F$ is finite. Hence if $E$ is at most countable and $F$ is in bijection with $E$, then $F$ is at most countable as well.
+    </Proof>
+</Remark>
+
+<Proposition id="32.4">
+    Any subset of an at most <PreviewLink id="32.1">countable</PreviewLink> set is at most countable.
+    <Proof>
+        Let $E\subseteq F$ with $F$ at most countable. If $F$ is finite then $E$ is finite as well and we are done.
+
+        If $F$ is countable, then $\exists$ bijection $h:F\to\N$. Let $A=h(E)$. To see that $E$ is at most countable, it suffices to prove that $A$ is. That means proving that if $A$ is infinite then it is countable. We will take for granted the "well-ordering principle": <em>Every non-empty subset of $\N$ has a least element.</em> Since $A\neq\emptyset$ (the empty set is finite) and $A\subseteq\N$, it has a least element $f(1)$.
+
+        Suppose we have defined $f(1),\dots,f(k)\in A$. Since $A$ is infinite, $A\backslash\{f(1),\dots,f(k)\}\neq\emptyset$, so by the well-ordering principle, $A\backslash\{f(1),\dots,f(k)\}$ has a least element, $f(k+1)$. Inductively, we get $f:\N\to A$ such that
+        <ol type="i">
+            <li id="32.4.1">$f(1)=\min A$;</li>
+            <li id="32.4.2">$f(k+1)\in A\backslash\{f(1),\dots,f(k)\}$;</li>
+            <li id="32.4.3">$f(k+1)=\min(A\backslash\{f(1),\dots,f(k)\})$.</li>
+        </ol>
+        We now prove that $f$ is a bijection, which implies that $A$ is countable. For every $k\in\N$, by (ii) we have $f(k+1)\neq f(k)$. Moreover, since $f(k+1)\in A\backslash\{f(1),\dots,f(k-1)\}$, we have $f(k+1)\geq\min(A\backslash\{f(1),\dots,f(k)\})=f(k)$. So in fact, $f(k+1)>f(k)$ for all $k\in\N$, which implies that $f$ is strictly increasing, and thus injective.
+
+        Next, if $f$ is not surjective, then $\exists$ some $x\in A\backslash f(\N)$. Then $x\in A\backslash\{f(1),\dots,f(k)\}$ for all $k\in\N$, so by (i) and (iii), $x\geq f(k)$ for all $k\in\N$. Since $f(k)\geq k$ because $f$ is strictly increasing and takes values in $\N$, this gives $x\geq k$ for all $k\in\N$, a contradiction. Thus $f$ must be surjective.
+    </Proof>
+</Proposition>
+
+<Corollary id="32.5">
+    Suppose there exists an injection $f:E\to\N$. Then $E$ is at most <PreviewLink id="32.1">countable</PreviewLink>.
+    <Proof>
+        Since $f$ is injective, it is a bijection from $E$ to $f(E)$. By <PreviewLink id="32.4">Proposition 32.4</PreviewLink> and the countability of $\N$, $f(E)$ is at most countable. Thus $E$ is at most countable by <PreviewLink id="32.3">Remark 32.3</PreviewLink>.
+    </Proof>
+</Corollary>
+
+<Remark id="32.6">
+    By <PreviewLink id="32.5">Corollary 32.5</PreviewLink>, to prove that a set $E$ is <PreviewLink id="32.1">countable</PreviewLink>, it suffices to prove that it is infinite and construct an injection from $E$ to $\N$.
+</Remark>

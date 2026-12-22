@@ -1,0 +1,91 @@
+import Corollary from '../../components/Corollary';
+import Example from '../../components/Example';
+import PreviewLink from '../../components/PreviewLink';
+import Proposition from '../../components/Proposition';
+import Proof from '../../components/Proof';
+import Remark from '../../components/Remark';
+
+<Example id="33.1">
+    <Example.Substatement>
+        <Example.Substatement.Item id="33.1.1">
+            $\N$ is <PreviewLink id="32.1">countable</PreviewLink> (define $f:\N\to\N$ by $f(n)=n$).
+        </Example.Substatement.Item>
+        <Example.Substatement.Item id="33.1.2">
+            $\Z$ is countable (let
+            $$
+                f(n)\defeq
+                \begin{cases}
+                    1 & n=0,\\
+                    2n & n>0,\\
+                    -2n+1 & n<0,
+                \end{cases}
+            $$
+            then $f:\Z\to\N$ is a bijection).
+        </Example.Substatement.Item>
+        <Example.Substatement.Item id="33.1.3">
+            $\R$ is <PreviewLink id="32.1">uncountable</PreviewLink> (if $\R$ is at most countable then $[0,1)$ would be at most countable by <PreviewLink id="32.4">Proposition 32.4</PreviewLink>, but this contradicts <PreviewLink id="32.2">Proposition 32.2</PreviewLink>).
+        </Example.Substatement.Item>
+    </Example.Substatement>
+</Example>
+
+<Proposition id="33.2">
+    $\N\times\N$ is <PreviewLink id="32.1">countable</PreviewLink>.
+    <Proof>
+        We will construct an injection $f:\N\times\N\to\N$. Given $(m,n)\in\N\times\N$, it lies on the $(m+n-1)$-th diagonal, and is the $n$-th entry from the bottom. Thus we define
+        $$
+            f(m,n)\defeq\frac{(m+n-2)(m+n-1)}2+n.
+        $$
+        To see that $f$ is injective, suppose $f(m,n)=f(k,\ell)$. We first show that $k+\ell=m+n$. If $m+n>k+\ell$, then
+        $$
+        \begin{aligned}
+            \frac{(m+n-2)(m+n-1)}2-\frac{(k+\ell-2)(k+\ell-1)}2
+                &=\sum_{j=1}^{m+n-2}j-\sum_{j=1}^{k+\ell-2}j\\
+                &=\sum_{j=k+\ell-1}^{m+n-2}j\\
+                &\geq k+\ell-1\geq\ell.
+        \end{aligned}
+        $$
+        However, since $f(m,n)=f(k,\ell)$, the left-hand side equals $\ell-n<\ell$. This is a contradiction. Similarly, $m+n<k+\ell$ leads to a contradiction, so indeed $m+n=k+\ell$. Using this in $f(m,n)=f(k,\ell)$, we get $n=\ell$, so $m=k$ and hence $(m,n)=(k,\ell)$ and $f$ is injective. By <PreviewLink id="32.5">Corollary 32.5</PreviewLink>, $\N\times\N$ is at most countable, and thus countable since it is infinite.
+    </Proof>
+</Proposition>
+
+<Corollary id="33.3">
+    <Corollary.Substatement>
+        <Corollary.Substatement.Item id="33.3.1">
+            Suppose $A_1,A_2$ are <PreviewLink id="32.1">countable</PreviewLink>. Then $A_1\times A_2$ is countable.
+        </Corollary.Substatement.Item>
+        <Corollary.Substatement.Item id="33.3.2">
+            Suppose $E_1,E_2,\dots$ are at most countable. Then $\bigcup_{n=1}^\infty E_n$ is at most countable.
+        </Corollary.Substatement.Item>
+    </Corollary.Substatement>
+    <Proof>
+        <ol>
+            <li>By assumption $\exists$ bijections $f_1:A_1\to\N,f_2:A_2\to\N$. By <PreviewLink id="33.2">Proposition 33.2</PreviewLink>, $\N\times\N$ is countable, so $\exists$ bijection $h:\N\times\N\to\N$. Define $g:A_1\times A_2\to\N$ by $g(x,y)=h(f_1(x),f_2(y))$. Then $g$ is a bijection.</li>
+            <li>For every $n\in\N$, $\exists$ an injection $f_n:E_n\to\N$. For every $x\in\bigcup_{n=1}^\infty E_n$, let $n_x\defeq\min\{n\in\N\mid x\in E_n\}$. Define $f(x)\defeq(n_x,f_{n_x}(x))\in\N\times\N$. We next prove that $f:\bigcup_{n=1}^\infty E_n\to\N\times\N$ is injective. Suppose $f(x)=f(y)$. Then $n_x=n_y\defeq k$ and $f_{n_x}(x)=f_{n_y}(y)$, which implies $f_k(x)=f_k(y)$ and hence $x=y$. Let $h:\N\times\N\to\N$ be as in the proof of (1). Then $h\circ f$ is injective, so $\bigcup_{n=1}^\infty E_n$ is at most countable.</li>
+        </ol>
+    </Proof>
+</Corollary>
+
+<Example id="33.4">
+    <Example.Substatement>
+        <Example.Substatement.Item id="33.4.1">
+            $\Q$ is <PreviewLink id="32.1">countable</PreviewLink>.
+            <Proof>
+                For every $x\in\Q$, write $x=\frac pq$ in lowest terms with $p\in\Z,q\in\N$. Let $f(x)\defeq(p,q)$. Then $f:\Q\to\Z\times\N$ is injective. By the previous examples $\Z$ and $\N$ are countable, and by <PreviewLink id="33.3">Corollary 33.3</PreviewLink>, $\Z\times\N$ is countable. Hence $\Q$ is at most countable, and thus countable since it is infinite.
+            </Proof>
+        </Example.Substatement.Item>
+        <Example.Substatement.Item id="33.4.2">
+            $\Q^d$ is countable.
+            <Proof>(1) + <PreviewLink id="33.3">Corollary 33.3</PreviewLink> + induction.</Proof>
+        </Example.Substatement.Item>
+        <Example.Substatement.Item id="33.4.3">
+            $\R\backslash\Q$ is uncountable.
+            <Proof>
+                If not, then $\R\backslash\Q$ is countable since it is infinite. But then by <PreviewLink id="33.3">Corollary 33.3</PreviewLink> with $E_1=\Q$, $E_2=\R\backslash\Q$, and $E_n=\emptyset$ for all $n\geq3$, $\R$ is at most countable, which is a contradiction.
+            </Proof>
+        </Example.Substatement.Item>
+    </Example.Substatement>
+</Example>
+
+<Remark id="33.5">
+    If it really bothers you, the definition of finite sets is this: $E$ is finite if either $E=\emptyset$ or $\exists n\in\N$ such that $E$ is in bijection with $\{1,\dots,n\}$.
+</Remark>
