@@ -79,7 +79,7 @@ import Proof from '../../components/Proof';
                 $$
                     \begin{aligned}
                         \|\vec y_k-\vec y_\ell\|
-                        &\leq\color{orange}{\|\vec y_k-f_k(\vec x)\|}+\|f_k(\vec x)-f_\ell(\vec x)\|+\color{ForestGreen}{\|f_\ell(\vec x)-\vec y_\ell\|}\\
+                        &\triangleleq\color{orange}{\|\vec y_k-f_k(\vec x)\|}+\|f_k(\vec x)-f_\ell(\vec x)\|+\color{ForestGreen}{\|f_\ell(\vec x)-\vec y_\ell\|}\\
                         &\leq\color{orange}{\|\vec y_k-f_k(\vec x)\|}+\color{cyan}{\|f_k(\vec x)-f(\vec x)\|}+\color{cyan}{\|f(\vec x)-f_\ell(\vec x)\|}+\color{ForestGreen}{\|f_\ell(\vec x)-\vec y_\ell\|}\\
                         &<\color{orange}{\frac{\epsilon}{3}}+\color{cyan}{\frac{\epsilon}{6}}+\color{cyan}{\frac{\epsilon}{6}}+\color{ForestGreen}{\frac{\epsilon}{3}}=\epsilon.
                     \end{aligned}
