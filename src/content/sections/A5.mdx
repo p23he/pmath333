@@ -233,7 +233,7 @@ import PreviewLink from '../../components/PreviewLink';
                 $$
                     \begin{aligned}
                         \|\vec x-\vec a\|&=\|\vec x-\vec a_N+\vec a_N-\vec a\|\\
-                        &\leq \|\vec x-\vec a_N\|+\|\vec a_N-\vec a\|\\
+                        &\triangleleq \|\vec x-\vec a_N\|+\|\vec a_N-\vec a\|\\
                         &<\epsilon+\dist(\vec x,C)+\epsilon\\
                         &=2\epsilon+\dist(\vec x,C).
                     \end{aligned}
@@ -261,7 +261,7 @@ import PreviewLink from '../../components/PreviewLink';
                 $$
                 so the set is non-empty. Because $A\subseteq\overline{B_R(0)}$, every element of $A$ has norm at most $R$, and therefore for any $\vec x,\vec y\in A$,
                 $$
-                    \|\vec x-\vec y\|\leq \|\vec x\|+\|\vec y\|\leq 2R.
+                    \|\vec x-\vec y\|\triangleleq \|\vec x\|+\|\vec y\|\leq 2R.
                 $$
                 Thus the set is bounded above by $2R$, and the supremum exists by the completeness of $\R$.
             </Proof>

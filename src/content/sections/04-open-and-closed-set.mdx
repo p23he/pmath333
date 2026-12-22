@@ -43,7 +43,7 @@ For $\vec x_0\in\R^n. r>0$, define
                 $$
                 \begin{aligned}
                     \|\vec y-\vec a\|&=\|\vec x-\vec a-(\vec x-\vec y)\|\\
-                    &\geq \|\vec x-\vec a\|-\|\vec x-\vec y\|\\
+                    &\trianglegeq \|\vec x-\vec a\|-\|\vec x-\vec y\|\\
                     &\geq \|\vec x-\vec a\|-\delta\\
                     &=0.
                 \end{aligned}
@@ -57,7 +57,7 @@ For $\vec x_0\in\R^n. r>0$, define
             <Proof>
                 - Given $\vec x\in B_r(\vec x_0)$, choose $\delta\defeq r-\|\vec x-\vec x_0\|>0$. If $\vec y\in B_\delta(\vec x)$ then
                 $$
-                    \|\vec y-\vec x_0\|\leq \|\vec y-\vec x\|+\|\vec x-\vec x_0\|\lt\delta +\|\vec x-\vec x_0\|=r.
+                    \|\vec y-\vec x_0\|\triangleleq \|\vec y-\vec x\|+\|\vec x-\vec x_0\|\lt\delta +\|\vec x-\vec x_0\|=r.
                 $$
                 which implies $B_\delta(\vec x)\subseteq B_r(\vec x_0)$. Hence $B_r(\vec x_0)$ is open.
                 - $E=\R^n\backslash B_r(\vec x_0)=\{\vec x\in \R^n\ | \ \|\vec x-\vec x_0\|\geq r\}$. To prove that $E$ is not open, it

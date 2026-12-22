@@ -31,7 +31,7 @@ import PreviewLink from '../../components/PreviewLink';
                 t\vec x+(1-t)\vec y-\vec x_0
                     &=t(\vec x-\vec x_0)+(1-t)(\vec y-\vec x_0)\\
                 \implies\|t\vec x+(1-t)\vec y-\vec x_0\|
-                    &\leq\|t(\vec x-\vec x_0)\|+\|(1-t)(\vec y-\vec x_0)\|\\
+                    &\triangleleq\|t(\vec x-\vec x_0)\|+\|(1-t)(\vec y-\vec x_0)\|\\
                     &=t\|\vec x-\vec x_0\|+(1-t)\|\vec y-\vec x_0\|<r\\
                 \implies&t\vec x+(1-t)\vec y\in B_r(\vec x_0).
                 \end{aligned}
@@ -107,7 +107,7 @@ import PreviewLink from '../../components/PreviewLink';
         $$
         \begin{aligned}
         \vec z-\vec c&=t(\vec x-\vec a)+(1-t)(\vec y-\vec b),\\
-        \|\vec z-\vec c\|&\leq\|t(\vec x-\vec a)\|+\|(1-t)(\vec y-\vec b)\|\\
+        \|\vec z-\vec c\|&\triangleleq\|t(\vec x-\vec a)\|+\|(1-t)(\vec y-\vec b)\|\\
         &=t\|\vec x-\vec a\|+(1-t)\|\vec y-\vec b\|<\delta.
         \end{aligned}
         $$

@@ -20,16 +20,16 @@ import Problem from '../../components/Problem';
         $$
             \begin{aligned}
                 \rho(\vec x)&=\rho(\vec x - \vec y+\vec y)\\
-                &\leq \rho(\vec x-\vec y)+\rho(\vec y) \ \text{Prop 3 of a norm}\\
-                \implies \rho(\vec x)-\rho(\vec y)&\leq \rho(\vec x-\vec y)
+                &\triangleleq \rho(\vec x-\vec y)+\rho(\vec y) \ \text{Prop 3 of a norm}\\
+                \implies \rho(\vec x)-\rho(\vec y)&\triangleleq \rho(\vec x-\vec y)
             \end{aligned}
         $$
             Similarly, 
         $$
             \begin{aligned}
                 \rho(\vec y)&=\rho(\vec y - \vec x+\vec x)\\
-                &\leq \rho(\vec y-\vec x)+\rho(\vec x) \ \text{Prop 3 of a norm}\\
-                \implies \rho(\vec y)-\rho(\vec x)&\leq \rho(\vec y-\vec x)\\
+                &\triangleleq \rho(\vec y-\vec x)+\rho(\vec x) \ \text{Prop 3 of a norm}\\
+                \implies \rho(\vec y)-\rho(\vec x)&\triangleleq \rho(\vec y-\vec x)\\
                 &\leq \rho(\vec x-\vec y)\ \text{Prop 2 of a norm}
             \end{aligned}
         $$
@@ -111,7 +111,7 @@ import Problem from '../../components/Problem';
                 Note that since $|x_i|\leq \underset{1\leq i\leq n}\max|x_i|$ and $|y_i|\leq \underset{1\leq i\leq n}\max|y_i|$, 
                 so 
                 $$
-                |x_i+y_i|\leq |x_i|+|y_i|\leq \underset{1\leq i\leq n}\max|x_i| + \underset{1\leq i\leq n}\max|y_i|\\\implies \underset{1\leq i\leq n}\max|x_i+y_i|\leq \underset{1\leq i\leq n}\max|x_i| + \underset{1\leq i\leq n}\max|y_i|
+                |x_i+y_i|\triangleleq |x_i|+|y_i|\leq \underset{1\leq i\leq n}\max|x_i| + \underset{1\leq i\leq n}\max|y_i|\\\implies \underset{1\leq i\leq n}\max|x_i+y_i|\leq \underset{1\leq i\leq n}\max|x_i| + \underset{1\leq i\leq n}\max|y_i|
                 $$
                 $$
                 \begin{aligned}
