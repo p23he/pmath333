@@ -3,7 +3,7 @@ import Proof from '../../components/Proof';
 import PreviewLink from '../../components/PreviewLink';
 
 <Problem id="A4.1">
-    (8 points) Let $A,B\subseteq\R$ be non-empty and <PreviewLink label="Lower bound">bounded from below</PreviewLink>. Define
+    (8 points) Let $A,B\subseteq\R$ be non-empty and <PreviewLink id="22.1">bounded from below</PreviewLink>. Define
     $A+B=\{a+b\mid a\in A,\ b\in B\}$. Prove that $A+B$ is non-empty and bounded from below, and that
     <PreviewLink id id="22.2">$\inf$</PreviewLink>$(A+B)=\inf A+\inf B$.
     <Proof>
@@ -45,7 +45,7 @@ import PreviewLink from '../../components/PreviewLink';
 
 <Problem id="A4.2">
     (6 points) Let $E$ be a non-empty subset of $\R$. Suppose $a$ is an <PreviewLink id="15.1.1">upper bound</PreviewLink> and there is a
-    <PreviewLink id="sequence">sequence</PreviewLink> in $E$ <PreviewLink reference="converge">converging</PreviewLink> to $a$.
+    <PreviewLink id="sequence">sequence</PreviewLink> in $E$ <PreviewLink id="23.1.1">converging</PreviewLink> to $a$.
     Prove that $a=\sup E$.
     <Proof>
         Since $E$ is bounded above by $a$, the <PreviewLink id="16.1">completeness axiom</PreviewLink> implies that <PreviewLink id="15.2">$\sup E$</PreviewLink> exists.
@@ -72,13 +72,13 @@ import PreviewLink from '../../components/PreviewLink';
 </Problem>
 
 <Problem id="A4.3" label="distance">
-    (14 points) Let $C$ be a non-empty <PreviewLink label="Closedness">closed</PreviewLink> subset of $\R^n$. Given $\vec x\in\R^n$, define
+    (14 points) Let $C$ be a non-empty <PreviewLink id="4.1.2">closed</PreviewLink> subset of $\R^n$. Given $\vec x\in\R^n$, define
     $$
         \dist(\vec x, C)=\inf\{\|\vec x-\vec a\|\mid \vec a\in C\}.
     $$
     <Problem.Substatement>
         <Problem.Substatement.Item id="A4.3.1">
-            Prove that the <PreviewLink reference="greatest-lower-bound">infimum</PreviewLink> indeed exists.
+            Prove that the <PreviewLink id="22.2">infimum</PreviewLink> indeed exists.
             <Proof>
                 Since $C$ is non-empty, there exists some $\vec a\in C$. Then $\|\vec x-\vec a\|$ belongs to the set
                 $$
@@ -96,7 +96,7 @@ import PreviewLink from '../../components/PreviewLink';
                 $\forall\delta>0,\exists d\in \{\|\vec x-\vec a\| \ | \ \vec a\in C\}$ such that $d \lt  \delta$.
                 By construction of the set, $\exists \vec a\in C$ such that $\|\vec x-\vec a\|=d\lt \delta$, i.e.,
                 $\vec a\in B_\delta(\vec x)$. Thus we have shown $B_\delta(\vec x)\cap C\neq \emptyset$ for any positive $\delta$.
-                So by definition of the <PreviewLink reference="Closure">closure</PreviewLink>, $\vec x\in\overline C$.
+                So by definition of the <PreviewLink id="6.1.2">closure</PreviewLink>, $\vec x\in\overline C$.
                 <PreviewLink id="7.1.1">Since $C$ is closed, $\vec x\in \overline C=C$</PreviewLink>.
                 - $(\Leftarrow)$: If $\vec x\in C$, then $\|\vec x-\vec x\|=0$ belongs to the set
                 $
@@ -112,7 +112,7 @@ import PreviewLink from '../../components/PreviewLink';
                 E=\{r>0\mid B_r(\vec x)\cap C=\emptyset\}.
             $$
             <Proof>
-                By <PreviewLink id="A3.3">Assignment 3 Problem 3.1</PreviewLink>, the <PreviewLink reference="least-upper-bound">supremum</PreviewLink>
+                By <PreviewLink id="A3.3">Assignment 3 Problem 3.1</PreviewLink>, the <PreviewLink id="15.2">supremum</PreviewLink>
                 of $E$ exists and satisfies
                 $$
                     \sup E\leq\|\vec x-\vec a\|\qquad \forall\vec a\in C.
@@ -143,8 +143,8 @@ import PreviewLink from '../../components/PreviewLink';
     (12 points)
     <Problem.Substatement>
         <Problem.Substatement.Item id="A4.4.1">
-            Let $E\subseteq\R^d$ be non-empty. Prove that $\vec x\in$ <PreviewLink reference="Closure">$\overline E$</PreviewLink>
-            if and only if there exists a <PreviewLink id="sequence">sequence</PreviewLink> in $E$ <PreviewLink reference="converge">converging</PreviewLink>
+            Let $E\subseteq\R^d$ be non-empty. Prove that $\vec x\in$ <PreviewLink id="6.1.2">$\overline E$</PreviewLink>
+            if and only if there exists a <PreviewLink id="sequence">sequence</PreviewLink> in $E$ <PreviewLink id="23.1.1">converging</PreviewLink>
             to $\vec x$.
             <Proof>
                 - $(\Leftarrow)$: Suppose $(\vec a_n)$ is a sequence in $E$ with $\vec a_n\to\vec x$. Let $\epsilon>0$. Then there exists $N\in\N$ such that
@@ -169,7 +169,7 @@ import PreviewLink from '../../components/PreviewLink';
             </Proof>
         </Problem.Substatement.Item>
         <Problem.Substatement.Item id="A4.4.2">
-            Let $C\subseteq\R^d$ be a non-empty <PreviewLink label="Convexity">convex</PreviewLink> set. Use part (a) to prove that $\overline C$ is convex.
+            Let $C\subseteq\R^d$ be a non-empty <PreviewLink id="13.1">convex</PreviewLink> set. Use part (a) to prove that $\overline C$ is convex.
             <Proof>
                 Let $\vec x,\vec y\in\overline C$ and $t\in[0,1]$. By part (a), there exist sequences $(\vec a_n)$ and $(\vec b_n)$ in $C$ such that
                 $$
@@ -195,7 +195,7 @@ import PreviewLink from '../../components/PreviewLink';
     $$
         \|\vec a_{n+1}-\vec a_n\|\leq Cr^n \qquad \forall n\in\N.
     $$
-    Prove that $(\vec a_n)_{n\in\N}$ is a <PreviewLink reference="cauchy">Cauchy</PreviewLink> sequence.
+    Prove that $(\vec a_n)_{n\in\N}$ is a <PreviewLink id="23.5.2">Cauchy</PreviewLink> sequence.
     <Proof>
         Let $n,m\in \N$ and for the time being assume $n>m$. Then by successive applications of the triangle inequality,
         $$

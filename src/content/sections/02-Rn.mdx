@@ -6,7 +6,6 @@ import Remark from '../../components/Remark';
 import Example from '../../components/Example';
 import Lemma from '../../components/Lemma';
 import Proposition from '../../components/Proposition';
-import ReferenceLink from '../../components/ReferenceLink';
 import PreviewLink from '../../components/PreviewLink';
 
 <Definition id="2.1" label="The n-dimensional Euclidean Space">
@@ -50,7 +49,7 @@ import PreviewLink from '../../components/PreviewLink';
 </Definition>
 
 <Remark id="2.4">
-    Existence of the square root can be traced back to the <PreviewLink href="/sections/01-axioms#completeness-axiom">completeness axiom</PreviewLink> of $\R$.
+    Existence of the square root can be traced back to the <PreviewLink id="completeness-axiom">completeness axiom</PreviewLink> of $\R$.
 </Remark>
 
 <Lemma id="2.5">
@@ -90,7 +89,7 @@ Some basic inequalities:
     1. $\|\vec x+\vec y\|\leq \|\vec x\|+\|\vec y\|$.
     2. $|\|\vec x\|-\|\vec y\||\leq \|\vec x-\vec y\|$.
     <Proof>
-        1. Using the <PreviewLink href="/sections/02-Rn#2.6">Cauchy-Schwarz Inequality</PreviewLink>, we have
+        1. Using the <PreviewLink id="2.6">Cauchy-Schwarz Inequality</PreviewLink>, we have
                 $$
                 \begin{aligned}
                     \|\vec x+\vec y\|^2&=(\vec x+\vec y)\cdot(\vec x+\vec y)\\
@@ -101,7 +100,7 @@ Some basic inequalities:
                     \implies \|\vec x+\vec y\|&\leq \|\vec x\|+\|\vec y\|
                 \end{aligned}
                 $$
-        2. By using the <PreviewLink href="/sections/02-Rn#2.7.1">Triangle Inequality</PreviewLink>, we have
+        2. By using the <PreviewLink id="2.7">Triangle Inequality</PreviewLink>, we have
                 $$
                 \begin{aligned}
                     \|\vec x\|&=\|\vec x-\vec y+\vec y\|\\
@@ -121,11 +120,11 @@ Some basic inequalities:
 </Definition>
 
 <Example id="2.9">
-    The <PreviewLink href="/sections/02-Rn#2.3">Euclidean norm</PreviewLink> $\|\cdot\|$ is a norm on $\R^n$, by <PreviewLink href="/sections/02-Rn#2.5">Lemma 2.5</PreviewLink> and the <PreviewLink href="/sections/02-Rn#2.7">Triangle Inequality</PreviewLink>.
+    The <PreviewLink id="2.3">Euclidean norm</PreviewLink> $\|\cdot\|$ is a norm on $\R^n$, by <PreviewLink id="2.5">Lemma 2.5</PreviewLink> and the <PreviewLink id="2.7">Triangle Inequality</PreviewLink>.
 </Example>
 
 <Example id="2.10">
-    Let $\|\vec x\|_1=\sum_{i=1}^n |x_i|$ and $\|\vec x\|_\infty=\max\limits_{1\leq i\leq n}|x_i|$. Then $\|\cdot\|_1$ and $\|\cdot\|_\infty$ are <PreviewLink href="/sections/02-Rn#2.8">norms</PreviewLink> on $\R^n$.
+    Let $\|\vec x\|_1=\sum_{i=1}^n |x_i|$ and $\|\vec x\|_\infty=\max\limits_{1\leq i\leq n}|x_i|$. Then $\|\cdot\|_1$ and $\|\cdot\|_\infty$ are <PreviewLink id="2.8">norms</PreviewLink> on $\R^n$.
     (Proof left as an exercise for A1).
 </Example>
 

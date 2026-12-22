@@ -7,7 +7,7 @@ import Corollary from '../../components/Corollary';
 import Remark from '../../components/Remark';
 import Example from '../../components/Example';
 
-<Definition id="22.1" label="Lower bound" id="lower-bound">
+<Definition id="22.1" label="Lower bound">
     Let $E\subseteq\R$.
     1. We say that $a\in\R$ is a lower bound of $E$ is $a\leq x \ \forall x\in E$.
     2. $E$ is said to be bounded from below if it has a lower bound.
@@ -69,7 +69,7 @@ import Example from '../../components/Example';
             $E=\{\frac{1}{n} \ | \ n \in\N\}$. Then <PreviewLink id ="22.2">$\inf E$</PreviewLink>$=0$.
             <Proof>
                 $\frac 1 n \geq 0 \ \forall n\in\N$, so $0$ is a <PreviewLink id="22.1">lower bound</PreviewLink> of $E$. Also, $\forall b\gt 0$,
-                by the <PreviewLink reference="Archimedean Property">Archimedean property</PreviewLink>, $\exists n\in\N$ such that
+                by the <PreviewLink id="17.1">Archimedean property</PreviewLink>, $\exists n\in\N$ such that
                 $$
                     n\gt \frac{1}{b}\implies \frac{1}{n}\lt b,
                 $$
@@ -111,7 +111,7 @@ import Example from '../../components/Example';
             </Proof>
         </Proposition.Substatement.Item>
         <Proposition.Substatement.Item id ="22.6.2">
-            <PreviewLink reference="Closure">$\overline A$</PreviewLink> is non-empty and bounded from below as well. Morevoer, $\inf A=\inf\overline A$.
+            <PreviewLink id="6.1.2">$\overline A$</PreviewLink> is non-empty and bounded from below as well. Morevoer, $\inf A=\inf\overline A$.
             <Proof>
                 Since $A\neq \emptyset$ and $A\subseteq\overline A$, we have $\overline A\neq \emptyset$. $\forall x\in\overline A$ and
                 $\forall\delta \gt 0$, $(x-\delta,x+\delta)\cap A\neq \emptyset$. Taking $y\in (x-\delta, x+\delta)\cap A$, we have

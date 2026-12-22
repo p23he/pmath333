@@ -7,11 +7,10 @@ import Example from '../../components/Example';
 import Lemma from '../../components/Lemma';
 import Proposition from '../../components/Proposition';
 import Corollary from '../../components/Corollary';
-import ReferenceLink from '../../components/ReferenceLink';
 import PreviewLink from '../../components/PreviewLink';
 import Problem from '../../components/Problem';
 
-<Definition>
+<Definition id="6.1">
     <Definition.Substatement>
         <Definition.Substatement.Item id="6.1.1" label="Interior">
             $\vec x$ belongs to the interior of $E$, denoted $E^o$ if
@@ -42,7 +41,7 @@ import Problem from '../../components/Problem';
     Let $E\subseteq\R^n$.
     <Proposition.Substatement>
         <Proposition.Substatement.Item id="6.3.1">
-            The <PreviewLink label="Interior">interior</PreviewLink> is the union of all <PreviewLink label="Openness">open</PreviewLink>
+            The <PreviewLink id="6.1.1">interior</PreviewLink> is the union of all <PreviewLink id="4.1.1">open</PreviewLink>
             subsets of $E: E^o=\cup\{A\subseteq E\ | \ A$ is open$\}$.
             <Proof>
                 - First we prove that $E^o\subseteq\cup \{A\subseteq E\ | \ A$ is open$\}$. Given $\vec x\in E$, by definition of

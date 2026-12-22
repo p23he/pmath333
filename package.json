@@ -7,7 +7,8 @@
     "dev": "npm run generate:preview-registry && vite",
     "build": "npm run generate:preview-registry && tsc && vite build",
     "preview": "npm run generate:preview-registry && vite preview",
-    "generate:preview-registry": "node ./scripts/generate-preview-registry.mjs"
+    "validate:content": "node ./scripts/validate-content.mjs",
+    "generate:preview-registry": "npm run validate:content && node ./scripts/generate-preview-registry.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

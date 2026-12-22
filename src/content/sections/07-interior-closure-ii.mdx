@@ -7,7 +7,6 @@ import Example from '../../components/Example';
 import Lemma from '../../components/Lemma';
 import Proposition from '../../components/Proposition';
 import Corollary from '../../components/Corollary';
-import ReferenceLink from '../../components/ReferenceLink';
 import PreviewLink from '../../components/PreviewLink';
 import Problem from '../../components/Problem';
 
@@ -19,7 +18,7 @@ import Problem from '../../components/Problem';
     Let $E\subseteq\R^n$.
     <Proposition.Substatement>
         <Proposition.Substatement.Item id="7.1.1">
-            The <PreviewLink label="Closure">closure</PreviewLink> is the smallest <PreviewLink label="Closedness">closed</PreviewLink> 
+            The <PreviewLink id="6.1.2">closure</PreviewLink> is the smallest <PreviewLink id="4.1.2">closed</PreviewLink>
             containing $E$. I.e., $\overline E=\cap\{A\subseteq\R^n\ | \ E\subseteq A$ and $A$ is closed$\}$.
             <Proof>
                 By <PreviewLink id="7.0">our previous lemma</PreviewLink>,
@@ -31,7 +30,7 @@ import Problem from '../../components/Problem';
                 \end{aligned}
                 $$
                 Now $A\subseteq \R^n\backslash E\iff \R^n\backslash A\supseteq E$ and $A$ is
-                <PreviewLink label="Openness">open</PreviewLink> $\iff \R^n\backslash A$ is closed. So,
+                <PreviewLink id="4.1.1">open</PreviewLink> $\iff \R^n\backslash A$ is closed. So,
                 for some $B\subseteq\R^n$,
                 $$
                     \overline E=\cap \{B\subseteq\R^n\ | \ B\supseteq E \text{ and } B \text{ is closed}\}.

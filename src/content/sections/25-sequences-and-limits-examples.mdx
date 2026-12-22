@@ -14,18 +14,18 @@ import Theorem from '../../components/Theorem';
     $$
         \forall \epsilon\gt 0,\|\vec a_n-\vec x\|=0\lt\epsilon \ \forall n\geq 1.
     $$
-    Hence <PreviewLink reference="converge">$\vec a_n\to\vec x$ as $n \to\infty$</PreviewLink>.
+    Hence <PreviewLink id="23.1.1">$\vec a_n\to\vec x$ as $n \to\infty$</PreviewLink>.
 </Example>
 
 <Example id="25.2" title="The Alternating Sequence">
     Consider the <PreviewLink id="sequence">sequence</PreviewLink> $a_n=(-1)^n$ for $n\in\N$. We'll prove that $(a_n)$
-    <PreviewLink id="23.1">diverges</PreviewLink> by proving that $(a_n)$ is not a <PreviewLink reference="cauchy">Cauchy</PreviewLink>
+    <PreviewLink id="23.1">diverges</PreviewLink> by proving that $(a_n)$ is not a <PreviewLink id="23.5.2">Cauchy</PreviewLink>
     sequence. That is, $\exists\epsilon\gt 0$ such that $\forall N\in\N,|a_n-a_m|\geq \epsilon$ for some $n,m\geq N$.
     <Proof>
         By definition of $a_n,\ \forall N\in \N$ we have $N, N+1\geq N$ and $a_N-a_{N+1}=2\geq 2$, so we have verified the above condition
         with $\epsilon=2$.
     </Proof>
-    Note also that $|a_n|=1 \ \forall n$, so $(a_n)$ is <PreviewLink reference="bounded-sequence">bounded</PreviewLink>. Hence, bounded
+    Note also that $|a_n|=1 \ \forall n$, so $(a_n)$ is <PreviewLink id="23.5.1">bounded</PreviewLink>. Hence, bounded
     sequences need not converge.
 </Example>
 
@@ -34,7 +34,7 @@ import Theorem from '../../components/Theorem';
         <Example.Substatement.Item id="25.3.1">
             Let $a_n=\frac{1}{n^k}$ with $k$ being some natural number. Then $\lim\limits_{n\to\infty}a_n=0$.
             <Proof>
-                $\forall\epsilon\gt 0$, by the <PreviewLink reference="Archimedean Property">Archimedean Property</PreviewLink>, $\exists N\in\N$
+                $\forall\epsilon\gt 0$, by the <PreviewLink id="17.1">Archimedean Property</PreviewLink>, $\exists N\in\N$
                 such that $N\gt\frac 1\epsilon$
                 $$
                 \begin{aligned}
@@ -65,7 +65,7 @@ import Theorem from '../../components/Theorem';
 <Lemma id="25.4">
     Let $(\vec a_n)$ be a <PreviewLink id="sequence">sequence</PreviewLink> in $\R^d$. Suppose for some $\vec x\in\R^d$ we have
     $\|\vec a_n-\vec x\|\leq t_n \ \forall n\in\N$, where $(t_n)$ is a sequence in $[0,\infty)$
-    <PreviewLink reference="converge">converging</PreviewLink> to 0. Then $\vec a_n\to\vec x$.
+    <PreviewLink id="23.1.1">converging</PreviewLink> to 0. Then $\vec a_n\to\vec x$.
     <Proof>
         $\forall \epsilon\gt 0$, since $\lim\limits_{n\to\infty}t_n=0,\exists N\in\N$ such that $0\leq t_n\lt \epsilon \ \forall n\geq N$.
         This implies
@@ -108,7 +108,7 @@ import Theorem from '../../components/Theorem';
     $$
         q_n=\sum_{i=1}^n\frac{a_i}{10^i}.
     $$
-    We will verify directly that $(q_n)$ is a <PreviewLink reference="cauchy">Cauchy</PreviewLink>
+    We will verify directly that $(q_n)$ is a <PreviewLink id="23.5.2">Cauchy</PreviewLink>
     <PreviewLink id="sequence">sequence</PreviewLink>. 
     <Proof>
         For $n>m\geq N$, 

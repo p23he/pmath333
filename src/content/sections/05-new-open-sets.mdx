@@ -7,13 +7,12 @@ import Example from '../../components/Example';
 import Lemma from '../../components/Lemma';
 import Proposition from '../../components/Proposition';
 import Corollary from '../../components/Corollary';
-import ReferenceLink from '../../components/ReferenceLink';
 import PreviewLink from '../../components/PreviewLink';
 
 <Proposition id="5.1">
     <Proposition.Substatement>
         <Proposition.Substatement.Item id="5.1.1">
-            The union of an arbitrary collection of open sets in $\R^n$ is <PreviewLink href="/sections/04-open-and-closed-set#4.1.1">open</PreviewLink>.
+            The union of an arbitrary collection of open sets in $\R^n$ is <PreviewLink id="4.1.1">open</PreviewLink>.
             <Proof>
                 Let $\{V_\alpha\}_{\alpha\in A}$ be a collection of open sets ($\alpha$ is an index that belongs to a group of indices $A$).
                 Given $\vec x\in\bigcup\limits_{\alpha\in A}V_\alpha,\exists\alpha_0\in A$ such that $\vec x\in V_{\alpha_0}$. Since
@@ -22,7 +21,7 @@ import PreviewLink from '../../components/PreviewLink';
             </Proof>
         </Proposition.Substatement.Item>
         <Proposition.Substatement.Item id="5.1.2">
-            The intersection of finitely many open sets in $\R^n$ is <PreviewLink href="/sections/04-open-and-closed-set#4.1.1">open</PreviewLink>.
+            The intersection of finitely many open sets in $\R^n$ is <PreviewLink id="4.1.1">open</PreviewLink>.
             <Proof>
                 Let $V_1, \dots, V_k$ be open sets. Given $\vec x\in\bigcap\limits_{i=1}^kV_i$, we have $\vec x\in V_i \ \forall \ i=1,\dots,k$.
                 Since $V_i$ is open, we know that $\exists \delta_i>0$ such that $B_{\delta_i}(\vec x)\subseteq V_i$.
@@ -42,24 +41,24 @@ import PreviewLink from '../../components/PreviewLink';
     </Proposition.Substatement>
 </Proposition>
 
-<Corollary>
+<Corollary id="5.2">
     <Corollary.Substatement>
         <Corollary.Substatement.Item id="5.2.1">
-            The intersection of an arbitrary collection of closed sets is <PreviewLink href="/sections/04-open-and-closed-set#4.1.2">closed</PreviewLink>.
+            The intersection of an arbitrary collection of closed sets is <PreviewLink id="4.1.2">closed</PreviewLink>.
         </Corollary.Substatement.Item>
         <Corollary.Substatement.Item id="5.2.2">
-            The union of finitely many closed sets is <PreviewLink href="/sections/04-open-and-closed-set#4.1.2">closed</PreviewLink>.
+            The union of finitely many closed sets is <PreviewLink id="4.1.2">closed</PreviewLink>.
         </Corollary.Substatement.Item>
     </Corollary.Substatement>
 </Corollary>
 
 <Remark id="5.3">
-    Finiteness is necessary in <PreviewLink href="#5.1.2">Proposition 5.1.2</PreviewLink>
-    and <PreviewLink href="/sections/05-new-open-sets#5.2.2">Corollary 5.2.2</PreviewLink>.
+    Finiteness is necessary in <PreviewLink id="5.1.2">Proposition 5.1.2</PreviewLink>
+    and <PreviewLink id="5.2.2">Corollary 5.2.2</PreviewLink>.
 </Remark>
 
 <Proposition id="5.4">
-    Let $c\in \R\backslash\{0\}$ and suppose $A\subseteq\R$ is <PreviewLink href="/sections/04-open-and-closed-set#4.1.1">open</PreviewLink>.
+    Let $c\in \R\backslash\{0\}$ and suppose $A\subseteq\R$ is <PreviewLink id="4.1.1">open</PreviewLink>.
     Let $B=\{cx \ | \ x\in A\}$. Then $B$ is open.
     <Proof>
         Given $y\in B$, by definition of $B$, $\exists x\in A$ such that $y=c\cdot x$. Since $A$ is open,

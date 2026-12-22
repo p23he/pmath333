@@ -6,7 +6,7 @@ import Proposition from '../../components/Proposition';
 import Remark from '../../components/Remark';
 
 <Lemma id="27.1">
-    Let $(\vec x_n)$ be a <PreviewLink reference="cauchy">Cauchy</PreviewLink> sequence in $\R^d$. Then it is <PreviewLink reference="bounded-sequence">bounded</PreviewLink>.
+    Let $(\vec x_n)$ be a <PreviewLink id="23.5.2">Cauchy</PreviewLink> sequence in $\R^d$. Then it is <PreviewLink id="23.5.1">bounded</PreviewLink>.
     <Proof>
         Suppose $(\vec x_n)$ is a Cauchy sequence in $\R^d$. Then $\exists N\in \N$ such that
         $$
@@ -21,14 +21,14 @@ import Remark from '../../components/Remark';
 </Lemma>
 
 <Lemma id="27.2">
-    Let $(\vec a_n)$ be a <PreviewLink reference="bounded-sequence">bounded</PreviewLink> sequence in $\R$.
+    Let $(\vec a_n)$ be a <PreviewLink id="23.5.1">bounded</PreviewLink> sequence in $\R$.
     <Lemma.Substatement>
         <Lemma.Substatement.Item id="27.2.1">
             $\forall m\in\N,\inf\{a_n\mid n\geq m\}$ exists.
         </Lemma.Substatement.Item>
         <Lemma.Substatement.Item id="27.2.2">
-            Let $b_m=\inf\{a_n\mid n\geq m\}$. Then $(b_m)_{m\in\N}$ is <PreviewLink reference="increasing-sequence">increasing</PreviewLink>
-            and <PreviewLink reference="bounded-sequence">bounded from above</PreviewLink>.
+            Let $b_m=\inf\{a_n\mid n\geq m\}$. Then $(b_m)_{m\in\N}$ is <PreviewLink id="26.1.1">increasing</PreviewLink>
+            and <PreviewLink id="23.5.1">bounded from above</PreviewLink>.
         </Lemma.Substatement.Item>
     </Lemma.Substatement>
     <Proof>
@@ -45,7 +45,7 @@ import Remark from '../../components/Remark';
 </Lemma>
 
 <Proposition id="27.3">
-    Let $(\vec a_n)$ be a <PreviewLink reference="cauchy">Cauchy</PreviewLink> sequence in $\R^d$. Then $(\vec a_n)$ <PreviewLink reference="converge">converges</PreviewLink>.
+    Let $(\vec a_n)$ be a <PreviewLink id="23.5.2">Cauchy</PreviewLink> sequence in $\R^d$. Then $(\vec a_n)$ <PreviewLink id="23.1.1">converges</PreviewLink>.
     <Proof>
         We begin with the case $d=1$. By <PreviewLink id="27.1">Proposition 27.1</PreviewLink>, $(a_n)$ is bounded, so $\exists R>0$
         such that $-R\leq a_n\leq R \ \forall n\in\N$. Since $(a_n)$ is bounded, by <PreviewLink id="27.2">Lemma 27.2</PreviewLink>,

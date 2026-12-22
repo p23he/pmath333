@@ -9,7 +9,7 @@ import Example from '../../components/Example';
 
 <Proposition id="24.1">
     Let $(\vec a_n)$ be a <PreviewLink id="sequence">sequence</PreviewLink> in $\R^d$. Write $\vec a_n=(a_{n1},\dots,a_{nd})$
-    $\forall n$. Then <PreviewLink reference="converge">$\vec a_n\to\vec x$ as $n \to\infty$</PreviewLink> if and only if
+    $\forall n$. Then <PreviewLink id="23.1.1">$\vec a_n\to\vec x$ as $n \to\infty$</PreviewLink> if and only if
     $a_{ni}\to x_i$ as $n\to\infty \ \forall i\in\{1,\dots,d\}$.
     <Proof>
         - ($\Rightarrow$): Given $i\in\{1,\dots,d\}, \ \forall\epsilon\gt 0$, since $\vec a_n\to\vec x$ as $n\to\infty$,
@@ -34,7 +34,7 @@ import Example from '../../components/Example';
 
 <Proposition id="24.2">
     Let $(\vec a_n)$ be a <PreviewLink id="sequence">sequence</PreviewLink> in $\R^d$. Write $\vec a_n=(a_{n1},\dots,a_{nd})$
-    $\forall n$. Then $(\vec a_n)$ is a <PreviewLink reference="cauchy">Cauchy</PreviewLink> sequence in $\R^d$ if and only if
+    $\forall n$. Then $(\vec a_n)$ is a <PreviewLink id="23.5.2">Cauchy</PreviewLink> sequence in $\R^d$ if and only if
     $(a_{ni})$ is a Cauchy sequence in $\R \ \forall i\in\{1,\dots,d\}$.
     <Proof>
         - ($\Rightarrow$): Given $i\in\{1,\dots,d\}, \ \forall\epsilon\gt 0$, since $\vec a_n\to\vec x$ as $n\to\infty$,
@@ -59,7 +59,7 @@ import Example from '../../components/Example';
 </Proposition>
 
 <Lemma id="24.3">
-    Let $(\vec a_n)$ be a <PreviewLink reference="converge">convergent</PreviewLink> <PreviewLink id="sequence">sequence</PreviewLink> in $\R^d$
+    Let $(\vec a_n)$ be a <PreviewLink id="23.1.1">convergent</PreviewLink> <PreviewLink id="sequence">sequence</PreviewLink> in $\R^d$
     with $\|\vec a_n\|\leq R \ \forall n\in\N$. Then, writing $\vec x$ for $\lim\limits_{n\to\infty}\vec a_n$, we have $\|\vec x\|\leq R$.
     <Proof>
         (We'll prove that $\|\vec x\|\lt R+\epsilon \ \forall\epsilon \gt 0$)
@@ -73,15 +73,15 @@ import Example from '../../components/Example';
     </Proof>
 </Lemma>
 
-<Remark showNumber={false} unnumbered>
+<Remark id="24.3b" showNumber={false} unnumbered>
     Given a non-empty $E\subseteq\R^d$, you will prove the following in Assignment 4:
-    1. If $(\vec a_n)$ is a <PreviewLink id="sequence">sequence</PreviewLink> in $E$ <PreviewLink reference="converge">converging</PreviewLink>
+    1. If $(\vec a_n)$ is a <PreviewLink id="sequence">sequence</PreviewLink> in $E$ <PreviewLink id="23.1.1">converging</PreviewLink>
     to $\vec x$, then $\vec x\in E$.
     2. Conversely, $\forall \vec x\in E$ (by considering $B_{\frac 1 n}(\vec x)$ there exists a sequence in $E$ converging to $\vec x$.)
 </Remark>
 
 <Proposition id="24.4">
-    Let $(\vec a_n), (\vec b_n)$ be two <PreviewLink reference="converge">convergent</PreviewLink>
+    Let $(\vec a_n), (\vec b_n)$ be two <PreviewLink id="23.1.1">convergent</PreviewLink>
     <PreviewLink id="sequence">sequences</PreviewLink> in $\R^d$ with $\vec x=\lim\limits_{n\to\infty}\vec a_n$ and
     $\vec y=\lim\limits_{n\to\infty}b_n$. Then
     <Proposition.Substatement>

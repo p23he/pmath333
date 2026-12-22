@@ -7,14 +7,14 @@ import Corollary from '../../components/Corollary';
 import Remark from '../../components/Remark';
 
 <Proposition id="20.1">
-    Intervals are <PreviewLink reference="Connected">connected</PreviewLink>.
+    Intervals are <PreviewLink id="11.3">connected</PreviewLink>.
     <Proof>
         Let $I\subseteq\R$ be an interval. Note that no matter which type of interval $I$ is, we have that if $x,y\in I$ with $x\lt y$ then
-        $[x,y]\subseteq I$. Now suppose towards a contradiction that $I$ is <PreviewLink reference="Disconnected">disconnected</PreviewLink>.
+        $[x,y]\subseteq I$. Now suppose towards a contradiction that $I$ is <PreviewLink id="11.1">disconnected</PreviewLink>.
         Then $\exists E,F\subseteq I$ such that
         1. $E,F\neq\emptyset$
         2. $E\cap F\neq \emptyset, E\cup F=I$
-        3. $E,F$ are both <PreviewLink reference="Relative Openness">open in $I$</PreviewLink>.
+        3. $E,F$ are both <PreviewLink id="10.1.1">open in $I$</PreviewLink>.
 
         By (1), we can pick $x_0\in E,x_1\in F$. By (2), $x_0\neq x_1$. WLOG assume $x_0\lt x_1$. In particular, $[x_0,x_1]\subseteq I$.
         To arrive at a contradiction, we shall look at "the last point in $[x_0,x_1]$ that lies in $E$". Specifically, let $ P=E\cap [x_0,x_1]$.

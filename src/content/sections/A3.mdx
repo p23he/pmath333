@@ -3,7 +3,7 @@ import Proof from '../../components/Proof';
 import PreviewLink from '../../components/PreviewLink';
 
 <Problem id="A3.1">
-    (6 points) Let $A$ be a non-empty <PreviewLink label="Convexity">convex</PreviewLink> subset of $\R^n$. Given $r\gt 0$, define
+    (6 points) Let $A$ be a non-empty <PreviewLink id="13.1">convex</PreviewLink> subset of $\R^n$. Given $r\gt 0$, define
     $$
         A_r=\{\vec x\in\R^n \ | \ \|\vec x-\vec a\|\lt r \text{ for some }\vec a\in A\}.
     $$
@@ -120,7 +120,7 @@ import PreviewLink from '../../components/PreviewLink';
 </Problem>
 
 <Problem id="A3.3">
-    (14 points) Let $C\subseteq\R^n$ ne a non-empty <PreviewLink label="Closedness">closed</PreviewLink> set. Suppose $\vec x\in\R^n\backslash C$
+    (14 points) Let $C\subseteq\R^n$ ne a non-empty <PreviewLink id="4.1.2">closed</PreviewLink> set. Suppose $\vec x\in\R^n\backslash C$
     and define
     $$
         E=\{r\gt 0\ |\ B_r(\vec x)\cap C=\emptyset\}\text{ and }F=\{r\gt 0\ |\ \overline{B_r(\vec x)}\cap C=\emptyset\}.
@@ -129,7 +129,7 @@ import PreviewLink from '../../components/PreviewLink';
         <Problem.Substatement.Item id="A3.3.1">
             Prove that <PreviewLink id="15.2">$\sup E$</PreviewLink> exists and $\sup E\leq\|\vec x-\vec y\|$ for all $\vec y\in C$.
             <Proof>
-                Since $C$ is closed, $\R^n\backslash C$ is <PreviewLink label="Openness">open</PreviewLink>. So there exists $\delta\gt 0$ such
+                Since $C$ is closed, $\R^n\backslash C$ is <PreviewLink id="4.1.1">open</PreviewLink>. So there exists $\delta\gt 0$ such
                 that $B_\delta(\vec x)\subseteq\R^n\backslash C$. This implies $B_\delta(\vec x)\cap C=\emptyset$ and so $\delta\in E$.
                 Thus $E$ is non-empty. If $r\in E$ assume for contradiction's sake that $r\gt\|\vec x-\vec y\|$ then by definition of an open
                 ball, $\vec y\in B_r(\vec x)$. However $\vec y\in C$ so $B_r(\vec x)\cap C\neq \emptyset$, and hence $r\not\in E$.
@@ -141,9 +141,9 @@ import PreviewLink from '../../components/PreviewLink';
         <Problem.Substatement.Item id="A3.3.2">
             Prove that $\sup F$ exists and coincides with $\sup E$.
             <Proof>
-                Since $C$ is closed, $\R^n\backslash C$ is <PreviewLink label="Openness">open</PreviewLink>. So there exists $\delta \gt 0$
+                Since $C$ is closed, $\R^n\backslash C$ is <PreviewLink id="4.1.1">open</PreviewLink>. So there exists $\delta \gt 0$
                 such that $B_\delta(\vec x)\subseteq \R^n\backslash C$. This implies $B_\delta(\vec x)\cap C=\emptyset$.
-                By <PreviewLink reference="rationals-dense">density of the rationals</PreviewLink>,
+                By <PreviewLink id="18.1">density of the rationals</PreviewLink>,
                 $\exists q\in\Q$ such that $\frac{\delta}{4}\lt q\lt \frac{\delta}{2}$. Thus we can deduce
                 $$
                     \overline{B_q(\vec x)}\subseteq \overline{B_{\frac{\delta}{2}}(\vec x)}\subseteq B_\delta(\vec x)\subseteq \R^n\backslash C
@@ -210,10 +210,10 @@ import PreviewLink from '../../components/PreviewLink';
 </Problem>
 
 <Problem id="A3.5">
-    (10 points) Let $V$ be an <PreviewLink label="Openness">open</PreviewLink> subset of $\R^n$ and suppose $\vec x\in V$.
+    (10 points) Let $V$ be an <PreviewLink id="4.1.1">open</PreviewLink> subset of $\R^n$ and suppose $\vec x\in V$.
     Prove there exists $\vec q\in \Q^n$ and $r\in \Q\cap (0,\infty)$ such that $\vec x \in B_r(\vec q)\subseteq V$.
     <Proof>
-        Since $V$ is open, $\exists\delta>0$ such that $B_\delta(\vec x)\subseteq V$. By the <PreviewLink reference="rationals-dense">density of the rationals</PreviewLink>,
+        Since $V$ is open, $\exists\delta>0$ such that $B_\delta(\vec x)\subseteq V$. By the <PreviewLink id="18.1">density of the rationals</PreviewLink>,
         $\forall i =1,\dots,n,\exists q_i\in\Q$ such that $|x_i-q_i|\lt \frac{\delta}{4n}$.
         Let $\vec q=(q_1,\dots,q_n)$. Then $\vec q\in\Q^n$. Moreover
         $$

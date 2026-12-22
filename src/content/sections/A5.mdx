@@ -23,7 +23,7 @@ import PreviewLink from '../../components/PreviewLink';
             </Proof>
         </Problem.Substatement.Item>
         <Problem.Substatement.Item id="A5.1.2">
-            Suppose $(\vec x_n)$ is a <PreviewLink id="sequence">sequence</PreviewLink> in $\R^d$ <PreviewLink reference="converge">converging</PreviewLink> to $\vec a$. Prove that $(\rho(\vec x_n))$ converges to $\rho(\vec a)$.
+            Suppose $(\vec x_n)$ is a <PreviewLink id="sequence">sequence</PreviewLink> in $\R^d$ <PreviewLink id="23.1.1">converging</PreviewLink> to $\vec a$. Prove that $(\rho(\vec x_n))$ converges to $\rho(\vec a)$.
             <Proof>
                 Note that for any $\epsilon>0$, $\frac{\epsilon}{M\sqrt d}>0$ since $M,d>0$. Because $\vec x_n\to\vec a$, we have by definition that
                 $$
@@ -46,7 +46,7 @@ import PreviewLink from '../../components/PreviewLink';
 </Problem>
 
 <Problem id="A5.2">
-    (10 points) Let $(a_n)_{n\in\N}$ be a sequence in $(0,\infty)$ such that $a_1\in(0,\sqrt 2)$ and $a_{n+1}=\frac{2a_n+2}{a_n+2}$ for all $n\in\N$. Prove that $(a_n)_{n\in\N}$ is <PreviewLink id="15.1.2">bounded from above</PreviewLink>, <PreviewLink reference="increasing-sequence">strictly increasing</PreviewLink>, and <PreviewLink reference="converge">converges</PreviewLink> to $\sqrt 2$.
+    (10 points) Let $(a_n)_{n\in\N}$ be a sequence in $(0,\infty)$ such that $a_1\in(0,\sqrt 2)$ and $a_{n+1}=\frac{2a_n+2}{a_n+2}$ for all $n\in\N$. Prove that $(a_n)_{n\in\N}$ is <PreviewLink id="15.1.2">bounded from above</PreviewLink>, <PreviewLink id="26.1.1">strictly increasing</PreviewLink>, and <PreviewLink id="23.1.1">converges</PreviewLink> to $\sqrt 2$.
     <Proof>
         First, $a_1\lt \sqrt 2$. Assume $a_n\lt \sqrt 2$ for some $n\in\N$. Since $2a_n+2>a_n+2$, we have
         $$
@@ -127,7 +127,7 @@ import PreviewLink from '../../components/PreviewLink';
             </Proof>
         </Problem.Substatement.Item>
         <Problem.Substatement.Item id="A5.3.2">
-            Prove that $(\vec x_n)$ <PreviewLink reference="converge">converges</PreviewLink> and that the limit, $\vec x_\infty$, satisfies $f(\vec x_\infty)=\vec x_\infty$.
+            Prove that $(\vec x_n)$ <PreviewLink id="23.1.1">converges</PreviewLink> and that the limit, $\vec x_\infty$, satisfies $f(\vec x_\infty)=\vec x_\infty$.
             <Proof>
                 If $\vec x_0=\vec x_1$, then $\|\vec x_0-\vec x_1\|=0$, and by part (a),
                 $$
@@ -138,7 +138,7 @@ import PreviewLink from '../../components/PreviewLink';
                     \vec x_\infty=\vec x_0=f(\vec x_0)=f(\vec x_\infty).
                 $$
 
-                If $\vec x_1\ne \vec x_0$, let $C:=\|\vec x_1-\vec x_0\|>0$. By <PreviewLink id="A4.5">Assignment 4 Problem 5</PreviewLink>, $(\vec x_n)$ is a <PreviewLink reference="cauchy">Cauchy</PreviewLink> sequence. Then by <PreviewLink id="27.3">Proposition 27.3</PreviewLink>, $(\vec x_n)$ converges to some $\vec x_\infty$.
+                If $\vec x_1\ne \vec x_0$, let $C:=\|\vec x_1-\vec x_0\|>0$. By <PreviewLink id="A4.5">Assignment 4 Problem 5</PreviewLink>, $(\vec x_n)$ is a <PreviewLink id="23.5.2">Cauchy</PreviewLink> sequence. Then by <PreviewLink id="27.3">Proposition 27.3</PreviewLink>, $(\vec x_n)$ converges to some $\vec x_\infty$.
 
                 Since $(\vec x_n)$ converges, for every $\epsilon>0$ there exists $N\in\N$ such that
                 $$
@@ -162,14 +162,14 @@ import PreviewLink from '../../components/PreviewLink';
 </Problem>
 
 <Problem id="A5.4">
-    (12 points) Let $C$ be a non-empty <PreviewLink label="Closedness">closed</PreviewLink> <PreviewLink label="Convexity">convex</PreviewLink> subset of $\R^d$. Suppose $\vec x\notin C$.
+    (12 points) Let $C$ be a non-empty <PreviewLink id="4.1.2">closed</PreviewLink> <PreviewLink id="13.1">convex</PreviewLink> subset of $\R^d$. Suppose $\vec x\notin C$.
     <Problem.Substatement>
         <Problem.Substatement.Item id="A5.4.1">
             Suppose $(\vec a_n)$ is a <PreviewLink id="sequence">sequence</PreviewLink> in $C$ such that
             $$
                 \lim_{n\to\infty}\|\vec x-\vec a_n\|=\dist(\vec x,C).
             $$
-            Prove that $(\vec a_n)$ is a <PreviewLink reference="cauchy">Cauchy</PreviewLink> sequence.
+            Prove that $(\vec a_n)$ is a <PreviewLink id="23.5.2">Cauchy</PreviewLink> sequence.
             <Proof>
                 Let $\vec y,\vec z\in\R^d$. Then
                 $$
@@ -281,7 +281,7 @@ import PreviewLink from '../../components/PreviewLink';
                 $$
                     \vec x\in B_\delta(\vec x_0)\cap A,\qquad \vec y\in B_\delta(\vec y_0)\cap A.
                 $$
-                By definition of an open ball, we know $\|\vec x_0-\vec x\|<\delta$ and $\|\vec y-\vec y_0\|<\delta$. Since $\vec x,\vec y\in A$, we know that $\|\vec x-\vec y\|\leq\diam A$. Finally, using the <PreviewLink href="/sections/02-Rn#2.7">Triangle Inequality</PreviewLink>, consider
+                By definition of an open ball, we know $\|\vec x_0-\vec x\|<\delta$ and $\|\vec y-\vec y_0\|<\delta$. Since $\vec x,\vec y\in A$, we know that $\|\vec x-\vec y\|\leq\diam A$. Finally, using the <PreviewLink id="2.7">Triangle Inequality</PreviewLink>, consider
                 $$
                     \begin{aligned}
                         \|\vec x_0-\vec y_0\|&=\|\vec x_0-\vec x+\vec x-\vec y_0\|\\

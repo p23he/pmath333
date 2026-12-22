@@ -43,7 +43,7 @@ async function buildEntries() {
       // Determine whether this tag represents a top-level statement or a
       // substatement item (e.g. Definition.Substatement.Item)
       const base = tagName.split('.')[0];
-      const allowedBases = new Set(['Example', 'Theorem', 'Lemma', 'Definition', 'Axiom', 'Remark', 'Proposition', 'Problem']);
+      const allowedBases = new Set(['Example', 'Theorem', 'Lemma', 'Definition', 'Axiom', 'Remark', 'Proposition', 'Corollary', 'Problem']);
       const isSubstatementItem = tagName.includes('Substatement.Item');
       if (!allowedBases.has(base) && !isSubstatementItem) continue;
 

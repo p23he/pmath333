@@ -6,7 +6,6 @@ import Remark from '../../components/Remark';
 import Example from '../../components/Example';
 import Lemma from '../../components/Lemma';
 import Proposition from '../../components/Proposition';
-import ReferenceLink from '../../components/ReferenceLink';
 import PreviewLink from '../../components/PreviewLink';
 
 
@@ -32,15 +31,15 @@ For $\vec x_0\in\R^n. r>0$, define
 <Example id="4.2">
     <Example.Substatement>
         <Example.Substatement.Item id="4.2.1">
-            $\R^n$ and $\varnothing$ are both <PreviewLink href="/sections/04-open-and-closed-set#4.1.1">open</PreviewLink>.
-            Hence, both are <PreviewLink href="/sections/04-open-and-closed-set#4.1.2">closed</PreviewLink>
+            $\R^n$ and $\varnothing$ are both <PreviewLink id="4.1.1">open</PreviewLink>.
+            Hence, both are <PreviewLink id="4.1.2">closed</PreviewLink>
             as $\R^n\backslash\R^n=\varnothing$ and $\R^n\backslash\varnothing=\R^n$.
         </Example.Substatement.Item>
         <Example.Substatement.Item id="4.2.2">
             $\forall \vec a\in\R^n, \{\vec a\}$ is closed.
             <Proof>
                 Given $\vec x\in \R^n\backslash\{\vec a\}$, choose $\delta \defeq\|\vec x-\vec a\|>0$. If $\vec y\in B_\delta(\vec x)$, then
-                using the <PreviewLink href="/sections/02-Rn#2.7">Triangle Inequality</PreviewLink>,
+                using the <PreviewLink id="2.7">Triangle Inequality</PreviewLink>,
                 $$
                 \begin{aligned}
                     \|\vec y-\vec a\|&=\|\vec x-\vec a-(\vec x-\vec y)\|\\
@@ -149,7 +148,7 @@ For $\vec x_0\in\R^n. r>0$, define
             $$
             Then $E$ is open.
             <Proof>
-                $\forall \vec x,\vec x_0\in\R^n$, by the <PreviewLink href="/sections/02-Rn#2.6">Cauchy-Schwarz Inequality</PreviewLink>,
+                $\forall \vec x,\vec x_0\in\R^n$, by the <PreviewLink id="2.6">Cauchy-Schwarz Inequality</PreviewLink>,
                 $$
                 |\vec x\cdot\vec a-\vec x_0\cdot\vec a|=|(\vec x-\vec x_0)\cdot\vec a|\leq \|\vec x-\vec x_0\|\|\vec a\|.
                 $$

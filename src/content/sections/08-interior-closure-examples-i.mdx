@@ -7,7 +7,6 @@ import Example from '../../components/Example';
 import Lemma from '../../components/Lemma';
 import Proposition from '../../components/Proposition';
 import Corollary from '../../components/Corollary';
-import ReferenceLink from '../../components/ReferenceLink';
 import PreviewLink from '../../components/PreviewLink';
 import Problem from '../../components/Problem';
 
@@ -41,7 +40,7 @@ Recall the definitions of <PreviewLink id="6.1.1">interior</PreviewLink> and <Pr
 <Example id="8.3">
     $E=\Z\subseteq\R$.
     - $\R\backslash\Z=\bigcup_{n\in\Z}(n,n+1)$ is open by <PreviewLink id="5.1.1">Proposition 5.1.1</PreviewLink> and the fact that
-    each of $(n,n+1)$ are open. This implies $\Z$ to be <PreviewLink label="Closedness">closed</PreviewLink>.
+    each of $(n,n+1)$ are open. This implies $\Z$ to be <PreviewLink id="4.1.2">closed</PreviewLink>.
     - $\forall x\in Z$ and $\delta>0$, let $r=\min\{\delta/2, 1/2\}$. Then $x+r\in B_\delta(x)\backslash\Z$ so $B\delta(x)\not\subseteq\Z$. 
     Hence $\forall\delta>0, B_\delta(x)\backslash\Z\not\subseteq\Z\implies x\notin\Z^o$. Since $x\notin\Z^o\forall x\in\Z$, we have $\Z^o=\emptyset$.
     - $\partial\Z=\overline\Z\backslash\Z^o=\Z\backslash\emptyset=\Z$.

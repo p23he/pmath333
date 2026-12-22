@@ -62,7 +62,7 @@ export const sections: SectionMetadata[] = [
     component: SectionThree,
   },
   {
-    slug: '04-open-and-closed-sets',
+    slug: '04-open-and-closed-set',
     title: '4. Open and Closed Sets',
     sectionNumber: '4',
     component: SectionFour,
@@ -74,7 +74,7 @@ export const sections: SectionMetadata[] = [
     component: SectionFive,
   },
   {
-    slug: 'a1',
+    slug: 'A1',
     title: 'Assignment 1',
     sectionNumber: 'A1',
     component: A1,

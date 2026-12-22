@@ -350,6 +350,12 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     title: 'Proposition 5.1.2',
     previewText: 'The intersection of finitely many open sets in $\\R^n$ is open.',
   },
+  '05-new-open-sets#5.2': {
+    slug: '05-new-open-sets',
+    id: '5.2',
+    title: 'Corollary 5.2',
+    previewText: 'The intersection of an arbitrary collection of closed sets is closed.\nThe union of finitely many closed sets is closed.',
+  },
   '05-new-open-sets#5.2.1': {
     slug: '05-new-open-sets',
     id: '5.2.1',
@@ -373,6 +379,12 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     id: '5.4',
     title: 'Proposition 5.4',
     previewText: 'Let $c\\in \\R\\backslash\\{0\\}$ and suppose $A\\subseteq\\R$ is open.\nLet $B=\\{cx \\ | \\ x\\in A\\}$. Then $B$ is open.',
+  },
+  '06-interior-closure-i#6.1': {
+    slug: '06-interior-closure-i',
+    id: '6.1',
+    title: 'Definition 6.1',
+    previewText: '$\\vec x$ belongs to the interior of $E$, denoted $E^o$ if\n$$\n\\exists\\delta \\gt 0 \\ s.t. \\ B_\\delta(\\vec x)\\subseteq E.\n$$\n$\\vec x$ belongs to the closure of $E$, denoted $\\overline E$ if\n$$\n\\forall\\delta \\gt 0, B_\\delta(\\vec x)\\cap E\\neq\\emptyset.\n$$\n$\\vec x$ belongs to the boundary of $E$, denoted $\\partial E$ if $\\vec x\\in\\overline E\\backslash E^o$. Equivalently,\n$$\n\\forall\\delta \\gt 0, B_\\delta(\\vec x)\\cap E\\neq\\emptyset\\text{ and } B_\\delta(\\vec x)\\backslash E\\neq\\emptyset.\n$$',
   },
   '06-interior-closure-i#6.1.1': {
     slug: '06-interior-closure-i',
@@ -514,6 +526,12 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     id: '9.3',
     title: 'Example 9.3',
     previewText: '$B_r(\\vec x_0)$, where $\\vec x_0\\in\\R^n$.\n- $B_r(\\vec x_0)$ is open, so $B_r(\\vec x_0)^o=B_r(\\vec x_0)$.\n- We claim that the closure of $B_r(\\vec x_0)$ is\n$$\n\\{\\vec x\\in\\R^n\\mid \\|\\vec x-\\vec x_0\\|\\le r\\}.\n$$',
+  },
+  '10-relative-openness-and-closedness#10.1': {
+    slug: '10-relative-openness-and-closedness',
+    id: '10.1',
+    title: 'Definition 10.1',
+    previewText: 'Let $E\\subseteq A\\subseteq\\R^n$.\n$E$ is open relative to $A$, or open in $A$, if\n$\n\\forall\\vec x\\in E,\\ \\exists\\delta>0$ such that $B_\\delta(\\vec x)\\cap A\\subseteq E.\n$\n$E$ is closed relative to $A$, or closed in $A$, if\n$A\\setminus E$ is open relative to $A$.',
   },
   '10-relative-openness-and-closedness#10.1.1': {
     slug: '10-relative-openness-and-closedness',
@@ -846,6 +864,18 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     title: 'Archimedean Property',
     previewText: 'Given $a,b\\in\\R$ with $a\\gt 0$ and $b\\geq 0, \\exists n\\in\\N$ such that $(n-1)a\\leq b\\lt na$.',
   },
+  '17-completeness-consequences-i#17.2': {
+    slug: '17-completeness-consequences-i',
+    id: '17.2',
+    title: 'Corollary 17.2',
+    previewText: 'Let $E=\\{1-\\frac{1}{n}\\ | \\ n\\in\\N\\}$. Then $\\sup E=1$.',
+  },
+  '17-completeness-consequences-i#17.3': {
+    slug: '17-completeness-consequences-i',
+    id: '17.3',
+    title: 'Corollary 17.3',
+    previewText: 'Let $V_k=(-\\frac{1}{k},\\frac{1}{k})$ for $k\\in\\N$. Then $$\\bigcap_{k=1}^{\\infty}V_k=\\{0\\}$$.',
+  },
   '18-completeness-consequences-ii#18.1': {
     slug: '18-completeness-consequences-ii',
     id: '18.1',
@@ -1101,6 +1131,12 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     id: '24.3',
     title: 'Lemma 24.3',
     previewText: 'Let $(\\vec a_n)$ be a convergent sequence in $\\R^d$\nwith $\\|\\vec a_n\\|\\leq R \\ \\forall n\\in\\N$. Then, writing $\\vec x$ for $\\lim\\limits_{n\\to\\infty}\\vec a_n$, we have $\\|\\vec x\\|\\leq R$.',
+  },
+  '24-sequences-and-limits-ii#24.3b': {
+    slug: '24-sequences-and-limits-ii',
+    id: '24.3b',
+    title: 'Remark 24.3b',
+    previewText: 'Given a non-empty $E\\subseteq\\R^d$, you will prove the following in Assignment 4:\n1. If $(\\vec a_n)$ is a sequence in $E$ converging\nto $\\vec x$, then $\\vec x\\in E$.\n2. Conversely, $\\forall \\vec x\\in E$ (by considering $B_{\\frac 1 n}(\\vec x)$ there exists a sequence in $E$ converging to $\\vec x$.)',
   },
   '24-sequences-and-limits-ii#24.4': {
     slug: '24-sequences-and-limits-ii',

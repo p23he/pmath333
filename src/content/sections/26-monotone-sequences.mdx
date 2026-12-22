@@ -42,9 +42,9 @@ import Theorem from '../../components/Theorem';
 <Example id="26.3">
     <Example.Substatement>
         <Example.Substatement.Item id="26.3.1">
-            $a_n=(-1)^n$. $a_2\gt a_1$ so it's not a <PreviewLink reference="decreasing-sequence">decreasing sequence</PreviewLink>.
-            $a_3\lt a_2$ so it's not a <PreviewLink reference="increasing-sequence">increasing sequence</PreviewLink>. Thus the sequence is not
-            <PreviewLink reference="monotone">monotone</PreviewLink>. The sequence is <PreviewLink reference="bounded-sequence">
+            $a_n=(-1)^n$. $a_2\gt a_1$ so it's not a <PreviewLink id="26.1.2">decreasing sequence</PreviewLink>.
+            $a_3\lt a_2$ so it's not a <PreviewLink id="26.1.1">increasing sequence</PreviewLink>. Thus the sequence is not
+            <PreviewLink id="26.1">monotone</PreviewLink>. The sequence is <PreviewLink id="23.5.1">
             bounded</PreviewLink> above and below (e.g. $-1\leq a_n\leq 1 \ \forall n\in\N$).
         </Example.Substatement.Item>
         <Example.Substatement.Item id="26.3.2">
@@ -68,12 +68,12 @@ import Theorem from '../../components/Theorem';
     Monotone, bounded sequences must converge. More precisely,
     <Proposition.Substatement>
         <Proposition.Substatement.Item id="26.4.1">
-            Let $(a_n)$ be a sequence in $\R$ which is <PreviewLink reference="increasing-sequence">increasing</PreviewLink> and
-            <PreviewLink reference="bounded-sequence">bounded from above</PreviewLink>.
+            Let $(a_n)$ be a sequence in $\R$ which is <PreviewLink id="26.1.1">increasing</PreviewLink> and
+            <PreviewLink id="23.5.1">bounded from above</PreviewLink>.
             Then $\exists x\in\R$ such that $a_n\leq x \ \forall n\in\N$ and $a_n\to x$ as $n\to\infty$.
             <Proof>
                 Let $E=\{a_n \ | \ n\in\N\}$. Then $E$ is non-empty. Also $E$ is bounded from above assumption. By the
-                <PreviewLink reference="Completeness">completeness</PreviewLink>, $\sup E$ exists. Denote it by $x$.
+                <PreviewLink id="16.1">completeness</PreviewLink>, $\sup E$ exists. Denote it by $x$.
                 Note that $x\geq a_n \ \forall n\in \N$ (i).
                 
                 Moreover, $\forall \epsilon \gt 0$, since $x=\sup E$ and $x-\epsilon \lt x$,
@@ -83,8 +83,8 @@ import Theorem from '../../components/Theorem';
             </Proof>
         </Proposition.Substatement.Item>
         <Proposition.Substatement.Item id="26.4.2">
-            Let $(a_n)$ be a sequence in $\R$ which is <PreviewLink reference="decreasing-sequence">decreasing</PreviewLink> and
-            <PreviewLink reference="bounded-sequence">bounded from below</PreviewLink>.
+            Let $(a_n)$ be a sequence in $\R$ which is <PreviewLink id="26.1.2">decreasing</PreviewLink> and
+            <PreviewLink id="23.5.1">bounded from below</PreviewLink>.
             Then $\exists x\in\R$ such that $a_n\geq x \ \forall n\in\N$ and $a_n\to x$ as $n\to\infty$.
             <Proof>
                 Similar to above.
@@ -97,10 +97,10 @@ import Theorem from '../../components/Theorem';
 <Remark id="26.5">
     Consder the following statements:
     - (C): Every $E\subseteq\R$ which is non-empty and <PreviewLink id="15.1" >bounded from above</PreviewLink> has a
-    <PreviewLink reference="least-upper-bound">least upper bound</PreviewLink>.
-    - (M): Let $(a_n)$ be a sequence in $\R$ which is <PreviewLink reference="increasing-sequence">increasing</PreviewLink> and
-    <PreviewLink reference="bounded-sequence">bounded from above</PreviewLink>.
-    Then $(a_n)$ <PreviewLink reference="converge">converges</PreviewLink> and $a_m\leq \lim\limits_{n\to\infty}a_n \ \forall m\in\N$.
+    <PreviewLink id="15.2">least upper bound</PreviewLink>.
+    - (M): Let $(a_n)$ be a sequence in $\R$ which is <PreviewLink id="26.1.1">increasing</PreviewLink> and
+    <PreviewLink id="23.5.1">bounded from above</PreviewLink>.
+    Then $(a_n)$ <PreviewLink id="23.1.1">converges</PreviewLink> and $a_m\leq \lim\limits_{n\to\infty}a_n \ \forall m\in\N$.
 
     We have assumed (C) as an axiom and deduced (M) as a theorem. If we instead assume (M) as an axiom then (C) can be deduced as a theorem
     (more on this in a couple of weeks).
@@ -109,13 +109,13 @@ import Theorem from '../../components/Theorem';
 <Example id="26.6" title="Application of Proposition 26.4">
     $(a_n)=r^n,r\in(0,1)$ is given. Then $\lim\limits_{n\to\infty}a_n=0$.
     <Proof>
-        By <PreviewLink id="26.3.3">Example 26.3.3</PreviewLink>, $(a_n)$ is <PreviewLink reference="decreasing-sequence">decreasing</PreviewLink>
-        and <PreviewLink reference="bounded-sequence">bounded from below</PreviewLink>, so by
-        <PreviewLink id="26.4">Proposition 26.4</PreviewLink>, it <PreviewLink reference="converge">converges</PreviewLink> - denote its limit
+        By <PreviewLink id="26.3.3">Example 26.3.3</PreviewLink>, $(a_n)$ is <PreviewLink id="26.1.2">decreasing</PreviewLink>
+        and <PreviewLink id="23.5.1">bounded from below</PreviewLink>, so by
+        <PreviewLink id="26.4">Proposition 26.4</PreviewLink>, it <PreviewLink id="23.1.1">converges</PreviewLink> - denote its limit
         by $x$. Then $(a_{n+1})_{n\in\N}$ converges to $x$ as well.
 
         On the other hand, $a_{n+1}=ra_n\to rx$ (since <PreviewLink id="24.4">limits preserve vector operations</PreviewLink> and the
-        fact that $r\to r$ and $a_n\to x$ as $n\to\infty$). By <PreviewLink reference="limit-uniqueness">the uniqueness of limits</PreviewLink>,
+        fact that $r\to r$ and $a_n\to x$ as $n\to\infty$). By <PreviewLink id="23.4">the uniqueness of limits</PreviewLink>,
         $$
             x=rx\implies x=0
         $$

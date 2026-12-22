@@ -40,7 +40,7 @@ import Example from '../../components/Example';
 </Remark>
 
 <Lemma id="23.3">
-    $\vec a_n\to\vec x$ as $n\to\infty$ if and only if for any <PreviewLink reference="Openness">open</PreviewLink> set $U\subseteq\R^d$
+    $\vec a_n\to\vec x$ as $n\to\infty$ if and only if for any <PreviewLink id="4.1.1">open</PreviewLink> set $U\subseteq\R^d$
     containing $\vec x$, $\exists N\in\N$ such that $\vec a_n\in U \ \forall n\geq N$.
     <Proof>
         - ($\Rightarrow$) Given $U\subseteq\R^d$ open with $\vec x\in U$, by openness $\exists\epsilon\gt 0$ such that $B_\epsilon(\vec x)\subseteq U$.
@@ -51,8 +51,8 @@ import Example from '../../components/Example';
 </Lemma>
 
 <Proposition id="23.4" title="Uniqueness of Limits" label="limit-uniqueness">
-    Let $(\vec a_n)$ be a <PreviewLink reference="sequence">sequence</PreviewLink> in $\R^d$. Then it has at most one
-    <PreviewLink reference="converge">limit</PreviewLink>.
+    Let $(\vec a_n)$ be a <PreviewLink id="sequence">sequence</PreviewLink> in $\R^d$. Then it has at most one
+    <PreviewLink id="23.1.1">limit</PreviewLink>.
     <Proof>
         Suppose $\vec a_n\to \vec x$ as $n\to \infty$ and $\vec a_n\to\vec x'$ as $n\to\infty$. Then $\forall\epsilon>0$,
         $$
@@ -72,7 +72,7 @@ import Example from '../../components/Example';
 </Proposition>
 
 <Definition id="23.5">
-    Let $(\vec a_n)$ be a <PreviewLink reference="sequence">sequence</PreviewLink> in $\R^d$.
+    Let $(\vec a_n)$ be a <PreviewLink id="sequence">sequence</PreviewLink> in $\R^d$.
     <Definition.Substatement>
         <Definition.Substatement.Item id="23.5.1" label="bounded-sequence" title="Bounded Sequences">
             $(\vec a_n)$ is said to be bounded if $\exists R\gt 0$ such that $\|\vec a_n\|\leq R \ \forall n\in\N$, in other words, if
@@ -88,11 +88,11 @@ import Example from '../../components/Example';
 </Definition>
 
 <Proposition id="23.6">
-    Let $(\vec a_n)$ be a <PreviewLink reference="sequence">sequence</PreviewLink> in $\R^d$ and suppose $(\vec a_n)$
-    <PreviewLink reference="converge">converges</PreviewLink>.
+    Let $(\vec a_n)$ be a <PreviewLink id="sequence">sequence</PreviewLink> in $\R^d$ and suppose $(\vec a_n)$
+    <PreviewLink id="23.1.1">converges</PreviewLink>.
     <Proposition.Substatement>
         <Proposition.Substatement.Item id="23.6.1">
-            $(\vec a_n)$ is <PreviewLink reference="bounded-sequence">bounded</PreviewLink>.
+            $(\vec a_n)$ is <PreviewLink id="23.5.1">bounded</PreviewLink>.
             <Proof>
                 Denote by $\vec x$ the limit of $(\vec a_n)$. Since $\vec a_n\to\vec x$ as $n\to\infty$, $\exists N\in\N$ such that
                 $\|\vec a_n-\vec x\|\lt 1 \ \forall n\geq N$
@@ -103,7 +103,7 @@ import Example from '../../components/Example';
             </Proof>
         </Proposition.Substatement.Item>
         <Proposition.Substatement.Item id="23.6.2">
-            $(\vec a_n)$ is <PreviewLink reference="cauchy">Cauchy</PreviewLink>.
+            $(\vec a_n)$ is <PreviewLink id="23.5.2">Cauchy</PreviewLink>.
             <Proof>
                 Denote by $\vec x$ the limit of $(\vec a_n)$. Given $\epsilon \gt 0, \exists N\in\N$ such that
                 $\|\vec a_n-\vec x\|\lt \frac{\epsilon}{2} \ \forall n\geq N$
