@@ -31,6 +31,7 @@ import SectionTwentyFive from './sections/25-sequences-and-limits-examples.mdx';
 import SectionTwentySix from './sections/26-monotone-sequences.mdx'
 import SectionTwentySeven from './sections/27-cauchy-sequences-in-rd.mdx'
 import A5 from './sections/A5.mdx';
+import SectionTwentyEight from './sections/28-nested-sequences-of-closed-sets.mdx';
 
 
 export interface SectionMetadata {
@@ -233,5 +234,11 @@ export const sections: SectionMetadata[] = [
     title: 'Assignment 5',
     sectionNumber: 'A5',
     component: A5,
+  },
+  {
+    slug: '28-nested-sequences-of-closed-sets',
+    title: '28. Nested Sequences of Closed Sets in Euclidean Space',
+    sectionNumber: '28',
+    component: SectionTwentyEight,
   },
 ];

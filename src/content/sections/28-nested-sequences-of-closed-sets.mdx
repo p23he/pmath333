@@ -1,0 +1,121 @@
+import Definition from '../../components/Definition';
+import Proof from '../../components/Proof';
+import PreviewLink from '../../components/PreviewLink';
+import Proposition from '../../components/Proposition';
+import Remark from '../../components/Remark';
+
+<Definition id="28.1">
+    <Definition.Substatement>
+        <Definition.Substatement.Item id="28.1.1" label="nested-sequence" title="Nested Sequences">
+            A sequence $E_1,E_2,\dots,E_n,\dots$ of subsets of $\R^d$ is said to be nested if
+            $$
+                E_{n+1}\subseteq E_n \qquad \forall n\in\N.
+            $$
+        </Definition.Substatement.Item>
+        <Definition.Substatement.Item id="28.1.2" label="diameters-going-to-zero" title="Diameters Going to Zero">
+            A nested sequence $E_1\supseteq E_2\supseteq\dots\supseteq E_n\dots$ of subsets of $\R^d$ is said to have diameters going to zero if for all $\epsilon>0$, there exist $N\in\N$ and $\vec a\in\R^d$ such that
+            $$
+                E_n\subseteq B_\epsilon(\vec a) \qquad \forall n\geq N.
+            $$
+        </Definition.Substatement.Item>
+    </Definition.Substatement>
+</Definition>
+
+<Remark id="28.2">
+    <Remark.Substatement>
+        <Remark.Substatement.Item id="28.2.1">
+            Let $(\vec x_n)_{n\in\N}$ be a sequence in $\R^d$. Define $E_m=\{\vec x_n\mid n\geq m\}$. Then $(E_m)_{m\in\N}$ is a <PreviewLink reference="nested-sequence">nested sequence</PreviewLink> of subsets of $\R^d$.
+        </Remark.Substatement.Item>
+        <Remark.Substatement.Item id="28.2.2">
+            If $(E_m)_{m\in\N}$ is a <PreviewLink reference="nested-sequence">nested sequence</PreviewLink> of subsets of $\R^d$, then so is $(\overline E_m)_{m\in\N}$. Indeed, since $E_{m+1}\subseteq E_m\subseteq\overline E_m$ and <PreviewLink id="7.1.2">$\overline E_m$ is closed</PreviewLink>, we have $\overline E_{m+1}\subseteq\overline E_m$.
+        </Remark.Substatement.Item>
+        <Remark.Substatement.Item id="28.2.3">
+            If $(E_m)_{m\in\N}$ and $(F_m)_{m\in\N}$ are <PreviewLink reference="nested-sequence">nested sequences</PreviewLink> of subsets of $\R^d$, with $(F_m)_{m\in\N}$ having <PreviewLink reference="diameters-going-to-zero">diameters going to zero</PreviewLink>, and with $E_m\subseteq F_m$ for all $m\in\N$, then $(E_m)_{m\in\N}$ has diameters going to zero. Indeed, for all $\epsilon>0$, there exist $N\in\N$ and $\vec a\in\R^d$ such that $F_m\subseteq B_\epsilon(\vec a)$ for all $m\geq N$, which implies $E_m\subseteq B_\epsilon(\vec a)$ for all $m\geq N$ since $E_m\subseteq F_m$ for all $m\in\N$.
+        </Remark.Substatement.Item>
+    </Remark.Substatement>
+</Remark>
+
+<Proposition id="28.3">
+    Let $(\vec x_n)_{n\in\N}$ be a sequence in $\R^d$. For all $m\in\N$, define $E_m=\{\vec x_n\mid n\geq m\}$. By <PreviewLink id="28.2">Remark 28.2</PreviewLink>, $(\overline E_m)_{m\in\N}$ is a <PreviewLink reference="nested-sequence">nested sequence</PreviewLink> of subsets of $\R^d$. Then $(\vec x_n)_{n\in\N}$ is a <PreviewLink reference="cauchy">Cauchy</PreviewLink> sequence if and only if the nested sequence $(\overline E_m)_{m\in\N}$ has <PreviewLink reference="diameters-going-to-zero">diameters going to zero</PreviewLink>.
+    <Proof>
+        $(\Rightarrow)$: For every $\epsilon>0$, since $(\vec x_n)$ is a Cauchy sequence, there exists $N\in\N$ such that
+        $$
+            \|\vec x_n-\vec x_m\|<\frac{\epsilon}{2}\qquad \forall n,m\geq N.
+        $$
+        This implies
+        $$
+            \vec x_n\in B_{\frac{\epsilon}{2}}(\vec x_N)\qquad \forall n\geq N.
+        $$
+        In other words,
+        $$
+            E_N\subseteq B_{\frac{\epsilon}{2}}(\vec x_N)
+            \implies \overline E_m\subseteq\overline E_N\subseteq\overline{B_{\frac{\epsilon}{2}}(\vec x_N)}\subseteq B_\epsilon(\vec x_N)\qquad \forall m\geq N.
+        $$
+        Hence $(\overline E_m)_{m\in\N}$ has diameters going to zero by definition.
+
+        $(\Leftarrow)$: For every $\epsilon>0$, by assumption there exist $N\in\N$ and $\vec a\in\R^d$ such that
+        $$
+            \overline E_m\subseteq B_{\frac{\epsilon}{2}}(\vec a)\qquad \forall m\geq N.
+        $$
+        In particular, $E_N\subseteq B_{\frac{\epsilon}{2}}(\vec a)$, so for all $n,m\geq N$, since $\vec x_n,\vec x_m\in E_N$, we have $\|\vec x_n-\vec a\|,\|\vec x_m-\vec a\|<\frac{\epsilon}{2}$. Therefore, by the <PreviewLink href="/sections/02-Rn#2.7">Triangle Inequality</PreviewLink>,
+        $$
+            \|\vec x_n-\vec x_m\|\leq\|\vec x_n-\vec a\|+\|\vec a-\vec x_m\|<\frac{\epsilon}{2}+\frac{\epsilon}{2}=\epsilon\qquad \forall n,m\geq N.
+        $$
+        Hence $(\vec x_n)_{n\in\N}$ is a Cauchy sequence.
+    </Proof>
+</Proposition>
+
+<Proposition id="28.4">
+    Let $(F_n)_{n\in\N}$ be a <PreviewLink reference="nested-sequence">nested sequence</PreviewLink> of non-empty, <PreviewLink id="7.1.2">closed</PreviewLink> subsets of $\R^d$, and assume that $(F_n)_{n\in\N}$ has <PreviewLink reference="diameters-going-to-zero">diameters going to zero</PreviewLink>. Then $\bigcap_{n=1}^\infty F_n$ consists of exactly one (i.e., at most and at least one) element.
+    <Proof>
+        (At most one): Suppose $\vec x,\vec x'\in\bigcap_{n=1}^\infty F_n$. By assumption, for every $\epsilon>0$ there exist $N\in\N$ and $\vec a\in\R^d$ such that
+        $$
+            F_n\subseteq B_{\frac{\epsilon}{2}}(\vec a)\qquad \forall n\geq N.
+        $$
+        In particular, $F_N\subseteq B_{\frac{\epsilon}{2}}(\vec a)$. Since $\vec x,\vec x'\in F_N$, we have $\|\vec x-\vec a\|,\|\vec x'-\vec a\|<\frac{\epsilon}{2}$, so
+        $$
+            \|\vec x-\vec x'\|\leq\|\vec x-\vec a\|+\|\vec a-\vec x'\|<\frac{\epsilon}{2}+\frac{\epsilon}{2}=\epsilon.
+        $$
+        Hence $\|\vec x-\vec x'\|<\epsilon$ for every $\epsilon>0$, which implies $\|\vec x-\vec x'\|\leq 0$ (otherwise let $\epsilon=\|\vec x-\vec x'\|$ to get a contradiction). Since $\|\vec x-\vec x'\|\geq0$, it follows that $\|\vec x-\vec x'\|=0$, and so $\vec x=\vec x'$.
+
+        (At least one): For every $n\in\N$, since $F_n\neq\emptyset$ by assumption, we can pick $\vec x_n\in F_n$. Let $E_m=\{\vec x_n\mid n\geq m\}$. Then again by <PreviewLink id="28.2">Remark 28.2</PreviewLink>, $(\overline E_m)$ is a nested sequence.
+
+        For all $m\in\N$ and $n\geq m$, note that $\vec x_n\in F_n\subseteq F_m$, so $E_m\subseteq F_m$. By the closedness of $F_m$ and the fact that <PreviewLink id="7.1.1">the closure is the smallest closed set containing the set</PreviewLink>, $\overline E_m\subseteq F_m$. Since $\overline E_m\subseteq F_m$ for all $m\in\N$, we deduce from <PreviewLink id="28.2.3">Remark 28.2.3</PreviewLink> that $(\overline E_m)_{m\in\N}$ has diameters going to zero, since $(F_m)_{m\in\N}$ does by assumption. Using <PreviewLink id="28.3">Proposition 28.3</PreviewLink>, we get that $(\vec x_n)_{n\in\N}$ is a Cauchy sequence, and thus converges by <PreviewLink id="27.4">Remark 27.4</PreviewLink>.
+
+        Denote the limit by $\vec x$. We will prove that $\vec x\in F_m$ for all $m\in\N$. To see this, note that for every $m\in\N$, $(\vec x_{n+m})_{n\in\N}$ also converges to $\vec x$, and $\vec x_{n+m}\in F_{n+m}\subseteq F_m$ for all $n\in\N$. Hence $(\vec x_{n+m})$ is a sequence in $F_m$ converging to $\vec x$, which implies by <PreviewLink id="A4.4.1">Assignment 4 Problem 4.1</PreviewLink> that $\vec x\in\overline F_m$. Since $F_m$ is closed, we have that $\vec x\in F_m$. Thus we have proved that $\vec x\in F_m$ for all $m\in\N$, that is, $\vec x\in\bigcap_{m=1}^\infty F_m$.
+    </Proof>
+</Proposition>
+
+<Remark id="28.5">
+    Given a <PreviewLink reference="nested-sequence">nested sequence</PreviewLink> $(E_n)_{n\in\N}$ of non-empty subsets of $\R^d$, with the <PreviewLink id="A5.5">diameter</PreviewLink> of a subset of $\R^d$ as defined in <PreviewLink id="A5.5">Assignment 5 Problem 5</PreviewLink>, we have the following, which explains the terminology in Definition 28.1. The sequence $(E_n)_{n\in\N}$ has <PreviewLink reference="diameters-going-to-zero">diameters going to zero</PreviewLink> according to Definition 28.1 if and only if
+    $$
+        \diam E_n\to 0\qquad \text{as }n\to\infty.
+    $$
+    <Proof>
+        $(\Rightarrow)$: For every $\epsilon>0$, since $(E_n)$ has diameters going to zero, there exist $N\in\N$ and $\vec b\in\R^d$ such that
+        $$
+            E_n\subseteq B_{\frac{\epsilon}{3}}(\vec b)\qquad \forall n\geq N.
+        $$
+        This implies that for all $n\geq N$, $E_n$ is <PreviewLink id="A5.5">bounded</PreviewLink>. Since $E_n$ is also non-empty, by <PreviewLink id="A5.5.1">Assignment 5 Problem 5.1</PreviewLink>, $\diam E_n$ exists. Also, $\diam E_n\geq0$, since it exists and any norm is bounded below by $0$.
+
+        Moreover, for all $n\geq N$ and $\vec x,\vec y\in E_n$, by the <PreviewLink href="/sections/02-Rn#2.7">Triangle Inequality</PreviewLink>,
+        $$
+            \|\vec x-\vec y\|\leq\|\vec x-\vec b\|+\|\vec b-\vec y\|\leq\frac{\epsilon}{3}+\frac{\epsilon}{3}=\frac{2\epsilon}{3}.
+        $$
+        Hence $\frac{2\epsilon}{3}$ is an upper bound of $\{\|\vec x-\vec y\|\mid \vec x,\vec y\in E_n\}$ for all $n\geq N$, so
+        $$
+            \diam E_n\leq\frac{2\epsilon}{3}<\epsilon\qquad \forall n\geq N.
+        $$
+        Since $\diam E_n\geq0$, we have $|\diam E_n|<\epsilon$ for all $n\geq N$. Hence $\diam E_n\to0$ as $n\to\infty$.
+
+        $(\Leftarrow)$: By assumption, for every $\epsilon>0$ there exists $N\in\N$ such that
+        $$
+            \diam E_n<\epsilon\qquad \forall n\geq N.
+        $$
+        Take any $\vec a\in E_N$, which is possible since $E_N\neq\emptyset$. For all $n\geq N$ and $\vec x\in E_n$, since $(E_n)_{n\in\N}$ is nested, $\vec x$ also lies in $E_N$, so
+        $$
+            \|\vec x-\vec a\|\leq\diam E_N<\epsilon.
+        $$
+        Thus $\vec x\in B_\epsilon(\vec a)$ for all $n\geq N$ and $\vec x\in E_n$, that is, $E_n\subseteq B_\epsilon(\vec a)$ for all $n\geq N$.
+    </Proof>
+</Remark>
