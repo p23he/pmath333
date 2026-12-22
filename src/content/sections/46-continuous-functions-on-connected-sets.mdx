@@ -55,7 +55,7 @@ import Proof from '../../components/Proof';
 <Example id="46.5">
     Let $m\in\N$. Define $E=\{\vec x\in\R^{m+1}\mid x_1^2+\dots+x_{m+1}^2=1\}$. Then $E$ is <PreviewLink id="11.3">connected</PreviewLink>.
     <Proof>
-        Define $f:\overline{B_1(\vec 0)}\subseteq\R^m\to\R$ by $f(\vec x)=\sqrt{1-x_1^2-\dots-x_m^2}$. Then $f$ is <PreviewLink id="39.3">continuous</PreviewLink> on $\overline{B_1(\vec 0)}$ (<PreviewLink id="A10.3">A10P3</PreviewLink>). Since <PreviewLink id="13.4">$\overline{B_1(\vec 0)}$ is convex</PreviewLink> and hence connected, by <PreviewLink id="46.4">Corollary 46.4</PreviewLink>, $\Gamma_f$ is connected. Note that $\Gamma_f=\{\vec x\in E\mid x_{m+1}\geq0\}=:E_+$.
+        Define $f:\overline{B_1(\vec 0)}\subseteq\R^m\to\R$ by $f(\vec x)=\sqrt{1-x_1^2-\dots-x_m^2}$. Then $f$ is <PreviewLink id="39.3">continuous</PreviewLink> on $\overline{B_1(\vec 0)}$ (<PreviewLink id="A10.3">A10P3</PreviewLink>). Since <PreviewLink id="13.2.1">$\overline{B_1(\vec 0)}$ is convex</PreviewLink> and hence connected, by <PreviewLink id="46.4">Corollary 46.4</PreviewLink>, $\Gamma_f$ is connected. Note that $\Gamma_f=\{\vec x\in E\mid x_{m+1}\geq0\}=:E_+$.
 
         Similarly (using $-\sqrt{1-x_1^2-\dots-x_m^2}$ instead), $\{\vec x\in E\mid x_{m+1}\leq0\}=:E_-$ is connected. Since $E_+\cap E_-\neq\emptyset$, by <PreviewLink id="12.3">Proposition 12.3</PreviewLink> we get that $E=E_+\cup E_-$ is connected.
     </Proof>
