@@ -27,7 +27,7 @@ import Remark from '../../components/Remark';
     </Definition.Substatement>
 </Definition>
 
-<Example id="47.3" numbered={false}>
+<Example id="47.3">
     <img src="/resources/47-3.png" alt="Partition illustration" style={{ width: '100%', maxWidth: '900px', display: 'block', margin: '1rem auto' }} />
 </Example>
 
@@ -70,7 +70,7 @@ import Remark from '../../components/Remark';
         The positive-volume and non-overlapping-interior properties of $\mathcal P'_R$ follow since it is a subcollection of a partition. To see that $R=\bigcup_{P\in\mathcal P'_R}P$, first note that $\bigcup_{P\in\mathcal P'_R}P\subseteq R$ by definition.
 
         On the other hand, since $\bigcup_{P\in\mathcal P'}P=S\supseteq R^o$,
-        $$R^o=\bigcup_{P\in\mathcal P'}P\cap R^o=\bigcup\{P\cap R^o\mid P\in\mathcal P'\text{ and }P\cap R^o\neq\emptyset\}.\tag{*}$$
+        $$R^o=\bigcup_{P\in\mathcal P'}(P\cap R^o)=\bigcup_{\substack{P\in\mathcal P'\\P\cap R^o\neq\emptyset}}(P\cap R^o).\tag{*}$$
         Given $P\in\mathcal P'$ such that $P\cap R^o\neq\emptyset$, we next prove that $P\subseteq R$. Indeed, since $\mathcal P'\leq\mathcal P$, there exists $R_1\in\mathcal P$ such that $P\subseteq R_1$. Thus $R_1\cap R^o\supseteq P\cap R^o\neq\emptyset$, which implies $R_1^o\cap R^o\neq\emptyset$ (otherwise $R_1^o\subseteq\R^n\setminus R^o$ would imply $R_1=\overline{R_1^o}\subseteq\R^n\setminus R^o$). Therefore $R_1=R$ by Definition 47.2.1, so $P\subseteq R$ and $P\in\mathcal P'_R$.
 
         Returning to $(*)$, we get
