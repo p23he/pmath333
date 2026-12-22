@@ -1,0 +1,126 @@
+import Definition from '../../components/Definition';
+import Lemma from '../../components/Lemma';
+import PreviewLink from '../../components/PreviewLink';
+import Proposition from '../../components/Proposition';
+import Proof from '../../components/Proof';
+
+<Definition id="48.1">
+    Let $S$ be a closed $n$-cube with $v(S)>0$ and suppose $f:S\to\R$ is a bounded function. Given a <PreviewLink id="47.2">partition</PreviewLink> $\mathcal P$ of $S$, define
+    $$U(f,\mathcal P)=\sum_{P\in\mathcal P}(\sup_{\vec x\in P}f(\vec x))v(P)\quad\text{and}\quad L(f,\mathcal P)=\sum_{P\in\mathcal P}(\inf_{\vec x\in P}f(\vec x))v(P).$$
+</Definition>
+
+<Lemma id="48.2">
+    Suppose $S,f$ are as above.
+    <Lemma.Substatement>
+        <Lemma.Substatement.Item id="48.2.1">Given <PreviewLink id="47.2">partitions</PreviewLink> $\mathcal P',\mathcal P$ of $S$ such that $\mathcal P'$ <PreviewLink id="47.2.2">refines</PreviewLink> $\mathcal P$, we have $L(f,\mathcal P')\geq L(f,\mathcal P)$ and $U(f,\mathcal P')\leq U(f,\mathcal P)$.</Lemma.Substatement.Item>
+        <Lemma.Substatement.Item id="48.2.2">For any two partitions $\mathcal P,\mathcal P'$ of $S$, we have $L(f,\mathcal P)\leq U(f,\mathcal P')$.</Lemma.Substatement.Item>
+    </Lemma.Substatement>
+    <Proof>
+        We only prove the first inequality, as the second is similar. Given a cube $R\in\mathcal P$, define as in <PreviewLink id="47.6">Lemma 47.6</PreviewLink> $\mathcal P'_R=\{P\in\mathcal P'\mid P\subseteq R\}$. Recall that $\mathcal P'=\bigcup_{R\in\mathcal P}\mathcal P'_R$ and that this is a disjoint union. Thus
+        $$
+            \begin{aligned}
+                L(f,\mathcal P')&=\sum_{R\in\mathcal P}\sum_{P\in\mathcal P'_R}(\inf_{\vec x\in P}f(\vec x))v(P)\\
+                &\geq\sum_{R\in\mathcal P}\sum_{P\in\mathcal P'_R}(\inf_{\vec x\in R}f(\vec x))v(P)\\
+                &=\sum_{R\in\mathcal P}(\inf_{\vec x\in R}f(\vec x))v(R)=L(f,\mathcal P),
+            \end{aligned}
+        $$
+        since $\mathcal P'_R$ is a partition of $R$, by <PreviewLink id="47.4">Remark 47.4</PreviewLink>. For the second assertion, let $\mathcal P''$ be a common refinement of $\mathcal P,\mathcal P'$. Then by the first assertion, $L(f,\mathcal P)\leq L(f,\mathcal P'')$ and $U(f,\mathcal P'')\leq U(f,\mathcal P')$. The desired inequality follows from $L(f,\mathcal P'')\leq U(f,\mathcal P'')$.
+    </Proof>
+</Lemma>
+
+<Definition id="48.3">
+    With $S,f$ as defined in <PreviewLink id="48.1">Definition 48.1</PreviewLink>, define
+    $$
+        \overline{\int}_S f=\inf\{U(f,\mathcal P)\mid\mathcal P\text{ a partition of }S\},\qquad
+        \underline{\int}_S f=\sup\{L(f,\mathcal P)\mid\mathcal P\text{ a partition of }S\}.
+    $$
+    $f$ is said to be integrable on $S$ if $\overline\int_S f=\underline\int_S f$, in which case the common value is denoted $\int_S f$.
+</Definition>
+
+<Lemma id="48.4">
+    $S,f$ as above.
+    <Lemma.Substatement>
+        <Lemma.Substatement.Item id="48.4.1">$\overline\int_S f,\underline\int_S f$ both exist, and $\overline\int_S f\geq\underline\int_S f$.</Lemma.Substatement.Item>
+        <Lemma.Substatement.Item id="48.4.2">$f$ is <PreviewLink id="48.3">integrable</PreviewLink> on $S$ if and only if for every $\epsilon>0$, there exists a <PreviewLink id="47.2">partition</PreviewLink> $\mathcal P$ such that $U(f,\mathcal P)-L(f,\mathcal P)<\epsilon$.</Lemma.Substatement.Item>
+    </Lemma.Substatement>
+    <Proof>
+        The sets
+        $$
+            \{U(f,\mathcal P)\mid\mathcal P\text{ a partition of }S\},\qquad
+            \{L(f,\mathcal P)\mid\mathcal P\text{ a partition of }S\}
+        $$
+        are both non-empty since $S$ always has partitions (for example $\{S\}$).
+
+        Moreover, by <PreviewLink id="48.2.2">Lemma 48.2.2</PreviewLink>, any element in the bottom set is a lower bound for the top, so the latter is bounded below and $\overline\int_S f$ exists. For every partition $\mathcal P$ of $S$, $L(f,\mathcal P)$ is a lower bound of the set for which $\overline\int_S f$ is the infimum, so $L(f,\mathcal P)\leq\overline\int_S f$. That is, $\overline\int_S f$ is an upper bound of the lower sums, so $\underline\int_S f$ exists and $\underline\int_S f\leq\overline\int_S f$.
+
+        ($\Rightarrow$): For every $\epsilon>0$, there exists a partition $\mathcal P$ of $S$ such that $L(f,\mathcal P)>\underline\int_S f-\frac{\epsilon}{2}$ and a partition $\mathcal P'$ such that $U(f,\mathcal P')<\overline\int_S f+\frac{\epsilon}{2}$.
+
+        Let $\mathcal P''$ be a common <PreviewLink id="47.2.2">refinement</PreviewLink> of $\mathcal P$ and $\mathcal P'$. Then by <PreviewLink id="48.2.1">Lemma 48.2.1</PreviewLink>,
+        $$
+            \begin{aligned}
+                U(f,\mathcal P'')-L(f,\mathcal P'')&\leq U(f,\mathcal P')-L(f,\mathcal P)\\
+                &<\overline\int_S f-\underline\int_S f+\epsilon\\
+                &=\epsilon\text{ since $f$ is integrable by assumption.}
+            \end{aligned}
+        $$
+        ($\Leftarrow$): For every $\epsilon>0$, by assumption there exists a partition $\mathcal P$ of $S$ such that $U(f,\mathcal P)-L(f,\mathcal P)<\epsilon$. Since $U(f,\mathcal P)\geq\overline\int_S f\geq\underline\int_S f\geq L(f,\mathcal P)$, we deduce
+        $$\overline\int_S f-\underline\int_S f\leq U(f,\mathcal P)-L(f,\mathcal P)<\epsilon.$$
+        Since $\epsilon$ is arbitrary, $\overline\int_S f=\underline\int_S f$.
+    </Proof>
+</Lemma>
+
+<Proposition id="48.5">
+    Let $S$ be a closed $n$-cube with $v(S)>0$. Suppose $f,g$ are <PreviewLink id="48.3">integrable</PreviewLink> on $S$.
+    <Proposition.Substatement>
+        <Proposition.Substatement.Item id="48.5.1">$f+g$ is integrable on $S$, and $\int_S(f+g)=\int_S f+\int_S g$.</Proposition.Substatement.Item>
+        <Proposition.Substatement.Item id="48.5.2">$cf$ is integrable on $S$, and $\int_S cf=c\int_Sf$ for $c\in\R$.</Proposition.Substatement.Item>
+    </Proposition.Substatement>
+    <Proof>
+        First note that for any subset $P\subseteq S$, since
+        $$f(\vec x)+g(\vec x)\leq\sup_Pf+\sup_Pg\qquad\forall\vec x\in P,$$
+        we have $\sup_P(f+g)\leq\sup_Pf+\sup_Pg$. Similarly, $\inf_P(f+g)\geq\inf_Pf+\inf_Pg$.
+
+        Next, if $c\geq0$, then by <PreviewLink id="Midterm.2">Midterm P2</PreviewLink> $\sup_P(cf)=c\cdot\sup_P(f)$. Similarly, $\inf_P(cf)=c\cdot\inf_Pf$ for all $c\geq0$.
+
+        On the other hand, by <PreviewLink id="22.4">Remark 22.4</PreviewLink>, $\sup_P(-f)=-\inf_Pf$. Hence for every $c<0$,
+        $$\sup_P(cf)=\sup_P(-|c|f)=-\inf_P(|c|f)=-|c|\inf_Pf=c\cdot\inf_Pf.$$
+        Similarly, $\inf_P(cf)=c\cdot\sup_Pf$ for all $c<0$.
+
+        For any two <PreviewLink id="47.2">partitions</PreviewLink> $\mathcal P$ and $\mathcal P'$ of $S$, let $\mathcal P''$ be a common <PreviewLink id="47.2.2">refinement</PreviewLink>. Then
+        $$
+            \begin{aligned}
+                \overline\int_S(f+g)&\leq U(f+g,\mathcal P'')\\
+                &\leq U(f,\mathcal P'')+U(g,\mathcal P'')\\
+                &\leq U(f,\mathcal P)+U(g,\mathcal P').
+            \end{aligned}
+        $$
+        Therefore $\overline\int_S(f+g)-U(f,\mathcal P)$ is a lower bound for the upper sums of $g$, so
+        $$\overline\int_S(f+g)-\overline\int_Sg\leq U(f,\mathcal P).$$
+        Since $\mathcal P$ is arbitrary,
+        $$\overline\int_S(f+g)\leq\overline\int_Sf+\overline\int_Sg.$$
+        A similar argument, using the lower-sum inequality, gives
+        $$\underline\int_S(f+g)\geq\underline\int_Sf+\underline\int_Sg.$$
+        Since $f$ and $g$ are integrable, their upper and lower integrals agree, so
+        $$\overline\int_S(f+g)\leq\int_Sf+\int_Sg\leq\underline\int_S(f+g).$$
+        By <PreviewLink id="48.4.1">Lemma 48.4.1</PreviewLink>, the reverse inequality always holds, so $f+g$ is integrable and $\int_S(f+g)=\int_Sf+\int_Sg$.
+
+        In the case $c\geq0$, for any partition $\mathcal P$ of $S$,
+        $$U(cf,\mathcal P)=cU(f,\mathcal P),\qquad L(cf,\mathcal P)=cL(f,\mathcal P).$$
+        Hence, by <PreviewLink id="Midterm.2">Midterm P2</PreviewLink> again,
+        $$\overline\int_Scf=c\overline\int_Sf,\qquad\underline\int_Scf=c\underline\int_Sf.$$
+        Since $f$ is integrable, $\overline\int_Scf=\underline\int_Scf=c\int_Sf$, so $cf$ is integrable and $\int_Scf=c\int_Sf$.
+
+        If $c<0$, for every partition $\mathcal P$ we have
+        $$U(cf,\mathcal P)=cL(f,\mathcal P),\qquad L(cf,\mathcal P)=cU(f,\mathcal P).$$
+        Thus
+        $$
+            \begin{aligned}
+                \overline\int_Scf&=\inf\{cL(f,\mathcal P)\mid\mathcal P\text{ partitions }S\}\\
+                &=c\sup\{L(f,\mathcal P)\mid\mathcal P\text{ partitions }S\}\\
+                &=c\underline\int_Sf=c\int_Sf.
+            \end{aligned}
+        $$
+        Similarly, $\underline\int_Scf=c\overline\int_Sf=c\int_Sf$. Therefore $cf$ is integrable and $\int_Scf=c\int_Sf$.
+    </Proof>
+</Proposition>
+

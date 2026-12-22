@@ -1,0 +1,63 @@
+import Corollary from '../../components/Corollary';
+import Example from '../../components/Example';
+import PreviewLink from '../../components/PreviewLink';
+import Proposition from '../../components/Proposition';
+import Proof from '../../components/Proof';
+
+<Proposition id="46.1">
+    Let $A$ be a <PreviewLink id="11.3">connected</PreviewLink> subset of $\R^n$. Suppose $f:A\to\R^n$ is <PreviewLink id="39.3">continuous</PreviewLink> on $A$. Then $f(A)$ is connected.
+    <Proof>
+        Suppose $f(A)=E\cup F$ where $E\cap F=\emptyset$ and $E,F$ are both <PreviewLink id="10.3">open relative</PreviewLink> to $f(A)$. We will prove that either $E=\emptyset$ or $F=\emptyset$.
+
+        Since $E,F$ are both open relative to $f(A)$, there exists $V,W$ <PreviewLink id="4.1.1">open</PreviewLink> in $\R^n$ such that $E=V\cap f(A), F=W\cap f(A)$. This implies $f^{-1}(E)=f^{-1}(V), f^{-1}(F)=f^{-1}(W)$. Thus by continuity of $f$ and <PreviewLink id="38.4">Lemma 38.4</PreviewLink>, $f^{-1}(E)$ and $f^{-1}(F)$ are both open relative to $A$. Moreover,
+        $$
+            \begin{aligned}
+                f^{-1}(E)\cup f^{-1}(F)&=f^{-1}(E\cup F)=f^{-1}(f(A))=A,\\
+                f^{-1}(E)\cap f^{-1}(F)&=f^{-1}(E\cap F)=f^{-1}(\emptyset)=\emptyset.
+            \end{aligned}
+        $$
+        Hence by the connectedness of $A$, either $f^{-1}(E)=\emptyset$ or $f^{-1}(F)=\emptyset$. In the former case, since $E\subseteq f(A)$, we have $E=f(f^{-1}(E))=\emptyset$. Similarly, in the case $f^{-1}(F)=\emptyset$ we get $F=\emptyset$.
+    </Proof>
+</Proposition>
+
+<Corollary id="46.2" title="Intermediate Value Theorem; IVT">
+    Let $A$ be a <PreviewLink id="11.3">connected</PreviewLink> subset of $\R^m$ and $f:A\to\R$ a <PreviewLink id="39.3">continuous</PreviewLink> function on $A$. Suppose $\vec x_0,\vec x_1\in A$ are such that $f(\vec x_0)<f(\vec x_1)$. Then $[f(\vec x_0),f(\vec x_1)]\subseteq f(A)$.
+    <Proof>
+        Suppose by contradiction that $\exists c\in[f(\vec x_0),f(\vec x_1)]$ such that $c\notin f(A)$. Then we must have $f(\vec x_0)<c<f(\vec x_1)$.
+
+        Let $E=f(A)\cap(-\infty,c)$ and $F=f(A)\cap(c,\infty)$. Since $c\notin f(A)$, we have $f(A)=E\cup F$. Also, $E\cap F=\emptyset$, and $E,F$ are both <PreviewLink id="10.3">open relative</PreviewLink> to $f(A)$ since $(-\infty,c)$ and $(c,\infty)$ are both <PreviewLink id="4.1.1">open</PreviewLink> in $\R$.
+
+        Finally, since $f(\vec x_0)\in E$ and $f(\vec x_1)\in F$, both $E,F$ are non-empty. By these facts, $f(A)$ is <PreviewLink id="11.1">disconnected</PreviewLink>, but since $A$ is connected and $f$ is continuous on $A$, this contradicts <PreviewLink id="46.1">Proposition 46.1</PreviewLink>.
+    </Proof>
+</Corollary>
+
+<Corollary id="46.3">
+    Let $f:[0,1]\to\R$ be a <PreviewLink id="39.3">continuous</PreviewLink> function on $[0,1]$, with $0\leq f(x)\leq 1$ for all $x\in[0,1]$. Then $\exists x_*\in[0,1]$ such that $f(x_*)=x_*$.
+    <Proof>
+        Assume by contradiction that $f(x)\neq x$ for all $x\in[0,1]$. Define $g:[0,1]\to\R$ by $g(x)=x-f(x)$. Then $g$ is continuous and non-vanishing on $[0,1]$.
+        $$
+            \begin{aligned}
+                &\implies \text{ so is }|g|\text{ (continuity comes from }\text{<PreviewLink id="40.2">Example 40.2</PreviewLink> and <PreviewLink id="40.6">Proposition 40.6</PreviewLink>)}\\
+                &\implies \text{ (<PreviewLink id="40.5.3">Proposition 40.5.3</PreviewLink> + <PreviewLink id="40.5.4">Proposition 40.5.4</PreviewLink>) }h=\frac{g}{|g|}\text{ is continuous on }[0,1].
+            \end{aligned}
+        $$
+        Now since $f(0)>0$ and $f(1)<1$, we have $h(0)=-1, h(1)=1$, and since $h([0,1])\subseteq\{-1,1\}$ by definition of $h$, we in fact have $h([0,1])=\{-1,1\}$. Since $[0,1]$ is connected but $\{-1,1\}$ is not, we obtain a contradiction to <PreviewLink id="46.1">Proposition 46.1</PreviewLink>.
+    </Proof>
+</Corollary>
+
+<Corollary id="46.4">
+    Let $A\subseteq\R^m$ be <PreviewLink id="11.3">connected</PreviewLink> and suppose $f:A\to\R^n$ is <PreviewLink id="39.3">continuous</PreviewLink> on $A$. Define $\Gamma_f=\{(\vec x,f(\vec x))\mid\vec x\in A\}$ ("the graph of $f$"). Then $\Gamma_f$ is connected.
+    <Proof>
+        Define $F:A\to\R^{m+n}$ by $F(\vec x)=(\vec x,f(\vec x))$. Then $F$ is continuous on $A$ (for every $\vec x_0\in A$ and sequence $(\vec x_n)$ in $A$ <PreviewLink id="23.1.1">converging</PreviewLink> to $\vec x_0$, by continuity of $f$ at $\vec x_0$, $f(\vec x_n)\to f(\vec x_0)$, so $F(\vec x_n)=(\vec x_n,f(\vec x_n))\to(\vec x_0,f(\vec x_0))=F(\vec x_0)$). Since $\Gamma_f=F(A)$ and $A$ is connected, we get from <PreviewLink id="46.1">Proposition 46.1</PreviewLink> that $\Gamma_f$ is connected.
+    </Proof>
+</Corollary>
+
+<Example id="46.5">
+    Let $m\in\N$. Define $E=\{\vec x\in\R^{m+1}\mid x_1^2+\dots+x_{m+1}^2=1\}$. Then $E$ is <PreviewLink id="11.3">connected</PreviewLink>.
+    <Proof>
+        Define $f:\overline{B_1(\vec 0)}\subseteq\R^m\to\R$ by $f(\vec x)=\sqrt{1-x_1^2-\dots-x_m^2}$. Then $f$ is <PreviewLink id="39.3">continuous</PreviewLink> on $\overline{B_1(\vec 0)}$ (<PreviewLink id="A10.3">A10P3</PreviewLink>). Since <PreviewLink id="13.4">$\overline{B_1(\vec 0)}$ is convex</PreviewLink> and hence connected, by <PreviewLink id="46.4">Corollary 46.4</PreviewLink>, $\Gamma_f$ is connected. Note that $\Gamma_f=\{\vec x\in E\mid x_{m+1}\geq0\}=:E_+$.
+
+        Similarly (using $-\sqrt{1-x_1^2-\dots-x_m^2}$ instead), $\{\vec x\in E\mid x_{m+1}\leq0\}=:E_-$ is connected. Since $E_+\cap E_-\neq\emptyset$, by <PreviewLink id="12.3">Proposition 12.3</PreviewLink> we get that $E=E_+\cup E_-$ is connected.
+    </Proof>
+</Example>
+

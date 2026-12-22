@@ -56,6 +56,10 @@ import SectionFortyThree from './sections/43-uniform-continuity-ii-limits-i.mdx'
 import SectionFortyFour from './sections/44-limits-ii-uniform-convergence-i.mdx';
 import SectionFortyFive from './sections/45-uniform-convergence-ii.mdx';
 import A11 from './sections/A11.mdx';
+import SectionFortySix from './sections/46-continuous-functions-on-connected-sets.mdx';
+import SectionFortySeven from './sections/47-partitions.mdx';
+import SectionFortyEight from './sections/48-integrability.mdx';
+import SectionFortyNine from './sections/49-continuity-and-integrability.mdx';
 
 
 export interface SectionMetadata {
@@ -408,5 +412,29 @@ export const sections: SectionMetadata[] = [
     title: 'Assignment 11',
     sectionNumber: 'A11',
     component: A11,
+  },
+  {
+    slug: '46-continuous-functions-on-connected-sets',
+    title: '46. Continuous Functions on Connected Sets',
+    sectionNumber: '46',
+    component: SectionFortySix,
+  },
+  {
+    slug: '47-partitions',
+    title: '47. Partitions',
+    sectionNumber: '47',
+    component: SectionFortySeven,
+  },
+  {
+    slug: '48-integrability',
+    title: '48. Integrability',
+    sectionNumber: '48',
+    component: SectionFortyEight,
+  },
+  {
+    slug: '49-continuity-and-integrability',
+    title: '49. Continuity and Integrability',
+    sectionNumber: '49',
+    component: SectionFortyNine,
   },
 ];

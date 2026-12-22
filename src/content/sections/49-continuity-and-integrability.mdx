@@ -1,0 +1,72 @@
+import Example from '../../components/Example';
+import PreviewLink from '../../components/PreviewLink';
+import Proposition from '../../components/Proposition';
+import Proof from '../../components/Proof';
+import Remark from '../../components/Remark';
+
+<Proposition id="49.1">
+    Let $S$ be a closed $n$-cube with $v(S)>0$, and $f:S\to\R$ a <PreviewLink id="39.3">continuous</PreviewLink> function on $S$. Then $f$ is <PreviewLink id="48.3">integrable</PreviewLink> on $S$.
+    <Proof>
+        Write $S=[a_1,b_1]\times\dots\times[a_n,b_n]$. Since $S$ is <PreviewLink id="36.4">closed and bounded, it is compact</PreviewLink>, $f$ is <PreviewLink id="39.2">bounded</PreviewLink> and <PreviewLink id="42.4">uniformly continuous</PreviewLink>.
+
+        Given $\epsilon>0$, by <PreviewLink id="42.1">uniform continuity</PreviewLink>, there exists $\delta>0$ such that $|f(\vec x)-f(\vec y)|<\frac{\epsilon}{1+v(S)}$ for all $\vec x,\vec y\in S$ such that $\|\vec x-\vec y\|<\delta$.
+
+        Then for any subset $P\subseteq S$ with $\diam P<\delta$, we have
+        $$\sup_{\vec x\in P}f(\vec x)\leq\inf_{\vec x\in P}f(\vec x)+\frac{\epsilon}{1+v(S)}.\tag{*}$$
+        Now for $i\in\{1,\dots,n\}$, choose $N_i\in\N$ such that $\frac{b_i-a_i}{N_i}<\frac{\delta}{\sqrt n}$. Let
+        $$\mathcal P_i=\left\{\left[a_i+\frac{k-1}{N_i}(b_i-a_i),a_i+\frac{k}{N_i}(b_i-a_i)\right]\mid k=1,\dots,N_i\right\}$$
+        and
+        $$\mathcal P=\{I_1\times\dots\times I_n\mid I_1\in\mathcal P_1,\dots,I_n\in\mathcal P_n\}.$$
+        Each $P\in\mathcal P$ satisfies $\diam P<\delta$: for $\vec x,\vec x'\in P$ and $i\in\{1,\dots,n\}$,
+        $$|x_i-x_i'|\leq\diam I_i\leq\frac{b_i-a_i}{N_i}<\frac{\delta}{\sqrt n},$$
+        so
+        $$\|\vec x-\vec x'\|^2=\sum_{i=1}^n|x_i-x_i'|^2<n\cdot\frac{\delta^2}{n}=\delta^2.$$
+        Thus by $(*)$ and <PreviewLink id="47.4">Remark 47.4</PreviewLink>,
+        $$
+            U(f,\mathcal P)-L(f,\mathcal P)
+            \leq\frac{\epsilon}{1+v(S)}\sum_{P\in\mathcal P}v(P)
+            =\frac{\epsilon}{1+v(S)}v(S)<\epsilon.
+        $$
+        Thus $f$ is integrable by <PreviewLink id="48.4.2">Lemma 48.4.2</PreviewLink>.
+    </Proof>
+</Proposition>
+
+<Example id="49.2">
+    Suppose $f:[0,1]\to\R$ is a bounded function which is <PreviewLink id="39.3">continuous</PreviewLink> on $[0,1]$ except at a finite set $\{a_1,\dots,a_k\}\subseteq[0,1]$. Then $f$ is <PreviewLink id="48.3">integrable</PreviewLink> on $[0,1]$.
+    <Proof>
+        By boundedness of $f$, there exists $M>0$ such that $|f(x)|\leq M$ for all $x\in[0,1]$. Hence for every subset $P\subseteq[0,1]$, $\sup_Pf-\inf_Pf\leq2M$.
+
+        Let $r=\frac13\min\{|a_i-a_j|\mid i,j\in\{1,\dots,k\},i\neq j\}$, so that $\overline{B_r(a_1)},\dots,\overline{B_r(a_k)}$ are mutually disjoint. Given $\epsilon>0$, let
+        $$V_i=[0,1]\cap\left(a_i-\min\left\{r,\frac{\epsilon}{8kM}\right\},a_i+\min\left\{r,\frac{\epsilon}{8kM}\right\}\right),$$
+        $$P_i=[0,1]\cap\left[a_i-\min\left\{r,\frac{\epsilon}{8kM}\right\},a_i+\min\left\{r,\frac{\epsilon}{8kM}\right\}\right].$$
+        More precisely,
+        $$\sum_{i=1}^k(\sup_{P_i}f-\inf_{P_i}f)v(P_i)\leq2M\sum_{i=1}^kv(P_i)\leq2M\cdot k\cdot\frac{\epsilon}{4kM}=\frac{\epsilon}{2}.\tag{1}$$
+        Note that $\{P_1,\dots,P_k\}$ is not yet a partition of $[0,1]$. Nonetheless, for every $\delta>0$ we can find a partition $\mathcal P$ of $[0,1]$ such that $P_1,\dots,P_k\in\mathcal P$ and $\diam P<\delta$ for every $P\in\mathcal P\setminus\{P_1,\dots,P_k\}$.
+
+        By assumption, $f$ is continuous on $[0,1]\setminus\bigcup_{i=1}^kV_i$. Since the latter is compact, $f$ is uniformly continuous on it by <PreviewLink id="42.4">Proposition 42.4</PreviewLink>. Hence there exists $\delta>0$ such that
+        $$|f(x)-f(x')|<\frac{\epsilon}{3}\qquad\forall x,x'\in[0,1]\setminus\bigcup_{i=1}^kV_i\text{ with }|x-x'|<\delta.\tag{2}$$
+        With this $\delta$, let $\mathcal P$ be a partition as above. Then for every $P\in\mathcal P\setminus\{P_1,\dots,P_k\}$, (2) gives $\sup_Pf-\inf_Pf\leq\frac{\epsilon}{3}$, and therefore
+        $$\sum_{P\in\mathcal P\setminus\{P_1,\dots,P_k\}}(\sup_Pf-\inf_Pf)v(P)\leq\frac{\epsilon}{3}\sum_{P\in\mathcal P\setminus\{P_1,\dots,P_k\}}v(P)\leq\frac{\epsilon}{3}v([0,1]).\tag{3}$$
+        Combining (1) and (3), we get
+        $$U(f,\mathcal P)-L(f,\mathcal P)\leq\frac{\epsilon}{3}+\frac{\epsilon}{2}<\epsilon.$$
+        By <PreviewLink id="48.4.2">Lemma 48.4.2</PreviewLink>, $f$ is integrable on $[0,1]$.
+    </Proof>
+</Example>
+
+<Example id="49.3" title="Dirichlet Function">
+    Define $f:[0,1]\to\R$ by
+    $$f(x)=\begin{cases}1&x\in\Q,\\0&x\notin\Q.\end{cases}$$
+    Then $f$ is not <PreviewLink id="48.3">integrable</PreviewLink> on $[0,1]$.
+    <Proof>
+        Given any <PreviewLink id="47.2">partition</PreviewLink> $\mathcal P$ of $[0,1]$ and $P\in\mathcal P$, since $v(P)>0$ we have $P^o\neq\emptyset$, so by Lecture 18, $P\cap\Q\neq\emptyset$ and $P\setminus\Q\neq\emptyset$. Thus $\sup_Pf\geq1$ and $\inf_Pf\leq0$, which implies
+        $$U(f,\mathcal P)-L(f,\mathcal P)=\sum_{P\in\mathcal P}(\sup_Pf-\inf_Pf)v(P)\geq1.$$
+        Thus the difference is at least $1$ for every partition, so by <PreviewLink id="48.4.2">Lemma 48.4.2</PreviewLink>, $f$ is not integrable on $[0,1]$.
+    </Proof>
+</Example>
+
+<Remark id="49.4">
+    In general, for a bounded function $f:[0,1]\to\R$ to be <PreviewLink id="48.3">integrable</PreviewLink>, the set of points at which $f$ is <PreviewLink id="39.3">discontinuous</PreviewLink>, $D(f)$, needs to have "measure zero" in the sense that for every $\epsilon>0$, there exists an at most <PreviewLink id="32.1">countable</PreviewLink> collection $\{I_i\}_{i\in\N}$ of <PreviewLink id="4.1.1">open</PreviewLink> intervals such that
+    $$D(f)\subseteq\bigcup_{i=1}^{\infty}I_i\quad\text{and}\quad\sum_{i=1}^{\infty}v(I_i)=\sup_{n\in\N}\sum_{i=1}^nv(I_i)<\epsilon.$$
+    A similar criterion holds for bounded functions on other <PreviewLink id="4.1.2">closed</PreviewLink> $n$-cubes than $[0,1]$.
+</Remark>
+
