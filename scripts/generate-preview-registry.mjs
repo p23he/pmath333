@@ -13,6 +13,7 @@ const previewLinkPattern = /<\/?PreviewLink\b[^>]*\/?\s*>/g;
 function normalizePreviewText(lines) {
   return lines
     .map((line) => line.replace(previewLinkPattern, '').trim())
+    .map((line) => line.replace(/<\/?(?:ol|ul|li|strong|em|p)(?:\s+[^>]*)?>/gi, ''))
     .filter(Boolean)
     .join('\n')
     .replace(/[ \t]+/g, ' ')
@@ -95,6 +96,11 @@ async function buildEntries() {
         // Nested substatement containers are part of the preview. Proofs and
         // closing tags mark the end of the preview content.
         if (!inMathBlock && trimmed.startsWith('<')) {
+          if (/^<li\b/i.test(trimmed)) {
+            foundContent = true;
+            contentLines.push(trimmed);
+            continue;
+          }
           if (trimmed === `</${tagName}>` || /^<(Proof|[A-Za-z]+WithSubresults)\b/.test(trimmed)) {
             break;
           }

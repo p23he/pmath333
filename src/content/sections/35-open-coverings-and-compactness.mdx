@@ -1,0 +1,74 @@
+import Corollary from '../../components/Corollary';
+import Definition from '../../components/Definition';
+import Example from '../../components/Example';
+import PreviewLink from '../../components/PreviewLink';
+import Proposition from '../../components/Proposition';
+import Proof from '../../components/Proof';
+import Remark from '../../components/Remark';
+
+<Definition id="35.1">
+    Let $E\subseteq\R^d$.
+    <Definition.Substatement>
+        <Definition.Substatement.Item id="35.1.1" label="open-covering" title="Open Coverings">
+            An open covering of $E$ is a collection $\mathcal U$ of <PreviewLink id="4.1.1">open</PreviewLink> subsets of $\R^d$ such that
+            $$
+                E\subseteq\bigcup_{V\in\mathcal U}V.
+            $$
+        </Definition.Substatement.Item>
+        <Definition.Substatement.Item id="35.1.2" label="subcovering" title="Subcoverings">
+            Given an open covering $\mathcal U$ of $E$, a subcovering of $\mathcal U$ is a subcollection $\mathcal U'\subseteq\mathcal U$ such that $E\subseteq\bigcup_{V\in\mathcal U'}V$.
+        </Definition.Substatement.Item>
+    </Definition.Substatement>
+</Definition>
+
+<Remark id="35.2" numbered={false}>
+    In the above terminology, <PreviewLink id="34.4">Proposition 34.4</PreviewLink> says that every open covering of $E$ has an at most countable subcovering.
+</Remark>
+
+<Definition id="35.2b" label="compact">
+    Let $E\subseteq\R^d$. $E$ is said to be compact if every open covering of $E$ has a finite subcovering.
+</Definition>
+
+<Proposition id="35.3">
+    Let $E\subseteq\R^d$ be <PreviewLink id="35.2b">compact</PreviewLink> and suppose $F$ is an infinite subset of $E$. Then $\exists\vec x\in E$ such that $B_r(\vec x)\cap F$ is infinite for every $r>0$.
+    <Proof>
+        Suppose towards a contradiction that $\forall \vec x\in E,\exists r_{\vec x}>0$ such that $B_{r_{\vec x}}(\vec x)\cap F$ is finite. Then $\mathcal U:=\{B_{r_{\vec x}}(\vec x)\mid\vec x\in E\}$ is an <PreviewLink id="35.1.1">open covering</PreviewLink> of $E$. By compactness of $E$, $\exists$ a finite subcollection $\mathcal U'\subseteq\mathcal U$ such that
+        $$
+            E\subseteq\bigcup_{V\in\mathcal U'}V
+            \implies
+            F=F\cap E\subseteq\bigcup_{V\in\mathcal U'}V\cap F
+            \subseteq F
+            \implies
+            F=\bigcup_{V\in\mathcal U'}V\cap F.
+        $$
+        For every $V\in\mathcal U'$, $V\cap F$ is finite by the definition of $\mathcal U$. Thus $F$ is the union of a finite collection of finite sets, so $F$ is finite, a contradiction.
+    </Proof>
+</Proposition>
+
+<Corollary id="35.4">
+    Let $E\subseteq\R^d$ be compact. Then every sequence in $E$ has a <PreviewLink id="23.1.1">convergent</PreviewLink> <PreviewLink id="29.1">subsequence</PreviewLink> with limit in $E$.
+    <Proof>
+        Let $(\vec a_n)_{n\in\N}$ be a sequence in $E$ and define $F=\{\vec a_n\mid n\in\N\}\subseteq E$. If $F$ is finite, then $\exists\vec x\in F$ such that $\vec a_n=\vec x$ for infinitely many $n\in\N$. By the <PreviewLink id="29.4">subsequence extraction lemma</PreviewLink> applied with $E_m=\{\vec x\}$ for all $m$, $\exists$ a subsequence $(\vec a_{f(k)})$ such that $\vec a_{f(k)}=\vec x$ for all $k\in\N$. Thus this subsequence converges to $\vec x\in F\subseteq E$.
+
+        If $F$ is infinite, by <PreviewLink id="35.3">Proposition 35.3</PreviewLink>, $\exists\vec x\in E$ such that $B_r(\vec x)\cap F$ is infinite for every $r>0$. In particular, $\vec a_n\in B_r(\vec x)$ for infinitely many $n$ for every $r>0$, so by <PreviewLink id="A6.3">Assignment 6 Problem 3</PreviewLink>, $(\vec a_n)$ has a subsequence converging to $\vec x$.
+    </Proof>
+</Corollary>
+
+<Remark id="35.4b" numbered={false}>
+    $(\vec a_n)_{n\in\N}$ is actually a function $a:\N\to E$ and $B_r(\vec x)\cap F$ is a subset of the image of $a$. Thus
+    $$
+        B_r(\vec x)\cap F=a\left(a^{-1}(B_r(\vec x)\cap F)\right),
+    $$
+    and if $B_r(\vec x)\cap F$ is infinite then $a^{-1}(B_r(\vec x)\cap F)$ is infinite.
+</Remark>
+
+<Remark id="35.4a" numbered={false}>
+    <PreviewLink id="35.4">Corollary 35.4</PreviewLink> is the starting point of a closer look at the Bolzano-Weierstrass theorem. To continue, we need to figure out exactly which subsets of $\R^d$ are compact. We begin with a basic example.
+</Remark>
+
+<Example id="35.5">
+    $E=\{\vec x_1,\dots,\vec x_N\}$, for some $N\in\N$ and $\vec x_1,\dots,\vec x_N\in\R^d$. Then $E$ is compact.
+    <Proof>
+        Given an <PreviewLink id="35.1.1">open covering</PreviewLink> $\mathcal U$ of $E$, for every $k\in\{1,\dots,N\}$ choose $V_k\in\mathcal U$ such that $\vec x_k\in V_k$. Then $\{V_1,\dots,V_N\}$ is a finite subcollection covering $E$.
+    </Proof>
+</Example>

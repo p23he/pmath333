@@ -1,0 +1,89 @@
+import Example from '../../components/Example';
+import Lemma from '../../components/Lemma';
+import PreviewLink from '../../components/PreviewLink';
+import Proposition from '../../components/Proposition';
+import Proof from '../../components/Proof';
+import Remark from '../../components/Remark';
+
+<Lemma id="34.1">
+    The following are equivalent:
+    <ol>
+        <li id="34.1.1">$E$ is at most <PreviewLink id="32.1">countable</PreviewLink>.</li>
+        <li id="34.1.2">$\exists$ an injection $f:E\to\N$.</li>
+    </ol>
+    <Proof>
+        $(1\implies2)$: If $E=\emptyset$, there is a unique function $f:E\to\N$ and it is injective. If $E$ is non-empty but finite, then $\exists N\in\N$ and a bijection $f:E\to\{1,\dots,N\}$. Since $g:\{1,\dots,N\}\to\N$ is an injection, $g\circ f:E\to\N$ is an injection. If $E$ is countable then there is even a bijection $f:E\to\N$. $(2\implies1)$ is <PreviewLink id="32.5">Corollary 32.5</PreviewLink>.
+    </Proof>
+</Lemma>
+
+<Remark id="34.1a" numbered={false}>
+    A function from $A$ to $B$ is in fact a subset $C\subseteq A\times B$ with the property that $\forall a\in A,\exists$ a unique $b\in B$ such that $(a,b)\in C$. When $A=\emptyset$, taking $C=\emptyset$ gives a function from $\emptyset$ to $B$.
+</Remark>
+
+<Lemma id="34.2" title="Consequence of Corollary 33.3.2">
+    Let $A$ be at most countable, and suppose $\forall \vec a\in A$ we have an at most countable set $E_{\vec a}$. Then $E\defeq\bigcup_{\vec a\in A}E_{\vec a}$ is at most countable.
+    <Proof>
+        If $A$ is empty then $E=\emptyset$. If $A\neq\emptyset$ but finite, then $\exists$ a bijection $f:\{1,\dots,N\}\to A$ for some $N\in\N$. Write $F_n=E_{f(n)} \ \forall n\leq N$ and define $F_n=\emptyset \ \forall n>N$. By <PreviewLink id="33.3.2">Corollary 33.3.2</PreviewLink>,
+        $$
+            E=\bigcup_{n=1}^N F_n=\bigcup_{n=1}^\infty F_n
+        $$
+        is at most countable since each $F_n$ is.\\\\
+        If $A$ is countable then $\exists$ a bijection $g:\N\to A$. Again by <PreviewLink id="33.3.2">Corollary 33.3.2</PreviewLink>, $E=\bigcup_{n=1}^\infty E_{g(n)}$ is at most countable, since each $E_{g(n)}$ is.
+    </Proof>
+</Lemma>
+
+<Example id="34.3">
+    Let
+    $$
+        E=\{(a_n)_{n\in\N}\mid a_n=0\text{ or }1\ \forall n\in\N
+        \text{ and }\exists N\in\N\text{ such that }a_n=a_N\ \forall n\geq N\}.
+    $$
+    Then $E$, the set of binary sequences that are eventually constant, is <PreviewLink id="32.1">countable</PreviewLink>.
+    <Proof>
+        The set $\{(1,0,0,0,\dots),(0,1,0,0,\dots),(0,0,1,0,\dots),\dots\}$ is an infinite subset of $E$, so it remains to prove that $E$ is at most countable. For $N\in\N$ and $j\in\{0,1\}$, let
+        $$
+            E_{N,j}\defeq\{(a_n)_{n\in\N}\mid a_n=0\text{ or }1\ \forall n\in\N,\ a_n=j\ \forall n>N\}.
+        $$
+        Then $E=\bigcup_{(N,j)\in\N\times\{0,1\}}E_{N,j}$. Moreover, for every $(N,j)$,
+        $$
+            f_{N,j}:E_{N,j}\to\{0,1\}^N,\qquad
+            (a_n)_{n\in\N}\mapsto(a_1,\dots,a_N)
+        $$
+        is a bijection. Indeed, each $(C_1,\dots,C_N)\in\{0,1\}^N$ determines the sequence $a_n=C_n$ for $n\leq N$ and $a_n=j$ for $n>N$, and equality of the first $N$ terms forces equality of the sequences. Thus $E_{N,j}$ is finite. Since $\N\times\{0,1\}$ is countable and each $E_{N,j}$ is finite, <PreviewLink id="34.2">Lemma 34.2</PreviewLink> shows that $E$ is at most countable.
+    </Proof>
+</Example>
+
+<Proposition id="34.4">
+    Let $E\subseteq\R^d$ be <PreviewLink id="32.1">uncountable</PreviewLink>. Then $\exists\vec x\in E$ such that $B_r(\vec x)\cap E$ is uncountable for every $r>0$.
+    <Proof>
+        Assume towards a contradiction that for every $\vec x\in E$, there exists $r_{\vec x}>0$ such that $B_{r_{\vec x}}(\vec x)\cap E$ is at most countable. Let $\mathcal U\defeq\{B_{r_{\vec x}}(\vec x)\mid\vec x\in E\}$. Then $\mathcal U$ is a collection of open sets whose union contains $E$. By <PreviewLink id="34.5">Proposition 34.5</PreviewLink>, there is an at most countable subcollection $\mathcal U'\subseteq\mathcal U$ whose union still contains $E$. Hence
+        $$
+            E=E\cap\left(\bigcup_{B\in\mathcal U'}B\right)
+            =\bigcup_{B\in\mathcal U'}(B\cap E).
+        $$
+        Each $B\cap E$ is at most countable by assumption, so <PreviewLink id="34.2">Lemma 34.2</PreviewLink> implies that $E$ is at most countable, a contradiction.
+    </Proof>
+</Proposition>
+
+<Proposition id="34.5" title="Justifies (**) above">
+    Given $E\subseteq\R^d$ and a collection $\mathcal U$ of open sets in $\R^d$ whose union contains $E$, $\exists$ an at most countable subcollection $\mathcal U'\subseteq\mathcal U$ whose union still contains $E$.
+    <Proof>
+        Let $\mathcal F\defeq\{B_r(\vec q)\mid\vec q\in\Q^d,r\in\Q_+\}$. By <PreviewLink id="A7.1.3">Assignment 7 Problem 1.3</PreviewLink>, $\mathcal F$ is countable, so $\exists$ a bijection $G:\N\to\mathcal F$.
+
+        For every $\vec x\in E$, choose $V\in\mathcal U$ with $\vec x\in V$. By openness of $V$ and <PreviewLink id="A3.5">Assignment 3 Problem 5</PreviewLink>, there exist $r\in\Q_+$ and $\vec q\in\Q^d$ such that $\vec x\in B_r(\vec q)\subseteq V$. Since $B_r(\vec q)\in\mathcal F$, there exists $n_{\vec x}\in\N$ such that $B_r(\vec q)=G(n_{\vec x})$. Let $J\defeq\{n_{\vec x}\mid\vec x\in E\}$. Then $J$ is at most countable, and for every $k\in J$ there exists $V_k\in\mathcal U$ such that $G(k)\subseteq V_k$. Let $\mathcal U'\defeq\{V_k\mid k\in J\}$. It is at most countable, and for every $\vec x\in E$,
+        $$
+            \vec x\in G(n_{\vec x})\subseteq V_{n_{\vec x}}\subseteq\bigcup_{k\in J}V_k.
+        $$
+        Therefore $\mathcal U'$ covers $E$.
+    </Proof>
+</Proposition>
+
+<Remark id="34.6">
+    <PreviewLink id="34.4">Proposition 34.4</PreviewLink> is false with both occurrences of "uncountable" replaced by "infinite". For example, take $d=1$ and $E=\{\frac1{2^n}\mid n\in\N\}$. Then $E$ is infinite, but
+    $$
+        B_{\frac1{2^{n+1}}}\left(\frac1{2^n}\right)\cap E
+        \subseteq\left(\frac1{2^{n+1}},\frac1{2^{n-1}}\right)\cap E
+        =\left\{\frac1{2^n}\right\},
+    $$
+    which is finite. For another example, take $E=\N$. Then $E$ is infinite, but $B_1(x)\cap E=\{x\}$ for every $x\in E$.
+</Remark>

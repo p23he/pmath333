@@ -39,6 +39,11 @@ import A6 from './sections/A6.mdx';
 import SectionThirtyTwo from './sections/32-countable-and-uncountable-sets.mdx';
 import SectionThirtyThree from './sections/33-examples-of-countable-and-uncountable-sets-i.mdx';
 import A7 from './sections/A7.mdx';
+import SectionThirtyFour from './sections/34-examples-of-countable-and-uncountable-sets-ii.mdx';
+import SectionThirtyFive from './sections/35-open-coverings-and-compactness.mdx';
+import SectionThirtySix from './sections/36-examples-of-compact-sets-heine-borel-i.mdx';
+import SectionThirtySeven from './sections/37-the-heine-borel-theorem-ii.mdx';
+import A8 from './sections/A8.mdx';
 
 
 export interface SectionMetadata {
@@ -289,5 +294,35 @@ export const sections: SectionMetadata[] = [
     title: 'Assignment 7',
     sectionNumber: 'A7',
     component: A7,
+  },
+  {
+    slug: '34-examples-of-countable-and-uncountable-sets-ii',
+    title: '34. Some Examples of Countable and Uncountable Sets (II)',
+    sectionNumber: '34',
+    component: SectionThirtyFour,
+  },
+  {
+    slug: '35-open-coverings-and-compactness',
+    title: '35. Open Coverings and Compactness',
+    sectionNumber: '35',
+    component: SectionThirtyFive,
+  },
+  {
+    slug: '36-examples-of-compact-sets-heine-borel-i',
+    title: '36. Examples of Compact Sets; Heine-Borel Theorem (I)',
+    sectionNumber: '36',
+    component: SectionThirtySix,
+  },
+  {
+    slug: '37-the-heine-borel-theorem-ii',
+    title: '37. The Heine-Borel Theorem (II)',
+    sectionNumber: '37',
+    component: SectionThirtySeven,
+  },
+  {
+    slug: 'A8',
+    title: 'Assignment 8',
+    sectionNumber: 'A8',
+    component: A8,
   },
 ];

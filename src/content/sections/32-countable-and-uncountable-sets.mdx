@@ -75,6 +75,8 @@ import Remark from '../../components/Remark';
             \left|\sum_{i=1}^n\frac{a_{ik}}{10^i}-\sum_{i=1}^n\frac{b_i}{10^i}\right|
                 &\trianglegeq\frac{|a_{n_0k}-b_{n_0}|}{10^{n_0}}-\sum_{i=n_0+1}^n\frac{|a_{ik}-b_i|}{10^i}\\
                 &\geq\frac1{10^{n_0}}-\sum_{i=n_0+1}^n\frac8{10^i}\\
+                &=\frac1{10^{n_0}}-\frac8{10^{n_0+1}}
+                \frac{1-(\frac1{10})^{n-n_0}}{1-\frac1{10}}\\
                 &>\frac1{10^{n_0}}-\frac1{10^{n_0}}\frac89
                 =\frac1{10^{n_0}}\frac19.
         \end{aligned}

@@ -1,0 +1,102 @@
+import Lemma from '../../components/Lemma';
+import PreviewLink from '../../components/PreviewLink';
+import Proof from '../../components/Proof';
+import Theorem from '../../components/Theorem';
+
+<Theorem id="37.1" title="Heine-Borel; general case">
+    Let $E\subseteq\R^d$ be <PreviewLink id="4.1.2">closed</PreviewLink> and <PreviewLink id="15.1.2">bounded</PreviewLink>. Then $E$ is <PreviewLink id="35.2b">compact</PreviewLink>.
+    <Proof>
+        Since $E$ is bounded, $\exists R>0$ such that $E\subseteq[-R,R]^d$. Next, since $E$ is closed, to prove that it is compact we just have to prove that $[-R,R]^d$ is. For simplicity we only explain the case $d=2$.
+
+        Let $\mathcal U$ be an <PreviewLink id="35.1.1">open covering</PreviewLink> of $C\defeq[-R,R]^2$. Then for every $\vec x\in C$, choose $V_{\vec x}\in\mathcal U$ and $\delta_{\vec x}>0$ such that
+        $$
+            S_{\delta_{\vec x}}(\vec x)
+            \defeq(x_1-\delta_{\vec x},x_1+\delta_{\vec x})
+            \times(x_2-\delta_{\vec x},x_2+\delta_{\vec x})
+        $$
+        is contained in $V_{\vec x}$. This implies that
+        $$
+            \mathcal V\defeq\{S_{\delta_{\vec x}}(\vec x)\mid\vec x\in C\}
+        $$
+        is an open covering of $C$, with the property that every $W\in\mathcal V$ is contained in some $V\in\mathcal U$. We will find a finite subcovering of $\mathcal V$, and use that to find one for $\mathcal U$.
+
+        $$
+        \begin{aligned}
+            \mathcal F&=\{J_1\times J_2\mid J_1,J_2\text{ open intervals}\}\\[-2pt]
+            &\rotatebox[origin=c]{90}{$\subseteq$}\\[-2pt]
+            C\ \ \ \overset{\text{covers}}{\longleftarrow}\ \ \ &\mathcal V
+            \ \ \ \overset{\text{refines}}{\longrightarrow}\ \ \ \mathcal U
+        \end{aligned}
+        $$
+        If $\mathcal V$ has a finite subcollection covering $C$, then so does $\mathcal U$. Since $C$ is a product, $\mathcal V$ consists of products, so finding a finite subcovering of $\mathcal V$ is easier than doing so for $\mathcal U$, which may not contain products of open intervals.
+
+        Define
+        $$
+            I=\{t\in[-R,R]\mid[-R,t]\times[-R,R]
+            \text{ is covered by a finite subcollection of }\mathcal V\}.
+        $$
+        By the $d=1$ case, every $\{t\}\times[-R,R]$ is covered by a finite subcollection of $\mathcal V$. In particular, $-R\in I$, so $I\neq\emptyset$. (The $d=1$ argument is elaborated in Lecture 36.)
+
+        Next, for every $t\in[-R,R]$, there exists $\delta>0$ such that
+        $(t-\delta,t+\delta)\times[-R,R]$ is covered by a finite subcollection of $\mathcal V$. To see this, choose a finite subcollection $\mathcal V_t$ covering $\{t\}\times[-R,R]$. Without loss of generality, assume that
+        $$
+            W\cap(\{t\}\times[-R,R])\neq\emptyset
+            \qquad\forall W\in\mathcal V_t.
+        $$
+        Each $W$ is the product of two open intervals, say $W=J_{1,W}\times J_{2,W}$. The preceding condition implies that $t\in J_{1,W}$ for every $W\in\mathcal V_t$. Hence
+        $$
+            \bigcap_{W\in\mathcal V_t}J_{1,W}
+        $$
+        is an open interval containing $t$. If $s_1$ belongs to this intersection and $s_2\in[-R,R]$, then some $W\in\mathcal V_t$ contains $(t,s_2)$, and therefore also contains $(s_1,s_2)$. Choosing $\delta>0$ such that
+        $$
+            (t-\delta,t+\delta)\subseteq\bigcap_{W\in\mathcal V_t}J_{1,W}
+        $$
+        shows that $(t-\delta,t+\delta)\times[-R,R]$ is covered by a finite subcollection of $\mathcal V$.
+
+        <img src="/resources/HB2.png" alt="Finite rectangle covering in the Heine-Borel theorem" style={{ width: '100%', maxWidth: '900px', display: 'block', margin: '1rem auto' }} />
+
+        If $t\in I$, then
+        $$
+            [-R,t']\times[-R,R]
+            \subseteq([-R,t]\times[-R,R])
+            \cup((t-\delta,t+\delta)\times[-R,R])
+        $$
+        for every $t'\in[-R,R]\cap(t-\delta,t+\delta)$. Hence $I$ is open in $[-R,R]$. If $t\notin I$, then
+        $$
+            [-R,t]\times[-R,R]
+            \subseteq([-R,t']\times[-R,R])
+            \cup((t-\delta,t+\delta)\times[-R,R]),
+        $$
+        so no such $t'$ belongs to $I$. Thus $I$ is closed in $[-R,R]$. By <PreviewLink id="20.1">connectedness of $[-R,R]$</PreviewLink>, $I=[-R,R]$.
+
+        Therefore $C$ is covered by a finite subcollection $\mathcal V'$. For every $W\in\mathcal V'$, choose $V_W\in\mathcal U$ with $W\subseteq V_W$. Then $\{V_W\mid W\in\mathcal V'\}$ is a finite subcovering of $\mathcal U$. Hence $[-R,R]^2$ is compact, and therefore so is $E$.
+    </Proof>
+</Theorem>
+
+<Lemma id="37.2">
+    Let $E\subseteq\R^m$ be <PreviewLink id="35.2b">compact</PreviewLink> and $\vec a\in\R^n$. Then $E\times\{\vec a\}$ is compact in $\R^{m+n}$.
+    <Proof>
+        Let $\mathcal U$ be an <PreviewLink id="35.1.1">open covering</PreviewLink> of $E\times\{\vec a\}$. For $V\in\mathcal U$, define
+        $$
+            \widetilde V\defeq\{\vec x\in\R^m\mid(\vec x,\vec a)\in V\}.
+        $$
+        Then $\{\widetilde V\mid V\in\mathcal U\}$ is an open covering of $E$. Indeed, if $\vec x_0\in\widetilde V$, then $(\vec x_0,\vec a)\in V$ and, since $V$ is open, there exists $\epsilon>0$ such that
+        $$
+            B_\epsilon((\vec x_0,\vec a))\subseteq V.
+        $$
+        For every $\vec x\in B_\epsilon(\vec x_0)$,
+        $$
+            \|(\vec x,\vec a)-(\vec x_0,\vec a)\|
+            =\|\vec x-\vec x_0\|<\epsilon,
+        $$
+        so $(\vec x,\vec a)\in B_\epsilon((\vec x_0,\vec a))\subseteq V$. Thus $\vec x\in\widetilde V$, $B_\epsilon(\vec x_0)\subseteq\widetilde V$, and each $\widetilde V$ is open.
+
+        Furthermore, for every $\vec x\in E$, since $\mathcal U$ covers $E\times\{\vec a\}$, there exists $V\in\mathcal U$ such that $(\vec x,\vec a)\in V$, which implies $\vec x\in\widetilde V$. Hence
+        $$
+            E\subseteq\bigcup_{V\in\mathcal U}\widetilde V.
+        $$
+        By compactness of $E$, there exists a finite subcollection $\mathcal U'\subseteq\mathcal U$ such that $\{\widetilde V\mid V\in\mathcal U'\}$ covers $E$.
+
+        We next prove that $\mathcal U'$ covers $E\times\{\vec a\}$. Given $(\vec x,\vec a)\in E\times\{\vec a\}$, there exists $V\in\mathcal U'$ such that $\vec x\in\widetilde V$. By definition of $\widetilde V$, $(\vec x,\vec a)\in V$. Thus $\mathcal U'$ is a finite subcovering of $\mathcal U$.
+    </Proof>
+</Lemma>

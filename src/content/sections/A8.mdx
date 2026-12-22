@@ -1,0 +1,243 @@
+import PreviewLink from '../../components/PreviewLink';
+import Problem from '../../components/Problem';
+import Proof from '../../components/Proof';
+
+<Problem id="A8.1">
+    (6 marks) The following questions are independent.
+    <Problem.Substatement>
+        <Problem.Substatement.Item id="A8.1.1">
+            Prove that the union of a finite collection of <PreviewLink id="35.2b">compact</PreviewLink> sets of $\R^d$ is compact.
+            <Proof>
+                Let $C_1,\dots,C_N$ be compact sets in $\R^d$ for some $N\in\N$. Denote $C=\bigcup_{i=1}^N C_i$. Let $\mathcal U$ be an <PreviewLink id="35.1.1">open covering</PreviewLink> of $C$. Then
+                $$
+                    C\subseteq\bigcup_{V\in\mathcal U}V
+                    \implies
+                    \bigcup_{i=1}^NC_i\subseteq\bigcup_{V\in\mathcal U}V
+                    \implies
+                    C_i\subseteq\bigcup_{V\in\mathcal U}V
+                    \quad\forall i\in\{1,\dots,N\}.
+                $$
+                Thus $\mathcal U$ is an open covering for each $C_i$. Since $C_i$ is compact, $\exists$ a finite <PreviewLink id="35.1.2">subcovering</PreviewLink> $\mathcal U_i'\subseteq\mathcal U$ such that $C_i\subseteq\bigcup_{V\in\mathcal U_i'}V$. Let $\mathcal U'=\bigcup_{i=1}^N\mathcal U_i'$. Then $\mathcal U'$ is finite and covers $C$.
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="A8.1.2">
+            Suppose $E\subseteq\R^d$ is compact. Prove that for all $\epsilon>0$ there exists a finite subset $F_\epsilon$ of $E$ such that $E\subseteq\bigcup_{\vec x\in F_\epsilon}B_\epsilon(\vec x)$.
+            <Proof>
+                Let $\epsilon>0$ and define $\mathcal U=\{B_\epsilon(\vec x)\mid\vec x\in E\}$. Then $\mathcal U$ is an open covering of $E$. Since $E$ is compact, $\exists\mathcal U'\subseteq\mathcal U$ such that it is finite and
+                $$
+                    E\subseteq\bigcup_{V\in\mathcal U'}V,
+                $$
+                where each $V=B_\epsilon(\vec x)$ for some $\vec x\in E$. Define
+                $$
+                    F_\epsilon=\{\vec x\mid B_\epsilon(\vec x)\in\mathcal U'\}.
+                $$
+                Since $\mathcal U'$ is finite, $F_\epsilon$ is finite, and by construction
+                $$
+                    E=\bigcup_{V\in\mathcal U'}V
+                    =\bigcup_{\vec x\in F_\epsilon}B_\epsilon(\vec x).
+                $$
+            </Proof>
+        </Problem.Substatement.Item>
+    </Problem.Substatement>
+</Problem>
+
+<Problem id="A8.2">
+    (6 points) Let $E$ be a <PreviewLink id="35.2b">compact</PreviewLink> subset of $\R^d$. Prove that there exists an at most <PreviewLink id="32.1">countable</PreviewLink> subset $A$ of $E$ such that $E=\overline A$.
+    <Proof>
+        $\forall n\in\N$, define $\mathcal U_n=\{B_{\frac1n}(\vec x)\mid\vec x\in E\}$. Then $\mathcal U_n$ is an <PreviewLink id="35.1.1">open covering</PreviewLink> of $E$. Since $E$ is compact, $\exists$ a finite <PreviewLink id="35.1.2">subcovering</PreviewLink> $\mathcal U_n'$ of $\mathcal U_n$ for every $n\in\N$, so
+        $$
+            E\subseteq\bigcup_{V_n\in\mathcal U_n'}V_n.
+        $$
+        Each $V_n\in\mathcal U_n'$ can be written as $B_{\frac1n}(\vec x_{V_n})$ for some $\vec x_{V_n}\in E$. For each $n\in\N$, define
+        $$
+            A_n=\{\vec x_{V_n}\mid V_n\in\mathcal U_n'\}.
+        $$
+        Then $A_n$ is finite and $E=\bigcup_{\vec x\in A_n}B_{\frac1n}(\vec x)$. Define $A=\bigcup_{n=1}^\infty A_n$. By <PreviewLink id="33.3.2">Corollary 33.3.2</PreviewLink>, $A$ is at most countable and $A\subseteq E$.
+
+        Let $\vec x\in E$ and $\delta>0$. By the <PreviewLink id="17.1">Archimedean property</PreviewLink>, $\exists k\in\N$ such that $\frac1\delta<k\implies\frac1k<\delta$. Since $E\subseteq\bigcup_{V_k\in\mathcal U_k'}V_k$, $\exists V_k$ such that $\vec x\in V_k=B_{\frac1k}(\vec x_{V_k})$. Hence
+        $$
+            \|\vec x-\vec x_{V_k}\|<\frac1k<\delta,
+        $$
+        so $\vec x_{V_k}\in B_\delta(\vec x)\cap A$. Therefore $\vec x\in\overline A$, and $E\subseteq\overline A$. Since $E$ is compact, <PreviewLink id="36.2">Lemma 36.2</PreviewLink> says that $E$ is closed, so $A\subseteq E\implies\overline A\subseteq\overline E=E$. Thus $E=\overline A$.
+    </Proof>
+</Problem>
+
+<Problem id="A8.3">
+    (12 points) Let $E=\{0\}\cup\{\frac1n\mid n\in\N\}\cup\{\frac1n+\frac1m\mid n,m\in\N\}$.
+    <Problem.Substatement>
+        <Problem.Substatement.Item id="A8.3.1">
+            Prove that $E$ is compact directly from definition, without using the <PreviewLink id="37.1">Heine-Borel theorem</PreviewLink>.
+            <Proof>
+                Let $\mathcal U$ be an <PreviewLink id="35.1.1">open covering</PreviewLink> of $E$. Since $0\in E$, choose $V\in\mathcal U$ such that $0\in V$. Since $V$ is open, choose $\epsilon>0$ such that $B_\epsilon(0)\subseteq V$.
+
+                Since $\frac1n\to0$, there exists $N\in\N$ such that
+                $$
+                    \frac1n\in B_{\epsilon/2}(0)\subseteq V
+                    \qquad\forall n\geq N.
+                $$
+                For every $n\in\{1,\dots,N\}$, choose $V_n\in\mathcal U$ such that $\frac1n\in V_n$. Since $V_n$ is open, choose $\epsilon_n>0$ such that
+                $$
+                    B_{\epsilon_n}\left(\frac1n\right)\subseteq V_n.
+                $$
+                Since $\frac1m\to0$, choose $M_n\in\N$ such that
+                $$
+                    \frac1n+\frac1m<\frac1n+\epsilon_n
+                    \qquad\forall m\geq M_n.
+                $$
+                Thus
+                $$
+                    \frac1n+\frac1m\in
+                    B_{\epsilon_n}\left(\frac1n\right)\subseteq V_n
+                    \qquad\forall n\in\{1,\dots,N\},\ m\geq M_n.
+                $$
+                For every $n\in\{1,\dots,N\}$ and $m\in\{1,\dots,M_n\}$, choose $V_{n,m}\in\mathcal U$ such that $\frac1n+\frac1m\in V_{n,m}$.
+
+                If $n\geq N$, then for each $m\in\{1,\dots,N\}$, choose $N'\geq N$ sufficiently large that
+                $$
+                    \frac1n+\frac1m
+                    <\frac1m+\min\{\epsilon_1,\dots,\epsilon_N\}
+                    \qquad\forall n\geq N'.
+                $$
+                Hence $\frac1n+\frac1m\in V_m$ for all $n\geq N'$ and $m\in\{1,\dots,N\}$.
+
+                Finally, for $n,m\geq N$, both $\frac1n$ and $\frac1m$ are less than $\frac\epsilon2$, so
+                $$
+                    \frac1n+\frac1m<\epsilon
+                    \qquad\forall n,m\geq N,
+                $$
+                and hence $\frac1n+\frac1m\in B_\epsilon(0)$.
+                Therefore the finitely many sets
+                $$
+                    V,\ V_1,\dots,V_N,\ V_{1,1},\dots,V_{N,M_n}
+                $$
+                form a finite subcovering of $\mathcal U.
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="A8.3.2">
+            Find, with proof, an open covering of $E\backslash\{0\}$ having no finite subcoverings.
+            <Proof>
+                Let $F=E\backslash\{0\}$ and $\mathcal U=\{(1/n,3)\mid n\in\N\}$. If $x\in F$, choose $n$ with $1/n<x$; since $x\leq2$, $x\in(1/n,3)$. Thus $\mathcal U$ covers $F$.
+
+                If finitely many members are chosen, their union is $(1/m,3)$ for the smallest selected index $m$. But $1/(m+1)\in F$ and $1/(m+1)<1/m$, a contradiction. Hence no finite subcovering exists.
+            </Proof>
+        </Problem.Substatement.Item>
+    </Problem.Substatement>
+</Problem>
+
+<Problem id="A8.4">
+    (14 points) Let $E$ be a compact subset of $\R^d$ and let $V$ be an open set containing $E$.
+    <Problem.Substatement>
+        <Problem.Substatement.Item id="A8.4.1">
+            Prove that there exists $r>0$ such that $B_r(\vec x)\subseteq V$ for all $\vec x\in E$.
+            <Proof>
+                For each $\vec x\in E$, choose $r_{\vec x}>0$ such that $B_{r_{\vec x}}(\vec x)\subseteq V$. The balls $B_{r_{\vec x}/2}(\vec x)$ form an open covering of $E$. Choose a finite subcovering and let $r$ be half the minimum of the finitely many corresponding radii.
+
+                If $\vec x\in E$ and $\vec y\in B_r(\vec x)$, choose a covering ball $B_{r_W/2}(\vec x_W)$ containing $\vec x$. Then
+                $$
+                    \|\vec y-\vec x_W\|
+                    \overset{\Delta}\leq\|\vec y-\vec x\|+\|\vec x-\vec x_W\|
+                    <r+\frac{r_W}{2}\leq r_W.
+                $$
+                Hence $\vec y\in B_{r_W}(\vec x_W)\subseteq V$.
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="A8.4.2">
+            Let $E$ be the $x$-axis in $\R^2$. Find, with proof, an open set $V\subseteq\R^2$ containing $E$ such that no such $r$ exists.
+            <Proof>
+                Let
+                $$
+                    V=\bigcup_{x\in\R}B_{r_x}((x,0)),
+                    \qquad r_x=\frac1{1+|x|}.
+                $$
+                Then $V$ is open as the union of open sets, and $E\subseteq V$. Assume for a contradiction that $\exists r>0$ such that $B_r((x,0))\subseteq V$ for every $x\in\R$. Choose $X>\frac2r$. Then
+                $$
+                    r_X=\frac1{1+X}<\frac r2.
+                $$
+                Let $\vec y=(X,\frac r2)$. Since $\vec y\in B_r((X,0))\subseteq V$, there exists $t\in\R$ such that $\vec y\in B_{r_t}((t,0))$, where $r_t=\frac1{1+|t|}$. Thus
+                $$
+                    \|\vec y-(t,0)\|<r_t,
+                $$
+                while
+                $$
+                    \|\vec y-(t,0)\|
+                    =\sqrt{(X-t)^2+\left(\frac r2\right)^2}
+                    \geq\sqrt{\left(\frac r2\right)^2}
+                    =\frac r2.
+                $$
+                Hence
+                $$
+                    \frac1{1+|t|}=r_t>\frac r2
+                    \implies
+                    -|t|>1-\frac2r.
+                $$
+                Also,
+                $$
+                \begin{aligned}
+                    \|\vec y-(t,0)\|
+                    &=\sqrt{(X-t)^2+\left(\frac r2\right)^2}\\
+                    &\geq |X-t| &&\text{(remove second term)}\\
+                    &\geq X-|t| &&\text{(Triangle inequality)}\\
+                    &>X+1-\frac2r &&\text{(from above)}\\
+                    &>\frac2r+1-\frac2r &&\text{(by definition of $X$)}\\
+                    &=1\\
+                    &\geq r_t &&\text{(because $r_t=\frac1{1+|t|}$)},
+                \end{aligned}
+                $$
+                a contradiction.
+            </Proof>
+        </Problem.Substatement.Item>
+    </Problem.Substatement>
+</Problem>
+
+<Problem id="A8.5">
+    (12 points) Let $(a_n)$ be a <PreviewLink id="26.2">bounded</PreviewLink> sequence in $\R$. A point $x$ in $\R$ is said to be a <em>subsequential limit</em> of $(a_n)$ if the latter has a subsequence <PreviewLink id="23.1.1">converging</PreviewLink> to $x$. Let $E$ be the set of all subsequential limits of $(a_n)$. Prove that $E$ and $E\cup\{a_n\mid n\in\N\}$ are both <PreviewLink id="35.2b">compact</PreviewLink>.
+    <Proof>
+        By definition of a bounded sequence, $\exists R>0$ such that $|a_n|<R \ \forall n\in\N$. Now let $x\in E$. By definition, $x$ is the limit of some subsequence $(a_{f(k)})$. Applying the definition of a limit, $\forall\epsilon>0,\exists N\in\N$ such that
+        $$
+        \begin{aligned}
+            &|x-a_{f(k)}|<\epsilon \quad\forall k\geq N\\
+            \implies\ &|x|-|a_{f(k)}|<\epsilon \quad\forall k\geq N\\
+            \implies\ &|x|-R<\epsilon\\
+            \implies\ &|x|<R+\epsilon.
+        \end{aligned}
+        $$
+        Thus $|x|\leq R$; otherwise let $\epsilon=\frac{|x|-R}{2}$. Hence $E$ is bounded by $R$ as well.
+
+        Now we show that $E$ is <PreviewLink id="4.1.2">closed</PreviewLink>. Let $x\in\R\backslash E$. Then $x$ is not the limit of any subsequence of $(a_n)$. By <PreviewLink id="A6.3">Assignment 6 Problem 3</PreviewLink>, $\exists\epsilon>0$ such that there are only finitely many $n$ such that $|a_n-x|<\epsilon$.
+
+        Let $a\in B_\epsilon(x)=(x-\epsilon,x+\epsilon)$, so $|a-x|<\epsilon$. Then, for only finitely many $n$,
+        $$
+        \begin{aligned}
+            |a_n-a|&=|a_n-x+x-a|\\
+            &\leq |a_n-x|+|x-a|\\
+            &<\epsilon+\epsilon\\
+            &=2\epsilon.
+        \end{aligned}
+        $$
+        Thus we have found $\epsilon'=2\epsilon$ such that $|a_n-a|<\epsilon'$ for only finitely many $n$. Therefore $a$ cannot be a limit of any subsequence by A6P3 again. Hence $a\notin E$, so $B_{\epsilon/2}(x)\subseteq\R\backslash E$, and $E$ is closed. By <PreviewLink id="37.1">Heine-Borel</PreviewLink>, $E$ is compact.
+
+        Let $F=E\cup\{a_n\mid n\in\N\}$. We showed earlier that $E$ is bounded by $R$, and clearly $\{a_n\mid n\in\N\}$ is bounded by $R$ as well, so $F$ is bounded by $R$. We can argue similarly as before to show $F$ is closed.
+
+        Let $x\in\R\backslash F$. Then $x$ is neither a limit of any subsequence of $(a_n)$ nor an element of the sequence $(a_n)$. Thus $x\neq a_n$ for all $n\in\N$, and by A6P3 again, $\exists\epsilon>0$ such that there are only finitely many $n\in\N$ such that $|x-a_n|<\epsilon$. Let
+        $$
+            A_\epsilon=\{a_{n_1},\dots,a_{n_k}\},
+            \qquad
+            D_\epsilon=\{|x-a_n|\mid a_n\in A_\epsilon\}.
+        $$
+        Define
+        $$
+            \delta=\min\left\{\frac\epsilon2,\min D_\epsilon\right\}>0.
+        $$
+        Let $a\in B_\delta(x)=(x-\delta,x+\delta)$, so $|a-x|<\delta$. As before, $|a-x|<\delta<\epsilon$ implies $a\notin E$, so it remains to show that $a$ is not an element of $(a_n)$.
+
+        Assume it is. If it is not an element of $A_\epsilon$, then
+        $$
+            |x-a|\geq\epsilon>\frac\epsilon2\geq\delta,
+        $$
+        a contradiction. If it is an element of $A_\epsilon$, then
+        $$
+            |a-x|\geq\min D_\epsilon\geq\delta,
+        $$
+        also a contradiction. Thus $a\notin F$, so $F$ is closed. By Heine-Borel again, $F$ is compact.
+    </Proof>
+</Problem>

@@ -1,0 +1,145 @@
+import Example from '../../components/Example';
+import Lemma from '../../components/Lemma';
+import PreviewLink from '../../components/PreviewLink';
+import Proof from '../../components/Proof';
+import Theorem from '../../components/Theorem';
+
+<Example id="36.1">
+    <Example.Substatement>
+        <Example.Substatement.Item id="36.1.1">
+            $E=\{\frac1n\mid n\in\N\}$ is non-<PreviewLink id="35.2b">compact</PreviewLink>.
+        </Example.Substatement.Item>
+        <Example.Substatement.Item id="36.1.2">
+            $F=\{0\}\cup\{\frac1n\mid n\in\N\}$ is compact.
+        </Example.Substatement.Item>
+    </Example.Substatement>
+    <Proof>
+        For (1), we will find an <PreviewLink id="35.1.1">open covering</PreviewLink> of $E$ that has no finite <PreviewLink id="35.1.2">subcovering</PreviewLink>. Let
+        $$
+            \mathcal U=\left\{\left(\frac1{2n},\frac3{2n}\right)\mid n\in\N\right\}.
+        $$
+        Then $\mathcal U$ is an open covering of $E$. However, for every $k\in\N$ and $V_1,\dots,V_k\in\mathcal U$, each $V_j$ has the form
+        $$
+            V_j=\left(\frac1{2n_j},\frac3{2n_j}\right)
+        $$
+        for some $n_j\in\N$. Let
+        $$
+            \alpha=\min_{1\leq j\leq k}\frac1{2n_j}.
+        $$
+        Then
+        $$
+            \bigcup_{j=1}^k\left(\frac1{2n_j},\frac3{2n_j}\right)
+            \subseteq[\alpha,\infty).
+        $$
+        By the <PreviewLink id="17.1">Archimedean property</PreviewLink>, there exists $n\in\N$ such that $\frac1n<\alpha$, so
+        $$
+            E\not\subseteq\bigcup_{j=1}^kV_j.
+        $$
+        Thus no finite subcollection of $\mathcal U$ covers $E$, so $E$ is non-compact.
+
+        For (2), given an open covering $\mathcal U$ of $F$, choose $V\in\mathcal U$ such that $0\in V$. Since $\frac1n\to0$ and $V$ is open, by <PreviewLink id="23.3">Lemma 23.3</PreviewLink> there exists $N\in\N$ such that
+        $$
+            \frac1n\in V\qquad\forall n\geq N.
+        $$
+        Next, for every $n\in\{1,\dots,N\}$, choose $V_n\in\mathcal U$ such that $\frac1n\in V_n$. Then
+        $$
+            F=
+            \left\{\frac1n\mid1\leq n\leq N\right\}
+            \cup{\color{blue}\left(\{0\}\cup\left\{\frac1n\mid n>N\right\}\right)}
+            \subseteq
+            V_1\cup\dots\cup V_N\cup{\color{blue}V}.
+        $$
+        Hence $\{V_1,\dots,V_N,V\}$ is a finite subcovering of $\mathcal U$.
+    </Proof>
+</Example>
+
+<Lemma id="36.2">
+    Let $E\subseteq\R^d$ be <PreviewLink id="35.2b">compact</PreviewLink>. Then $E$ is <PreviewLink id="4.1.2">closed</PreviewLink> and <PreviewLink id="15.1.2">bounded</PreviewLink>.
+    <Proof>
+        For closedness, we prove that $\R^d\backslash E$ is open. Given $\vec x\in\R^d\backslash E$, define
+        $$
+            \mathcal U=\{\R^d\backslash\overline{B_r(\vec x)}\mid r>0\}.
+        $$
+        Then $\mathcal U$ is a collection of open sets. Moreover, for every $\vec y\in E$, we have $\|\vec y-\vec x\|>0$ and
+        $$
+            \vec y\in\R^d\backslash\overline{B_{\frac{\|\vec y-\vec x\|}{2}}(\vec x)}
+            \in\mathcal U,
+        $$
+        so $\mathcal U$ covers $E$.
+
+        By compactness of $E$, there exists a finite <PreviewLink id="35.1.2">subcovering</PreviewLink> $\mathcal U'$ of $\mathcal U$. Each $V\in\mathcal U'$ has the form
+        $$
+            V=\R^d\backslash\overline{B_{r_V}(\vec x)}
+        $$
+        for some $r_V>0$. Let
+        $$
+            r=\min\{r_V\mid V\in\mathcal U'\}>0,
+        $$
+        where the minimum exists by finiteness. Then for every $\vec y\in E$, since $\mathcal U'$ covers $E$, there exists $V\in\mathcal U'$ such that $\vec y\in V$, which implies $\|\vec y-\vec x\|>r_V\geq r$. Hence
+        $$
+            E\subseteq\R^d\backslash\overline{B_r(\vec x)}
+            \implies
+            B_r(\vec x)\subseteq\R^d\backslash E.
+        $$
+        Thus $\R^d\backslash E$ is open.
+
+        For boundedness, let $\mathcal U=\{B_n(\vec0)\mid n\in\N\}$. Then $\mathcal U$ is an open covering of $\R^d$, so it covers $E$ as well. By compactness, there exists a finite subcovering $\mathcal U'$. Each $V\in\mathcal U'$ has the form $B_{n_V}(\vec0)$ for some $n_V\in\N$. Let
+        $$
+            N=\max\{n_V\mid V\in\mathcal U'\}.
+        $$
+        Then $E\subseteq B_N(\vec0)$, so $E$ is bounded.
+    </Proof>
+</Lemma>
+
+<Lemma id="36.3">
+    Suppose $F\subseteq E\subseteq\R^d$ with $E$ compact and $F$ closed. Then $F$ is compact.
+    <Proof>
+        Let $\mathcal U$ be an <PreviewLink id="35.1.1">open covering</PreviewLink> of $F$. Then
+        $$
+            \mathcal U\cup\{\R^d\backslash F\}
+        $$
+        is an open covering of $E$, since $\R^d\backslash F$ is open because $F$ is closed. By compactness of $E$, there exists a finite subcollection
+        $$
+            \mathcal U'\subseteq\mathcal U\cup\{\R^d\backslash F\}
+        $$
+        such that $F\subseteq\bigcup_{V\in\mathcal U'}V$. Thus, for every $\vec x\in F$, there exists $V\in\mathcal U'$ such that $\vec x\in V$. In particular, $V$ cannot be $\R^d\backslash F$, so
+        $$
+            V\in\mathcal U'\backslash\{\R^d\backslash F\}\subseteq\mathcal U.
+        $$
+        Hence $\mathcal U'\backslash\{\R^d\backslash F\}$ is a finite subcollection of $\mathcal U$ covering $F$.
+    </Proof>
+</Lemma>
+
+<Theorem id="36.4" title="Heine-Borel; d=1 case">
+    Let $E\subseteq\R$ be <PreviewLink id="4.1.2">closed</PreviewLink> and <PreviewLink id="15.1.2">bounded</PreviewLink>. Then $E$ is <PreviewLink id="35.2b">compact</PreviewLink>.
+    <Proof>
+        By assumption, there exists $R>0$ such that $E\subseteq[-R,R]$. Since $E$ is closed, by <PreviewLink id="36.3">Lemma 36.3</PreviewLink>, to see that $E$ is compact we just have to prove that $[-R,R]$ is compact.
+
+        Given an <PreviewLink id="35.1.1">open covering</PreviewLink> $\mathcal U$ of $[-R,R]$, define
+        $$
+            I=\{t\in[-R,R]\mid[-R,t]\text{ is covered by a finite subcollection of }\mathcal U\}.
+        $$
+        Since $\mathcal U$ covers $[-R,R]$, there exists $V\in\mathcal U$ such that $-R\in V$.
+        Thus $[-R,-R](=\{-R\})$ is covered by the finite subcollection $\{V\}$ of $\mathcal U$, so $-R\in I$. In particular, $I\neq\emptyset$.
+
+        <img src="/resources/HB.png" alt="Relative openness and closedness argument for the Heine-Borel theorem" style={{ width: '100%', maxWidth: '900px', display: 'block', margin: '1rem auto' }} />
+
+        We next prove that $I$ is both open and closed in $[-R,R]$. For relative openness, given $t\in I$, since $\mathcal U$ covers $[-R,R]$, there exists $W\in\mathcal U$ such that $t\in W$. By openness of $W$, there exists $\delta>0$ such that $(t-\delta,t+\delta)\subseteq W$. Then for every $t'\in(t-\delta,t+\delta)\cap[-R,R]$,
+        $$
+            [-R,t']\subseteq[-R,t]\cup(t-\delta,t+\delta)\subseteq[-R,t]\cup W.
+        $$
+        Since $[-R,t]$ is covered by a finite subcollection $\mathcal U'$ of $\mathcal U$ because $t\in I$, it follows that $[-R,t']$ is covered by the finite subcollection $\mathcal U'\cup\{W\}$ of $\mathcal U$. Thus $t'\in I$, and $I$ is open in $[-R,R]$.
+
+        For relative closedness, suppose $t\in[-R,R]\backslash I$. As before, there exist $W\in\mathcal U$ and $\delta>0$ such that $(t-\delta,t+\delta)\subseteq W$. Then for every $t'\in(t-\delta,t+\delta)\cap[-R,R]$,
+        $$
+            [-R,t]\subseteq[-R,t']\cup(t-\delta,t+\delta)\subseteq[-R,t']\cup W.
+        $$
+        We have $t'\notin I$, since otherwise $[-R,t]$ would be covered by a finite subcollection of $\mathcal U$, contradicting $t\notin I$. Hence
+        $$
+            ((t-\delta,t+\delta)\cap[-R,R])\cap I=\emptyset,
+        $$
+        so $[-R,R]\backslash I$ is open in $[-R,R]$. In other words, $I$ is closed in $[-R,R]$.
+
+        By <PreviewLink id="20.1">connectedness of $[-R,R]$</PreviewLink>, we conclude that $I=[-R,R]$. In particular, $R\in I$, so $[-R,R]$ is covered by a finite subcollection of $\mathcal U$.
+    </Proof>
+</Theorem>
