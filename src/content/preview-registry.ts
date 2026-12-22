@@ -2494,13 +2494,13 @@ export const previewRegistry: Record<string, PreviewEntry> = {
   'A9#A9.3.1': {
     slug: 'A9',
     id: 'A9.3.1',
-    title: '(a)',
+    title: 'Problem A9.3.1',
     previewText: 'Prove that $f$ is bounded on $\\R^m$.',
   },
   'A9#A9.3.2': {
     slug: 'A9',
     id: 'A9.3.2',
-    title: '(b)',
+    title: 'Problem A9.3.2',
     previewText: 'Suppose $f(\\vec x_0)>0$ for some $\\vec x_0\\in\\R^m$. Prove that there exists $\\vec x^*\\in\\R^m$ such that $f(\\vec x^*)=\\sup_{\\vec x\\in\\R^m}f(\\vec x)$.',
   },
   'A9#A9.4': {
@@ -2518,13 +2518,13 @@ export const previewRegistry: Record<string, PreviewEntry> = {
   'A9#A9.5.1': {
     slug: 'A9',
     id: 'A9.5.1',
-    title: '(a)',
+    title: 'Problem A9.5.1',
     previewText: 'Suppose $f$ is continuous on $A$. Prove that $\\Gamma_f$ is closed.',
   },
   'A9#A9.5.2': {
     slug: 'A9',
     id: 'A9.5.2',
-    title: '(b)',
+    title: 'Problem A9.5.2',
     previewText: 'Suppose instead that $\\Gamma_f$ is closed and $f$ is bounded on $A$. Prove that $f$ is continuous on $A$.',
   },
   'A9#A9.5.3': {
@@ -2532,5 +2532,47 @@ export const previewRegistry: Record<string, PreviewEntry> = {
     id: 'A9.5.3',
     title: '(c)',
     previewText: 'Find, with proof, a closed set $A\\subseteq\\R$ and a function $f:A\\to\\R$ such that $\\Gamma_f$ is closed in $\\R^2$, but that $f$ is discontinuous somewhere on $A$.',
+  },
+  'midterm#Midterm.note': {
+    slug: 'midterm',
+    id: 'Midterm.note',
+    title: 'Remark Midterm.note',
+    previewText: 'Hyperlinked references are not included. All solutions are from my written midterm, which utilized results committed to memory.',
+  },
+  'midterm#Midterm.1': {
+    slug: 'midterm',
+    id: 'Midterm.1',
+    title: 'Problem Midterm.1',
+    previewText: 'Let $E=[-1, 0)\\cup (0,1)\\cup \\{2\\}$.\n(8 points) Find, with proof, the interior, closure, and boundary of $E$.',
+  },
+  'midterm#Midterm.1.1': {
+    slug: 'midterm',
+    id: 'Midterm.1.1',
+    title: 'Problem Midterm.1.1',
+    previewText: '(8 points) Find, with proof, the interior, closure, and boundary of $E$.',
+  },
+  'midterm#Midterm.1.2': {
+    slug: 'midterm',
+    id: 'Midterm.1.2',
+    title: 'Problem Midterm.1.2',
+    previewText: '(6 points) Determine, with proof, whether $E$ is connected.',
+  },
+  'midterm#Midterm.2': {
+    slug: 'midterm',
+    id: 'Midterm.2',
+    title: 'Problem Midterm.2',
+    previewText: '(10 points) Let $E$ be a non-empty subset of $\\R$ which is bounded from above. Given $\\alpha\\geq0$, define $\\alpha E=\\{\\alpha x\\mid x\\in E\\}$. Prove that $\\sup(\\alpha E)$ exists and it equals $\\alpha\\sup E$.',
+  },
+  'midterm#Midterm.3': {
+    slug: 'midterm',
+    id: 'Midterm.3',
+    title: 'Problem Midterm.3',
+    previewText: '(12 points) Let $(\\vec x_n)_{n\\in\\N}$ and $(\\vec y_n)_{n\\in\\N}$ be Cauchy sequences in $\\R^d$. Without using the fact that Cauchy sequences converge, prove that $(2\\vec x_n+\\vec y_n)_{n\\in\\N}$ and $(\\|\\vec x_n-\\vec y_n\\|)_{n\\in\\N}$ are Cauchy sequences in $\\R^d$ and $\\R$ respectively.',
+  },
+  'midterm#Midterm.4': {
+    slug: 'midterm',
+    id: 'Midterm.4',
+    title: 'Problem Midterm.4',
+    previewText: '(14 points) Let $A,B$ be two non-empty closed subsets of $\\R^d$, with $A$ bounded. Define\n$$\nJ=\\{\\|\\vec a-\\vec b\\|\\mid\\vec a\\in A,\\vec b\\in B\\}.\n$$\nProve that $\\inf J$ exists, and there exists $\\vec a_0$ and $\\vec b_0\\in B$ such that $\\|\\vec a_0-\\vec b_0\\|=\\inf J$.',
   },
 };

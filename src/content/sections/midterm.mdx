@@ -1,0 +1,123 @@
+import Problem from '../../components/Problem';
+import Proof from '../../components/Proof';
+import Remark from '../../components/Remark';
+
+<Remark id="Midterm.note" numbered={false}>
+    Hyperlinked references are not included. All solutions are from my written midterm, which utilized results committed to memory.
+</Remark>
+
+<Problem id="Midterm.1">
+    Let $E=[-1, 0)\cup (0,1)\cup \{2\}$.
+    <Problem.Substatement>
+        <Problem.Substatement.Item id="Midterm.1.1">
+            (8 points) Find, with proof, the interior, closure, and boundary of $E$.
+            <Proof>
+                Recall that $E^o=\cup\{A\subseteq E\mid A\text{ is open}\}$. I claim the interior is $I=(-1,0)\cup(0,1)$. $I$ is the union of open sets, so $I$ is open, and clearly $I\subseteq E$ so $I\subseteq E^o$. Now $-1\notin E^o$, since otherwise $\exists\delta>0$ such that $B_\delta(-1)=(-1-\delta,-1+\delta)\subseteq E$ which is a contradiction. In a similar manner, $0,1,2\notin E^o$. So any $x\in E^o$ must satisfy $x\in I$ and thus $E^o=I$.
+
+                Recall that $\overline E=\cap\{A\subseteq\R^n\mid E\subseteq A\text{ and }A\text{ is closed}\}$, i.e. is the smallest closed set containing $E$. I claim the closure is $C=[-1,1]\cup\{2\}$. Clearly $C$ is closed and $E\subseteq C$ so $\overline E\subseteq C$. Now let $\delta>0$. If $x\in\{2\}$ then obviously $x\in E\subseteq\overline E$. If $x\in[-1,1]$ then $x\in[-1,0)\cup(0,1)$ or $x=0$ or $x=1$. If $x=0$ then for any $\delta>0$, $B_\delta(0)\cap E\neq\emptyset$ as they share $\min\{\delta,0.5\}$. Likewise if $x=1$ then $\forall\delta>0$, $B_\delta(1)\cap E\neq\emptyset$ since they share $\min\{1+\delta,1.5\}$. So $C\subseteq\overline E$ and we are done.
+
+                The boundary is $\partial E=\overline E\backslash E^o=[-1,1]\cup\{2\}\backslash((-1,0)\cup(0,1))=\{-1,1,0,2\}$.
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="Midterm.1.2">
+            (6 points) Determine, with proof, whether $E$ is connected.
+            <Proof>
+                $E$ is disconnected. Let $X=[-1,0)\cup(0,1]$ and $Y=\{2\}$. Then $X,Y\neq\emptyset$, $X\cap Y=\emptyset$ and $X\cup Y=E$. Since $X=E\cap(-1.5,1.5)$ we have that $X$ is open in $E$. Since $Y=E\cap(1.5,2.5)$ we have that $Y$ is open in $E$ as well. So we have satisfied all conditions for $E$ being disconnected.
+            </Proof>
+        </Problem.Substatement.Item>
+    </Problem.Substatement>
+</Problem>
+
+<Problem id="Midterm.2">
+    (10 points) Let $E$ be a non-empty subset of $\R$ which is bounded from above. Given $\alpha\geq0$, define $\alpha E=\{\alpha x\mid x\in E\}$. Prove that $\sup(\alpha E)$ exists and it equals $\alpha\sup E$.
+    <Proof>
+        Since $E\neq\emptyset$, $\exists x\in E$ and so $\alpha x$ exists $\implies\alpha E\neq\emptyset$. Since $E$ is bounded from above, $\forall x\in E,\exists R\in\R$ such that $x\leq R$. As $\alpha\geq0$, we also get $\alpha x\leq\alpha R$. Since $\alpha x\in\alpha E$ by definition and $x$ is arbitrary, $\forall x_\alpha\in\alpha E$, $x_\alpha\leq\alpha R$ and so $\alpha E$ is bounded from above as well.
+
+        By completeness, $\sup E$ and $\sup(\alpha E)$ exists. By definition, $\forall x_\alpha\in\alpha E$ where $x_\alpha=\alpha x$ for some $x\in E$, $x_\alpha\leq\sup(\alpha E)\implies\alpha x\leq\sup(\alpha E)$. But $x\leq\sup E\ \forall x\in E$ so $\alpha x\leq\alpha\sup E$.
+
+        Now if $\sup(\alpha E)>\alpha\sup E$ then $\delta\defeq\sup(\alpha E)-\alpha\sup(E)>0$. Thus we have
+        $$
+            \begin{aligned}
+                &\exists x_\alpha\in\alpha E\text{ s.t. }\sup(\alpha E)-\delta<x_\alpha\leq\sup(\alpha E)\\
+                \implies&\exists x\in E\text{ s.t. }\alpha\sup E<\alpha x\leq\sup(\alpha E)
+            \end{aligned}
+        $$
+        which contradicts what we said earlier. Similarly, if $\sup(\alpha E)<\alpha\sup E$ then
+        $$
+            \begin{aligned}
+                &\exists x\in E\text{ s.t. }\alpha\sup(E)-(\alpha\sup E-\sup(\alpha E))<\alpha x\leq\alpha\sup(E)\\
+                \implies&\exists x\in E\text{ s.t. }\alpha\sup(E)<\alpha x.
+            \end{aligned}
+        $$
+        If $\alpha>0$ then dividing both sides by $\alpha$ yields $x>\sup E$ which contradicts $\sup E$ being a supremum. If $\alpha=0$ then we get $0<0$ which is another contradiction.
+
+        So we have shown $\sup(\alpha E)\leq\alpha\sup E$ and then shown $\sup(\alpha E)\geq\alpha\sup E$.
+    </Proof>
+</Problem>
+
+<Problem id="Midterm.3">
+    (12 points) Let $(\vec x_n)_{n\in\N}$ and $(\vec y_n)_{n\in\N}$ be Cauchy sequences in $\R^d$. Without using the fact that Cauchy sequences converge, prove that $(2\vec x_n+\vec y_n)_{n\in\N}$ and $(\|\vec x_n-\vec y_n\|)_{n\in\N}$ are Cauchy sequences in $\R^d$ and $\R$ respectively.
+    <Proof>
+        We begin with our assumptions that the sequences are Cauchy:
+        $$
+            \begin{aligned}
+                &\forall\epsilon>0,\exists N_x\in\N\text{ s.t. }\|\vec x_m-\vec x_n\|<\epsilon\ \forall n,m\geq N_x\quad(*)\\
+                &\forall\epsilon>0,\exists N_y\in\N\text{ s.t. }\|\vec y_m-\vec y_n\|<\epsilon\ \forall n,m\geq N_y\quad(**)
+            \end{aligned}
+        $$
+        Let $\epsilon>0$. Consider
+        $$
+            \begin{aligned}
+                \|2\vec x_m+\vec y_m-2\vec x_n-\vec y_n\|
+                &=\|2(\vec x_m-\vec x_n)+(\vec y_m-\vec y_n)\|\\
+                &\triangleleq2\|\vec x_m-\vec x_n\|+\|\vec y_m-\vec y_n\|\\
+                \text{Let }&N=\max\{N_x,N_y\}\\
+                &<2\epsilon+\epsilon\ \forall n,m\geq N\text{ by }(*),(**)\\
+                &=3\epsilon
+            \end{aligned}
+        $$
+        So $(2\vec x_n+\vec y_n)_{n\in\N}$ is Cauchy by definition.
+
+        Now consider
+        $$
+            \begin{aligned}
+                \color{orange}{\|\vec x_m-\vec y_m\|}-\color{cyan}{\|\vec x_n-\vec y_n\|}
+                &=\color{orange}{\|\vec x_m-\vec x_n+\vec x_n-\vec y_m+\vec y_n-\vec y_n\|}-\color{cyan}{\|\vec x_n-\vec y_n\|}\\
+                &\triangleleq\color{orange}{\|\vec x_m-\vec x_n\|+\|\vec y_n-\vec y_m\|+\|\vec x_n-\vec y_n\|}-\color{cyan}{\|\vec x_n-\vec y_n\|}\\
+                &\leq\color{orange}{\|\vec x_m-\vec x_n\|+\|\vec y_n-\vec y_m\|}\\
+                \text{Let }&N=\max\{N_x,N_y\}\\
+                &=2\epsilon\ \forall n,m\geq N\text{ by }(*),(**)
+            \end{aligned}
+        $$
+        so $(\|\vec x_n-\vec y_n\|)_{n\in\N}$ is Cauchy as well.
+    </Proof>
+</Problem>
+
+<Problem id="Midterm.4">
+    (14 points) Let $A,B$ be two non-empty closed subsets of $\R^d$, with $A$ bounded. Define
+    $$
+        J=\{\|\vec a-\vec b\|\mid\vec a\in A,\vec b\in B\}.
+    $$
+    Prove that $\inf J$ exists, and there exists $\vec a_0$ and $\vec b_0\in B$ such that $\|\vec a_0-\vec b_0\|=\inf J$.
+    <Proof>
+        $A,B\neq\emptyset$ means that $\exists\vec a\in A,\vec b\in B$ and so $\|\vec a-\vec b\|$ exists, meaning $J\neq\emptyset$. Moreover, $\|\vec a-\vec b\|\geq0$ so $J$ is bounded below by $0$. By completeness, $\inf J$ exists.
+
+        Since $A$ is bounded, $A\subseteq\overline{B_R(0)}$ for some $R>0$, meaning $\|\vec a\|\leq R\ \forall\vec a\in A$. $\forall n\in\N,\exists t_n\in\R$ such that $\inf J\leq t_n<\inf J+\frac1n$. By definition of $J,\exists\vec a_n\in A,\vec b_n\in B$ such that $\|\vec a_n-\vec b_n\|=t_n$.
+
+        Before looking further at $t_n$, note that $(\vec a_n)$ is bounded above by $R$ since $A$ is bounded by $R$. By the Bolzano-Weierstrass theorem, $(\vec a_n)$ has a subsequence $(\vec a_{f(k)})$ converging to some $\vec a_0$. Since $\vec a_0$ is the limit of some sequence in $A$ and $A$ is closed, $\vec a_0\in\overline A=A$.
+
+        Back to $t_n$, we can use $t_n$ to bound $(\vec b_n)$:
+        $$
+            \begin{aligned}
+                t_n&=\|\vec a_n-\vec b_n\|\\
+                &\trianglegeq\|\vec b_n\|-\|\vec a_n\|\\
+                \implies\|\vec b_n\|&=t_n+\|\vec a_n\|\\
+                &<\inf J+\frac1n+\|\vec a_n\|\\
+                &\leq\inf J+\frac1n+R
+            \end{aligned}
+        $$
+        So the sequence $(\vec b_n)$ is bounded above, and thus so is the subsequence $(\vec b_{f(k)})$. By the Bolzano-Weierstrass theorem again, there is a convergent sub-subsequence $(\vec b_{h(k)})$ such that $\vec b_0$ is the limit, where $h=f\circ g$. Since $B$ is closed, $\vec b_0\in B$. Furthermore, the subsequence $(\vec a_{h(k)})$ still converges to $\vec a_0$ since it is a subsequence of a convergent sequence.
+
+        Now, $\|\vec a_{h(k)}-\vec b_{h(k)}\|\to\|\vec a_0-\vec b_0\|$ as $k\to\infty$. By the squeeze theorem, $t_n\to\inf J$ as $n\to\infty$. Since $(\|\vec a_{h(k)}-\vec b_{h(k)}\|)$ is a subsequence of $(t_n)$ by construction, $(\|\vec a_{h(k)}-\vec b_{h(k)}\|)$ must also converge to $\inf J$. As limits must be unique, $\|\vec a_0-\vec b_0\|$ and $\inf J$ must coincide.
+    </Proof>
+</Problem>

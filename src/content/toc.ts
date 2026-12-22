@@ -36,6 +36,7 @@ import SectionTwentyNine from './sections/29-bolzano-weierstrass-i.mdx';
 import SectionThirty from './sections/30-bolzano-weierstrass-ii.mdx';
 import SectionThirtyOne from './sections/31-applications-of-bolzano-weierstrass.mdx';
 import A6 from './sections/A6.mdx';
+import Midterm from './sections/midterm.mdx';
 import SectionThirtyTwo from './sections/32-countable-and-uncountable-sets.mdx';
 import SectionThirtyThree from './sections/33-examples-of-countable-and-uncountable-sets-i.mdx';
 import A7 from './sections/A7.mdx';
@@ -280,6 +281,12 @@ export const sections: SectionMetadata[] = [
     title: 'Assignment 6',
     sectionNumber: 'A6',
     component: A6,
+  },
+  {
+    slug: 'midterm',
+    title: 'Midterm',
+    sectionNumber: 'Midterm',
+    component: Midterm,
   },
   {
     slug: '32-countable-and-uncountable-sets',
