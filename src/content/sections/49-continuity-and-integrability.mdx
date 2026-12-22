@@ -18,7 +18,7 @@ import Remark from '../../components/Remark';
                 &&\forall\vec x,\vec y\in P\\
                 \implies\sup_{\vec x\in P}f(\vec x)&\leq f(\vec y)+\frac{\epsilon}{1+v(S)}
                 &&\forall\vec y\in P\\
-                \implies\sup_{\vec x\in P}f(\vec x)&\leq\inf_{\vec x\in P}f(\vec x)+\frac{\epsilon}{1+v(S)}
+                \implies\underline{\sup_{\vec x\in P}f(\vec x)}&\leq\inf_{\vec x\in P}f(\vec x)+\frac{\epsilon}{1+v(S)}
                 &&\forall P\subseteq S\text{ with }\diam P<\delta\quad(*).
             \end{aligned}
         $$
@@ -26,11 +26,11 @@ import Remark from '../../components/Remark';
         $$\mathcal P_i=\left\{\left[a_i+\frac{k-1}{N_i}(b_i-a_i),a_i+\frac{k}{N_i}(b_i-a_i)\right]\mid k=1,\dots,N_i\right\}$$
         and
         $$\mathcal P=\{I_1\times\dots\times I_n\mid I_1\in\mathcal P_1,\dots,I_n\in\mathcal P_n\}.$$
-        Then each $P\in\mathcal P$ satisfies $\diam P<\delta$ (for every $P\in\mathcal P$, by definition of $\mathcal P$ there exist $I_1\in\mathcal P_1,\dots,I_n\in\mathcal P_n$ such that $P=I_1\times\dots\times I_n$. Thus for every $\vec x,\vec x'\in P$ and $i\in\{1,\dots,n\}$,
+        Then each $P\in\mathcal P$ satisfies $\diam P<\delta$ (for every $P\in\mathcal P$, by definition of $\mathcal P$ there exist $I_1\in\mathcal P_1,\dots,I_n\in\mathcal P_n$ such that $P=I_1\times\dots\times I_n. Thus for every $\vec x,\vec x'\in P$ and $i\in\{1,\dots,n\}$,
         $$|x_i-x_i'|\leq\diam I_i\leq\frac{b_i-a_i}{N_i}<\frac{\delta}{\sqrt n},$$
         so
         $$\|\vec x-\vec x'\|^2=\sum_{i=1}^n|x_i-x_i'|^2<n\cdot\frac{\delta^2}{n}=\delta^2,$$
-        and hence $\diam P<\delta$). Thus by $(*)$ and <PreviewLink id="47.4">Remark 47.4</PreviewLink>,
+        and hence the diameter of $P$ is less than $\delta$). Thus by $(*)$ and <PreviewLink id="47.4">Remark 47.4</PreviewLink>,
         $$
             U(f,\mathcal P)-L(f,\mathcal P)
             \leq\frac{\epsilon}{1+v(S)}\sum_{P\in\mathcal P}v(P)
@@ -49,13 +49,13 @@ import Remark from '../../components/Remark';
         Given $\epsilon>0$, let
         $$V_i=[0,1]\cap\left(a_i-\min\left\{r,\frac{\epsilon}{8kM}\right\},a_i+\min\left\{r,\frac{\epsilon}{8kM}\right\}\right),$$
         $$P_i=[0,1]\cap\left[a_i-\min\left\{r,\frac{\epsilon}{8kM}\right\},a_i+\min\left\{r,\frac{\epsilon}{8kM}\right\}\right].$$
-        $$\sum_{i=1}^k(\sup_{P_i}f-\inf_{P_i}f)v(P_i)\leq2M\sum_{i=1}^kv(P_i)\leq2M\cdot k\cdot\frac{\epsilon}{4kM}=\frac{\epsilon}{2}.$$
+        $$\color{cyan}{\sum_{i=1}^k(\sup_{P_i}f-\inf_{P_i}f)v(P_i)\leq2M\sum_{i=1}^kv(P_i)\leq2M\cdot k\cdot\frac{\epsilon}{4kM}=\frac{\epsilon}{2}}.$$
         Note that $\{P_1,\dots,P_k\}$ is of course not a <PreviewLink id="47.2">partition</PreviewLink> of $[0,1]$ yet. Nonetheless, for every $\delta>0$ we can find a partition $\mathcal P$ of $[0,1]$ such that $P_1,\dots,P_k\in\mathcal P$ and $\diam P<\delta$ for every $P\in\mathcal P\setminus\{P_1,\dots,P_k\}$.
 
         Now by assumption, $f$ is continuous on $[0,1]\setminus\bigcup_{i=1}^kV_i$. Since the latter is <PreviewLink id="36.4">compact</PreviewLink>, $f$ is in fact <PreviewLink id="42.4">uniformly continuous</PreviewLink> on it. Hence there exists $\delta>0$ such that
-        $$|f(x)-f(x')|<\frac{\epsilon}{3}\qquad\forall x,x'\in[0,1]\setminus\bigcup_{i=1}^kV_i\text{ with }|x-x'|<\delta.$$
+        $$\color{cyan}{|f(x)-f(x')|<\frac{\epsilon}{3}\qquad\forall x,x'\in[0,1]\setminus\bigcup_{i=1}^kV_i\text{ with }|x-x'|<\delta}.$$
         With this $\delta$, let $\mathcal P$ be a partition of $[0,1]$ as above. Then for every $P\in\mathcal P\setminus\{P_1,\dots,P_k\}$, we have $\sup_Pf-\inf_Pf\leq\frac{\epsilon}{3}$,
-        $$\implies\sum_{P\in\mathcal P\setminus\{P_1,\dots,P_k\}}(\sup_Pf-\inf_Pf)v(P)\leq\frac{\epsilon}{3}\sum_{P\in\mathcal P\setminus\{P_1,\dots,P_k\}}v(P)\leq\frac{\epsilon}{3}v([0,1]).$$
+        $$\color{cyan}{\implies\sum_{P\in\mathcal P\setminus\{P_1,\dots,P_k\}}(\sup_Pf-\inf_Pf)v(P)\leq\frac{\epsilon}{3}\sum_{P\in\mathcal P\setminus\{P_1,\dots,P_k\}}v(P)\leq\frac{\epsilon}{3}v([0,1])}.$$
         Combining (1) and (3), we get
         $$U(f,\mathcal P)-L(f,\mathcal P)\leq\frac{\epsilon}{3}+\frac{\epsilon}{2}<\epsilon.$$
         By <PreviewLink id="48.4.2">Lemma 48.4.2</PreviewLink>, $f$ is integrable on $[0,1]$.
