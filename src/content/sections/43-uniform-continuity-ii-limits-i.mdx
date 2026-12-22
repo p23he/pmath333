@@ -1,0 +1,68 @@
+import Definition from '../../components/Definition';
+import Example from '../../components/Example';
+import Lemma from '../../components/Lemma';
+import PreviewLink from '../../components/PreviewLink';
+import Proposition from '../../components/Proposition';
+import Proof from '../../components/Proof';
+
+<Definition id="43.accumulation-point">
+    Suppose $A\subseteq\R^m$. A point $\vec x_0\in\R^m$ is said to be an accumulation point of $A$ if $\vec x_0\in\overline{A\backslash\{\vec x_0\}}$, that is, if $B_\delta(\vec x_0)\cap(A\backslash\{\vec x_0\})\neq\emptyset \ \forall\delta>0$.
+</Definition>
+
+<Lemma id="43.2">
+    Let $A\subseteq\R^m$. Then any $\vec x_0\in\overline A\backslash A$ is an <PreviewLink id="43.accumulation-point">accumulation point</PreviewLink> of $A$. If $V\subseteq\R^m$ is <PreviewLink id="4.1.1">open</PreviewLink>, then any $\vec x_0\in V$ is an accumulation point of $V$.
+    <Proof>
+        Given $\vec x_0\in\overline A\backslash A$, since $\vec x_0\not\in A$ we have $A=A\backslash\{\vec x_0\}\implies\overline A=\overline{A\backslash\{\vec x_0\}}\implies\vec x_0\in\overline{A\backslash\{\vec x_0\}}$.
+
+        By openness, $\exists r>0$ such that $B_r(\vec x_0)\subseteq V\implies\forall\delta\leq r,\ B_\delta(\vec x_0)\cap(V\backslash\{\vec x_0\})=B_\delta(\vec x_0)\backslash\{\vec x_0\}\neq\emptyset\implies B_\delta(\vec x_0)\cap(V\backslash\{\vec x_0\})\neq\emptyset \ \forall\delta>0$.
+    </Proof>
+</Lemma>
+
+<Lemma id="43.3">
+    Let $f:A\to\R^n$ and suppose $\vec x_0$ is an <PreviewLink id="43.accumulation-point">accumulation point</PreviewLink> of $A$. Given $\vec y_0\in\R^n$, the following are equivalent:
+    <Lemma.Substatement>
+        <Lemma.Substatement.Item id="43.3.1">
+            $\diam\overline{f(B_{\frac{1}{k}}(\vec x_0)\cap(A\backslash\{\vec x_0\}))}\to0$ as $k\to\infty$, and $\bigcap_{k=1}^\infty\overline{f(B_{\frac{1}{k}}(\vec x_0)\cap(A\backslash\{\vec x_0\}))}=\{\vec y_0\}$.
+        </Lemma.Substatement.Item>
+        <Lemma.Substatement.Item id="43.3.2">
+            $\forall\epsilon>0,\exists\delta>0$ such that $\|f(\vec x)-\vec y_0\|<\epsilon \ \forall\vec x\in B_\delta(\vec x_0)\cap(A\backslash\{\vec x_0\})$.
+        </Lemma.Substatement.Item>
+    </Lemma.Substatement>
+    <Proof>
+        $(1)\implies(2)$: $\forall\epsilon>0,\exists N\in\N$ such that $\diam\overline{f(B_{\frac{1}{k}}(\vec x_0)\cap(A\backslash\{\vec x_0\}))}<\epsilon \ \forall k\geq N$. Let $\delta\defeq\frac{1}{N}$. Then $\forall\vec x\in B_\delta(\vec x_0)\cap(A\backslash\{\vec x_0\})$, $f(\vec x)$ and $\vec y_0$ both lie in $\overline{f(B_{\frac{1}{N}}(\vec x_0)\cap(A\backslash\{\vec x_0\}))}$, so
+        $$
+            \|f(\vec x)-\vec y_0\|\leq\diam\overline{f(B_{\frac{1}{N}}(\vec x_0)\cap(A\backslash\{\vec x_0\}))}<\epsilon.
+        $$
+
+        $(2)\implies(1)$: Let $E_k\defeq f(B_{\frac{1}{k}}(\vec x_0)\cap(A\backslash\{\vec x_0\}))$. $\forall\epsilon>0,\exists\delta>0$ such that $\|f(\vec x)-\vec y_0\|<\frac{\epsilon}{3} \ \forall\vec x\in B_\delta(\vec x_0)\cap(A\backslash\{\vec x_0\})$. Choose $N\in\N$ such that $\frac{1}{N}<\delta$. Then $\forall k\geq N$, $E_k\subseteq B_{\frac{\epsilon}{3}}(\vec y_0)\implies\overline{E_k}\subseteq\overline{B_{\frac{\epsilon}{3}}(\vec y_0)}$.
+
+        Thus
+        $$
+            \bigcap_{k=1}^\infty\overline{E_k}\subseteq\overline{E_N}\subseteq\overline{B_{\frac{\epsilon}{3}}(\vec y_0)}.
+        $$
+        Also, $\forall k\geq N$,
+        $$
+            \diam\overline{E_k}\leq\diam\overline{B_{\frac{\epsilon}{3}}(\vec y_0)}\leq\frac{2\epsilon}{3}<\epsilon.
+        $$
+        Hence $\lim\limits_{k\to\infty}\diam\overline{E_k}=0$. Since the first inclusion is true for every $\epsilon>0$, we get $\bigcap_{k=1}^\infty\overline{E_k}\subseteq\{\vec y_0\}$.
+
+        Finally, $\forall m\in\N$ and $\epsilon>0$, let $\delta,N$ be as above, and let $N_1\defeq\max\{N,m\}$. Then $E_{N_1}\neq\emptyset$ and
+        $$
+            E_{N_1}\subseteq B_{\frac{\epsilon}{3}}(\vec y_0)\cap E_m\implies B_{\frac{\epsilon}{3}}(\vec y_0)\cap E_m\neq\emptyset.
+        $$
+        The latter being true for every $\epsilon>0$, we get $\vec y_0\in\overline{E_m}$. Since $m$ is arbitrary, $\vec y_0\in\bigcap_{m=1}^\infty\overline{E_m}$.
+    </Proof>
+</Lemma>
+
+<Definition id="43.tends-to">
+    Let $f:A\to\R^n$ be a function and suppose $\vec x_0$ is an <PreviewLink id="43.accumulation-point">accumulation point</PreviewLink> of $A$. Given $\vec y_0\in\R^n$, we say that $f(\vec x)$ tends to $\vec y_0$ as $\vec x$ tends to $\vec x_0$ through points in $A$ (written as $f(\vec x)\to\vec y_0$ as $\vec x\to\vec x_0,\vec x\in A$) if $\forall\epsilon>0,\exists\delta>0$ such that $\|f(\vec x)-\vec y_0\|<\epsilon \ \forall\vec x\in B_\delta(\vec x_0)\cap(A\backslash\{\vec x_0\})$.
+</Definition>
+
+<Proposition id="43.4">
+    Let $f:A\to\R^n$ be a function. Suppose $\vec x_0\in A$ and that it is an <PreviewLink id="43.accumulation-point">accumulation point</PreviewLink> of $A$. Then $f$ is <PreviewLink id="39.3">continuous</PreviewLink> at $\vec x_0$ if and only if $\lim_{\vec x\to\vec x_0,\vec x\in A}f(\vec x)=f(\vec x_0)$.
+    <Proof>
+        ($\Rightarrow$): $\forall\epsilon>0,\exists\delta>0$ such that $\|f(\vec x)-f(\vec x_0)\|<\epsilon \ \forall\vec x\in B_\delta(\vec x_0)\cap A\implies\|f(\vec x)-f(\vec x_0)\|<\epsilon \ \forall\vec x\in B_\delta(\vec x_0)\cap(A\backslash\{\vec x_0\})$.
+
+        ($\Leftarrow$): $\forall\epsilon>0,\exists\delta>0$ such that $\|f(\vec x)-f(\vec x_0)\|<\epsilon \ \forall\vec x\in B_\delta(\vec x_0)\cap(A\backslash\{\vec x_0\})$. Since $\|f(\vec x_0)-f(\vec x_0)\|=0$, the above inequality also holds at $\vec x=\vec x_0$.
+    </Proof>
+</Proposition>

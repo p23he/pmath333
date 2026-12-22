@@ -52,6 +52,10 @@ import A9 from './sections/A9.mdx';
 import SectionFortyOne from './sections/41-examples-of-continuous-functions-ii.mdx';
 import SectionFortyTwo from './sections/42-uniform-continuity-i.mdx';
 import A10 from './sections/A10.mdx';
+import SectionFortyThree from './sections/43-uniform-continuity-ii-limits-i.mdx';
+import SectionFortyFour from './sections/44-limits-ii-uniform-convergence-i.mdx';
+import SectionFortyFive from './sections/45-uniform-convergence-ii.mdx';
+import A11 from './sections/A11.mdx';
 
 
 export interface SectionMetadata {
@@ -380,5 +384,29 @@ export const sections: SectionMetadata[] = [
     title: 'Assignment 10',
     sectionNumber: 'A10',
     component: A10,
+  },
+  {
+    slug: '43-uniform-continuity-ii-limits-i',
+    title: '43. Uniform Continuity (II); Limits of Functions (I)',
+    sectionNumber: '43',
+    component: SectionFortyThree,
+  },
+  {
+    slug: '44-limits-ii-uniform-convergence-i',
+    title: '44. Limits of Functions (II); Uniform Convergence (I)',
+    sectionNumber: '44',
+    component: SectionFortyFour,
+  },
+  {
+    slug: '45-uniform-convergence-ii',
+    title: '45. Uniform Convergence (II)',
+    sectionNumber: '45',
+    component: SectionFortyFive,
+  },
+  {
+    slug: 'A11',
+    title: 'Assignment 11',
+    sectionNumber: 'A11',
+    component: A11,
   },
 ];

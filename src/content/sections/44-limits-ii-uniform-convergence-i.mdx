@@ -1,0 +1,91 @@
+import Definition from '../../components/Definition';
+import PreviewLink from '../../components/PreviewLink';
+import Proposition from '../../components/Proposition';
+import Proof from '../../components/Proof';
+
+<Definition id="44.1">
+    Let $(f_k)_{k\in\N}$ be a sequence of functions from $A\subseteq\R^m$ to $\R^n$.
+    <Definition.Substatement>
+        <Definition.Substatement.Item id="44.1.1">
+            $(f_k)$ is said to converge pointwise on $A$ to a function $f:A\to\R^n$ if $\forall\vec x\in A,\lim\limits_{k\to\infty}f_k(\vec x)=f(\vec x)$.
+        </Definition.Substatement.Item>
+        <Definition.Substatement.Item id="44.1.2">
+            $(f_k)$ is said to converge uniformly on $A$ to $f$ if $\forall\epsilon>0,\exists N\in\N$ such that $\|f_k(\vec x)-f(\vec x)\|<\epsilon \ \forall k\geq N$ and $\vec x\in A$.
+        </Definition.Substatement.Item>
+    </Definition.Substatement>
+</Definition>
+
+<Proposition id="44.2">
+    Let $f:A\to\R^n$ be a <PreviewLink id="15.1.2">bounded</PreviewLink> function. $\forall\vec x\in\overline A$ and $k\in\N$, define
+    $$
+        g_k(\vec x)=\diam f(B_{\frac{1}{k}}(\vec x)\cap A).
+    $$
+    <Proposition.Substatement>
+        <Proposition.Substatement.Item id="44.2.1">
+            $f$ is <PreviewLink id="39.3">continuous</PreviewLink> on $A$ if and only if $(g_k)$ <PreviewLink id="44.1.1">converges pointwise</PreviewLink> to 0 on $A$.
+        </Proposition.Substatement.Item>
+        <Proposition.Substatement.Item id="44.2.2">
+            $f$ is <PreviewLink id="42.1">uniformly continuous</PreviewLink> on $A$ if and only if $(g_k)$ <PreviewLink id="44.1.2">converges uniformly</PreviewLink> to 0 on $\overline A$.
+        </Proposition.Substatement.Item>
+    </Proposition.Substatement>
+    <Proof>
+        (1) ($\Rightarrow$): $\forall\vec x_0\in A$ and $\forall\epsilon>0$, by continuity of $f$ at $\vec x_0,\exists\delta>0$ such that $f(\vec x)\in B_{\frac{\epsilon}{3}}(f(\vec x_0)) \ \forall\vec x\in B_\delta(\vec x_0)\cap A$. Choose $N$ such that $\frac{1}{N}<\delta$. Then
+        $$
+            f(B_{\frac{1}{k}}(\vec x_0)\cap A)\subseteq B_{\frac{\epsilon}{3}}(f(\vec x_0))
+            \implies g_k(\vec x_0)\leq\frac{2\epsilon}{3}<\epsilon \ \forall k\geq N.
+        $$
+
+        ($\Leftarrow$): $\forall\vec x_0\in A$, note that $f(\vec x),f(\vec x_0)\in f(B_{\frac{1}{k}}(\vec x_0)\cap A)$ for every $\vec x\in B_{\frac{1}{k}}(\vec x_0)\cap A$. Thus $\|f(\vec x)-f(\vec x_0)\|\leq g_k(\vec x_0)$. Given $\epsilon>0$, by assumption $\exists N\in\N$ such that $g_N(\vec x_0)<\epsilon$. With $\delta\defeq\frac{1}{N}$, we have $\|f(\vec x)-f(\vec x_0)\|<\epsilon \ \forall\vec x\in B_\delta(\vec x_0)\cap A$.
+
+        (2) ($\Rightarrow$): $\forall\epsilon>0,\exists\delta>0$ such that for all $\vec x,\vec x'\in A$ with $\|\vec x-\vec x'\|<\delta$, we have $\|f(\vec x)-f(\vec x')\|<\frac{\epsilon}{2}$. Let $N\in\N$ be such that $\frac{1}{N}<\frac{\delta}{2}$. Then $\forall k\geq N,\vec x\in\overline A$ and $\vec x',\vec x''\in B_{\frac{1}{k}}(\vec x)\cap A$, since $\|\vec x'-\vec x''\|<\frac{2}{k}<\delta$ we have $\|f(\vec x')-f(\vec x'')\|<\frac{\epsilon}{2}\implies g_k(\vec x)\leq\frac{\epsilon}{2}<\epsilon$.
+
+        ($\Leftarrow$): $\forall\epsilon>0,\exists N\in\N$ such that $g_k(\vec x)<\epsilon \ \forall k\geq N$ and $\vec x\in\overline A$. Thus $\forall\vec x,\vec x'\in A$ with $\|\vec x-\vec x'\|<\frac{1}{N}$, since $\vec x,\vec x'\in B_{\frac{1}{N}}(\vec x)\cap A$, we have
+        $$
+            \|f(\vec x)-f(\vec x')\|\leq\diam f(B_{\frac{1}{N}}(\vec x)\cap A)=g_N(\vec x)<\epsilon.
+        $$
+    </Proof>
+</Proposition>
+
+<Proposition id="44.3">
+    Let $(f_k)$ be a sequence of <PreviewLink id="39.3">continuous</PreviewLink> functions on $A$, and suppose $(f_k)$ <PreviewLink id="44.1.2">converges uniformly</PreviewLink> to $f$. Then $f$ is continuous on $A$.
+    <Proof>
+        $\forall\vec x_0\in A$ and $\epsilon>0$, by uniform convergence, $\exists N\in\N$ such that
+        $$
+            \|f_k(\vec x)-f(\vec x)\|<\frac{\epsilon}{3}
+            \qquad\forall k\geq N\text{ and }\vec x\in A.
+        $$
+        By continuity of $f_N$ at $\vec x_0,\exists\delta>0$ such that $\|f_N(\vec x)-f_N(\vec x_0)\|<\frac{\epsilon}{3}$ for all $\vec x\in B_\delta(\vec x_0)\cap A$. Therefore, for $\vec x\in B_\delta(\vec x_0)\cap A$,
+        $$
+            \begin{aligned}
+                \|f(\vec x)-f(\vec x_0)\|
+                &\leq\|f(\vec x)-f_N(\vec x)\|+\|f_N(\vec x)-f_N(\vec x_0)\|+\|f_N(\vec x_0)-f(\vec x_0)\|\\
+                &<\frac{\epsilon}{3}+\frac{\epsilon}{3}+\frac{\epsilon}{3}=\epsilon.
+            \end{aligned}
+        $$
+        Hence $f$ is continuous at $\vec x_0$.
+    </Proof>
+</Proposition>
+
+<Proposition id="44.4" title="Cauchy Criterion for Uniform Convergence">
+    Given a bounded function $h:A\to\R^n$, we define $\|h\|=\sup\limits_{\vec x\in A}\|h(\vec x)\|$. Let $(f_k)$ be a sequence of bounded functions on $A$, and suppose
+    $$
+        \forall\epsilon>0,\exists N\in\N\text{ such that }\|f_k-f_\ell\|<\epsilon \ \forall k,\ell\geq N.
+    $$
+    Then $(f_k)$ <PreviewLink id="44.1.2">converges uniformly</PreviewLink> on $A$.
+    <Proof>
+        By definition of $\|\cdot\|$, we have $|f_k(\vec x)-f_\ell(\vec x)|\leq\|f_k-f_\ell\| \ \forall\vec x\in A$ and $k,\ell\in\N$. Hence the assumption implies that $\forall\vec x\in A$, $(f_k(\vec x))$ is a <PreviewLink id="23.5.2">Cauchy</PreviewLink> sequence in $\R^n$, and thus <PreviewLink id="23.1.1">converges</PreviewLink> to some $f(\vec x)\in\R^n$.
+
+        Given $\epsilon>0$, the assumption gives $N\in\N$ such that
+        $$
+            \|f_k(\vec x)-f_\ell(\vec x)\|<\frac{\epsilon}{2}
+            \qquad\forall k,\ell\geq N\text{ and }\vec x\in A.
+        $$
+        Therefore, if $k\geq N$ and $\vec x\in A$,
+        $$
+            \|f_k(\vec x)-f(\vec x)\|
+            =\lim\limits_{\ell\to\infty}\|f_k(\vec x)-f_\ell(\vec x)\|
+            \leq\frac{\epsilon}{2}<\epsilon.
+        $$
+        Thus $f_k\to f$ uniformly on $A$.
+    </Proof>
+</Proposition>

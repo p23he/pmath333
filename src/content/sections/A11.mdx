@@ -1,0 +1,173 @@
+import PreviewLink from '../../components/PreviewLink';
+import Problem from '../../components/Problem';
+import Proof from '../../components/Proof';
+
+<Problem id="A11.1">
+    Find, with proof, the <PreviewLink id="43.accumulation-point">accumulation points</PreviewLink> of the following subsets of $\R$.
+    <Problem.Substatement>
+        <Problem.Substatement.Item id="A11.1.1">
+            (4 pts) $\Q$.
+            <Proof>
+                By <PreviewLink id="8.4">Example 8.4</PreviewLink>, $\overline\Q=\R$. Then by <PreviewLink id="43.2">Lemma 43.2.1</PreviewLink> any $x\in\overline\Q\backslash\Q$, i.e. any irrational number, is an accumulation point of $\Q$.
+
+                Now consider any rational number $q\in\Q$ and let $\delta>0$. Then $(q-\delta,q+\delta)\cap(\Q\backslash\{q\})\neq\emptyset$ since by the <PreviewLink id="18.1">density of the rationals</PreviewLink>, $\exists q'\in\Q$ such that $q<q'<q+\delta$. Thus any rational number is an accumulation point of $\Q$. Therefore $\R$ is the set of accumulation points for $\Q$.
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="A11.1.2">
+            (4 pts) $\N$.
+            <Proof>
+                We can show that $\overline\N=\N$ in the exact same manner that we showed <PreviewLink id="8.3">$\overline\Z=\Z$</PreviewLink>. Then by contrapositive of <PreviewLink id="43.2">Lemma 43.2.1</PreviewLink>, any element of $\overline\N\backslash\N=\emptyset$ is not an accumulation point of $\N$. Thus, $\emptyset$ is the set of accumulation points for $\N$.
+            </Proof>
+        </Problem.Substatement.Item>
+    </Problem.Substatement>
+</Problem>
+
+<Problem id="A11.2">
+    Let $f$ be a bounded function from $A\subseteq\R^m$ to $\R^n$. For all $\vec x\in A$ and $k\in\N$, define
+    $$
+        g_k(\vec x)=\diam f(B_{\frac{1}{k}}(\vec x)\cap A).
+    $$
+    <Problem.Substatement>
+        <Problem.Substatement.Item id="A11.2.1">
+            (2 pts) Prove that $\lim\limits_{k\to\infty}g_k(\vec x)$ exists for all $\vec x\in A$.
+            <Proof>
+                Let $\vec x\in A$. For brevity denote $S_k\defeq B_{\frac{1}{k}}(\vec x)\cap A$, so that $g_k(\vec x)=\diam f(S_k)$. Note that $\vec x\in A\implies S_k$ is non-empty. Then $f(S_k)$ is non-empty as well. Moreover, $f$ is bounded, meaning $f(S_k)$ is a bounded set, so by <PreviewLink id="A5.5">A5P5</PreviewLink>, $g_k(\vec x)$ exists $\forall k\in\N$.
+
+                Observe that $S_{k+1}\subseteq S_k$ so $f(S_{k+1})\subseteq f(S_k)$ as well, hence $g_{k+1}(\vec x)\leq g_k(\vec x)$ for all $k\in\N$. Thus, $(g_k)_{k\in\N}$ is a <PreviewLink id="26.1.2">decreasing</PreviewLink> sequence. By definition of $\diam$, this sequence is bounded below by 0. Therefore, $\lim\limits_{k\to\infty}g_k(\vec x)$ exists by <PreviewLink id="26.4">Proposition 26.4</PreviewLink>.
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="A11.2.2">
+            (8 pts) Let $g(\vec x)=\lim\limits_{k\to\infty}g_k(\vec x)$. Prove that for all $t>0$, the set $\{\vec x\in A\mid g(\vec x)\geq t\}$ is <PreviewLink id="10.1.2">closed relative</PreviewLink> to $A$. <em>Prove that its complement in $A$ is relatively open. Note that if $\|\vec x-\vec x'\|<\frac{1}{2k}$ then $B_{\frac{1}{2k}}(\vec x')\subseteq B_{\frac{1}{k}}(\vec x)$.</em>
+            <Proof>
+                Let the aforementioned set be referred to as $S$, so its complement is
+                $$
+                    A\backslash S=\{\vec x\in A\mid g(\vec x)<t\},
+                $$
+                which we will show is relatively open. Let $t>0$ and $\vec x\in A$ be fixed such that $g(\vec x)<t$. By part (a), $g(\vec x)$ exists and the sequence $(g_k(\vec x))_{k\in\N}$ is decreasing. There exists $K\in\N$ such that $g_K(\vec x)<t$. Now let $\delta\defeq\frac{1}{2K}$ and consider any $\vec x'\in B_\delta(\vec x)\cap A$. By the above hint,
+                $$
+                    B_\delta(\vec x')\cap A\subseteq B_{\frac{1}{K}}(\vec x)\cap A,
+                $$
+                and so
+                $$
+                    g_{2K}(\vec x')=\diam f(B_\delta(\vec x')\cap A)\leq\diam f(B_{\frac{1}{K}}(\vec x)\cap A)=g_K(\vec x)<t.
+                $$
+                Since $(g_k(\vec x'))_{k\in\N}$ is decreasing, we get $g(\vec x')\leq g_{2K}(\vec x')<t$. Thus $\vec x'\in A\backslash S$, and subsequently $S$ is closed in $A$.
+            </Proof>
+        </Problem.Substatement.Item>
+    </Problem.Substatement>
+</Problem>
+
+<Problem id="A11.3">
+    Let $(f_k)_{k\in\N}$ be a sequence of functions from $A\subseteq\R^m$ to $\R^n$ which <PreviewLink id="44.1.2">converges uniformly</PreviewLink> on $A$ to $f:A\to\R^n$. Let $\vec x_0$ be an <PreviewLink id="43.accumulation-point">accumulation point</PreviewLink> of $A$, and suppose that $\vec y_k\defeq\lim_{\vec x\to\vec x_0,\vec x\in A}f_k(\vec x)$ exists for all $k\in\N$.
+    <Problem.Substatement>
+        <Problem.Substatement.Item id="A11.3.1">
+            (7 pts) Prove that $(\vec y_k)_{k\in\N}$ is a <PreviewLink id="23.5.2">Cauchy</PreviewLink> sequence in $\R^n$.
+            <Proof>
+                Let $\epsilon>0$. Since $(f_k)$ converges uniformly from $A$ to $f$, $\exists N\in\N$ such that
+                $$
+                    \|f_k(\vec x)-f(\vec x)\|<\frac{\epsilon}{6}
+                    \qquad\forall k\geq N,\ \vec x\in A.
+                $$
+                Let $k,\ell\geq N$ and consider $\vec y_k,\vec y_\ell$. Then $\exists\delta_k,\delta_\ell>0$ such that
+                $$
+                    \begin{aligned}
+                        &\|\vec x-\vec x_0\|<\delta_k\implies\|f_k(\vec x)-\vec y_k\|<\frac{\epsilon}{3},\\
+                        &\|\vec x-\vec x_0\|<\delta_\ell\implies\|f_\ell(\vec x)-\vec y_\ell\|<\frac{\epsilon}{3}.
+                    \end{aligned}
+                $$
+                Now let $\delta\defeq\min\{\delta_k,\delta_\ell\}$. Since $\vec x_0$ is an accumulation point, there exists $\vec x\in A$ such that $0<\|\vec x-\vec x_0\|<\delta$. Now estimate:
+                $$
+                    \begin{aligned}
+                        \|\vec y_k-\vec y_\ell\|
+                        &\leq\|\vec y_k-f_k(\vec x)\|+\|f_k(\vec x)-f_\ell(\vec x)\|+\|f_\ell(\vec x)-\vec y_\ell\|\\
+                        &\leq\|\vec y_k-f_k(\vec x)\|+\|f_k(\vec x)-f(\vec x)\|+\|f(\vec x)-f_\ell(\vec x)\|+\|f_\ell(\vec x)-\vec y_\ell\|\\
+                        &<\frac{\epsilon}{3}+\frac{\epsilon}{6}+\frac{\epsilon}{6}+\frac{\epsilon}{3}=\epsilon.
+                    \end{aligned}
+                $$
+                So $(\vec y_k)_{k\in\N}$ is Cauchy.
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="A11.3.2">
+            (7 pts) Prove that $\lim_{\vec x\to\vec x_0,\vec x\in A}f(\vec x)$ exists and is equal to $\vec y\defeq\lim\limits_{k\to\infty}\vec y_k$.
+            <Proof>
+                Let $\epsilon>0$. Since the sequence in part (a) is Cauchy, it converges and its limit $\vec y$ exists. Thus $\exists K_1\in\N$ such that $\|\vec y_{K_1}-\vec y\|<\frac{\epsilon}{3}$. Since $f_k$ converges uniformly to $f$ on $A$, $\exists K_2\in\N$ such that
+                $$
+                    \|f_k(\vec x)-f(\vec x)\|<\frac{\epsilon}{3}
+                    \qquad\forall k\geq K_2,\ \vec x\in A.
+                $$
+                Let $K\defeq\max\{K_1,K_2\}$. Since $\vec y_K=\lim_{\vec x\to\vec x_0,\vec x\in A}f_K(\vec x)$, $\exists\delta>0$ such that whenever $\vec x\in A$ and $0<\|\vec x-\vec x_0\|<\delta$, we have $\|f_K(\vec x)-\vec y_K\|<\frac{\epsilon}{3}$. Therefore
+                $$
+                    \|f(\vec x)-\vec y\|
+                    \leq\|f(\vec x)-f_K(\vec x)\|+\|f_K(\vec x)-\vec y_K\|+\|\vec y_K-\vec y\|
+                    <\frac{\epsilon}{3}+\frac{\epsilon}{3}+\frac{\epsilon}{3}
+                    =\epsilon.
+                $$
+                Hence the desired result follows.
+            </Proof>
+        </Problem.Substatement.Item>
+    </Problem.Substatement>
+</Problem>
+
+<Problem id="A11.4">
+    <Problem.Substatement>
+        <Problem.Substatement.Item id="A11.4.1">
+            (6 pts) Suppose $(f_k)_{k\in\N}$ and $(g_k)_{k\in\N}$ are two sequences of functions from $A\subseteq\R^m$ to $\R^n$, such that $f_k\to f$ <PreviewLink id="44.1.2">uniformly</PreviewLink> and $g_k\to g$ uniformly on $A$. Assume in addition that $f$ and $g$ are bounded on $A$. Prove that $f_k\cdot g_k\to f\cdot g$ uniformly on $A$.
+            <Proof>
+                Let $\epsilon>0$ and $\vec x\in A$. Since $f$ and $g$ are bounded on $A$, $\|f\|$ and $\|g\|$ exist and are finite. Uniformly convergent sequences of functions are bounded, so $\exists M>0$ such that $\|f_k(\vec x)\|\leq M$ for all $k\in\N$. By definition, $\exists N_1,N_2\in\N$ such that
+                $$
+                    \begin{aligned}
+                        \|f_k(\vec x)-f(\vec x)\|&<\frac{\epsilon}{2(\|g\|+1)} &&\forall k\geq N_1,\ \vec x\in A,\\
+                        \|g_k(\vec x)-g(\vec x)\|&<\frac{\epsilon}{2M} &&\forall k\geq N_2,\ \vec x\in A.
+                    \end{aligned}
+                $$
+                Let $N\defeq\max\{N_1,N_2\}$. Estimate
+                $$
+                    \begin{aligned}
+                        |f_k(\vec x)\cdot g_k(\vec x)-f(\vec x)\cdot g(\vec x)|
+                        &\leq\|f_k(\vec x)\|\|g_k(\vec x)-g(\vec x)\|+\|f_k(\vec x)-f(\vec x)\|\|g(\vec x)\|\\
+                        &<M\cdot\frac{\epsilon}{2M}+\frac{\epsilon}{2(\|g\|+1)}\|g\|\\
+                        &<\frac{\epsilon}{2}+\frac{\epsilon}{2}=\epsilon.
+                    \end{aligned}
+                $$
+                This completes the proof.
+            </Proof>
+        </Problem.Substatement.Item>
+        <Problem.Substatement.Item id="A11.4.2">
+            (4 pts) Find, with justification, a sequence of functions $f_k:(0,1)\to\R$ such that $(f_k)$ converges uniformly on $(0,1)$, but $(f_k^2)$ does not.
+            <Proof>
+                Define $f,f_k$ on $(0,1)$ by $f(x)=\frac{1}{x}$ and $f_k(x)=\frac{1}{x}+\frac{1}{k}$. For every $x\in(0,1),k\in\N$, we get $|f(x)-f_k(x)|=\frac{1}{k}\to0$ as $k\to\infty$, so $f_k$ uniformly converges to $f$. However,
+                $$
+                    |f_k(x)^2-f(x)^2|
+                    =\left|\left(\frac{1}{x}+\frac{1}{k}\right)^2-\left(\frac{1}{x}\right)^2\right|
+                    =\left|\frac{2}{kx}+\frac{1}{k^2}\right|,
+                $$
+                which for any $k\in\N$ is unbounded as we choose values of $x$ closer to 0. Thus $f_k^2$ cannot uniformly converge to $f^2$.
+            </Proof>
+        </Problem.Substatement.Item>
+    </Problem.Substatement>
+</Problem>
+
+<Problem id="A11.5">
+    (8 pts) For $n\in\N$, define $f_n:[-1,1]\to\R$ by $f_n(x)=(1-x^2)^n$. Prove that $(f_n)_{n\in\N}$ <PreviewLink id="44.1.2">converges uniformly</PreviewLink> on $[-1,-\delta]\cup[\delta,1]$ for all $\delta>0$, but not on $[-1,1]$.
+    <Proof>
+        Let $\epsilon,\delta>0$. For brevity, define $E_\delta\defeq[-1,-\delta]\cup[\delta,1]$. For any $x\in E_\delta$, $|x|\geq\delta$ so $1-x^2\leq1-\delta^2$. Note that $0\leq1-\delta^2<1$. Moreover, $f_n(x)=(1-x^2)^n\geq0$. Thus for every $x\in E_\delta,n\in\N$,
+        $$
+            0\leq f_n(x)\leq(1-\delta^2)^n.
+        $$
+        Choose $N\in\N$ such that $(1-\delta^2)^N<\epsilon$. Then for every $n\geq N,x\in E_\delta$,
+        $$
+            |f_n(x)|=(1-x^2)^n\leq(1-\delta^2)^n\leq(1-\delta^2)^N<\epsilon.
+        $$
+        So $(f_n)$ uniformly converges to the 0 function on $E_\delta$.
+
+        Now, for the sake of contradiction, assume $(f_n)$ uniformly converges to some $f$ on $[-1,1]$. Each $f_n$ is a polynomial and thus is <PreviewLink id="39.3">continuous</PreviewLink> on $[-1,1]$. Then by <PreviewLink id="44.3">Proposition 44.3</PreviewLink>, $f$ must be continuous on $[-1,1]$ as well. However, consider the <PreviewLink id="44.1.1">pointwise convergence</PreviewLink> of $(f_n)$. If $|x|<1$ and $x\neq0$, then $(1-x^2)^n\to0$ as $n\to\infty$. If $x=0$, then $f_n(x)=1$ for all $n\in\N$. If $x=\pm1$, then $f_n(x)=0$ for all $n\in\N$. Thus the pointwise limit is
+        $$
+            f(x)=
+            \begin{cases}
+                1 & x=0,\\
+                0 & x\in[-1,1]\backslash\{0\}.
+            \end{cases}
+        $$
+        This function is not continuous at 0, contradicting the preceding conclusion. Hence $(f_n)$ does not converge uniformly on $[-1,1]$.
+    </Proof>
+</Problem>

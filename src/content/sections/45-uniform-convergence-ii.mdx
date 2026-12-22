@@ -1,0 +1,86 @@
+import Example from '../../components/Example';
+import PreviewLink from '../../components/PreviewLink';
+import Proposition from '../../components/Proposition';
+import Proof from '../../components/Proof';
+
+<Proposition id="45.1">
+    A sequence $(f_k)$ in $\mathcal B(A;\R^n)$ <PreviewLink id="44.1.2">converges uniformly</PreviewLink> to $f\in\mathcal B(A;\R^n)$ if and only if $\|f_k-f\|_\infty\to0$.
+    <Proof>
+        ($\Rightarrow$): $\forall\epsilon>0$, by uniform convergence, $\exists N\in\N$ such that $\|f_k(\vec x)-f(\vec x)\|<\frac{\epsilon}{2} \ \forall k\geq N$ and $\vec x\in A\implies\|f_k-f\|_\infty\leq\frac{\epsilon}{2}<\epsilon \ \forall k\geq N$.
+
+        ($\Leftarrow$): $\forall\epsilon>0,\exists N\in\N$ such that $\|f_k-f\|_\infty<\epsilon \ \forall k\geq N\implies\forall k\geq N$ and $\vec x\in A,\|f_k(\vec x)-f(\vec x)\|\leq\|f_k-f\|_\infty<\epsilon$.
+    </Proof>
+</Proposition>
+
+<Proposition id="45.2" title="Proposition 44.5 is the converse of this">
+    Suppose $(f_k)$ is a sequence in $\mathcal B(A;\R^n)$ that <PreviewLink id="44.1.2">converges uniformly</PreviewLink> to some $f\in\mathcal B(A;\R^n)$. Then $\forall\epsilon>0,\exists N\in\N$ such that $\|f_k-f_\ell\|_\infty<\epsilon \ \forall k,\ell\geq N$.
+    <Proof>
+        $\forall\epsilon>0$, by uniform convergence, $\exists N\in\N$ such that $\|f_k(\vec x)-f(\vec x)\|<\frac{\epsilon}{3} \ \forall k\geq N$ and $\vec x\in A$. Therefore,
+        $$
+            \begin{aligned}
+                &\|f_k(\vec x)-f_\ell(\vec x)\|
+                \leq\|f_k(\vec x)-f(\vec x)\|+\|f(\vec x)-f_\ell(\vec x)\|
+                <\frac{2\epsilon}{3}\\
+                &\implies \|f_k-f_\ell\|_\infty\leq\frac{2\epsilon}{3}<\epsilon
+            \end{aligned}
+        $$
+        for all $k,\ell\geq N$.
+    </Proof>
+</Proposition>
+
+<Example id="45.3">
+    <Example.Substatement>
+        <Example.Substatement.Item id="45.3.1">
+            Define $f_n:[0,1]\to\R$ by $f_n(x)=x^n$. Also, let
+            $$
+                f(x)=
+                \begin{cases}
+                    0 & 0\leq x<1,\\
+                    1 & x=1.
+                \end{cases}
+            $$
+            $(f_n)$ <PreviewLink id="44.1.1">converges pointwise</PreviewLink> but not <PreviewLink id="44.1.2">uniformly</PreviewLink> to $f$.
+            <Proof>
+                $\forall x\in[0,1)$, we have $x^n\to0$ as $n\to\infty$, and of course $f_n(1)=f(1)$ as $n\to\infty$, so $(f_n)$ converges pointwise on $[0,1]$ to $f$.
+
+                However, $\|f-f_n\|_\infty=1 \ \forall n$. Indeed, since $f_n$ is <PreviewLink id="39.3">continuous</PreviewLink> at $x=1$, $\forall\epsilon>0,\exists\delta>0$ such that $f_n(x)>f_n(1)-\epsilon=1-\epsilon \ \forall x\in(1-\delta,1]$. Thus $\|f_n-f\|_{\infty;[0,1]}\geq1$. On the other hand, $\|f_n(x)-f(x)\|\leq1 \ \forall n\in\N,x\in[0,1]\implies\|f_n-f\|_{\infty;[0,1]}\leq1$.
+
+                Thus $(f_n)$ does not converge uniformly to $f$.
+            </Proof>
+            Note that $f$ is discontinuous at $x=1$ even though each $f_n$ is continuous on $[0,1]$. Hence uniform convergence is necessary for <PreviewLink id="44.3">the uniform-limit continuity proposition</PreviewLink>.
+        </Example.Substatement.Item>
+        <Example.Substatement.Item id="45.3.2">
+            $\forall n\in\N$ and $x\in(-1,1)$, define $f_n(x)=\sum_{k=0}^n x^k$. Then $(f_n)$ converges uniformly on $[-a,a] \ \forall a<1$ but not on $(-1,1)$.
+            <Proof>
+                $\forall n>m\geq N$,
+                $$
+                    \begin{aligned}
+                        |f_n(x)-f_m(x)|
+                        &=\left|\sum_{k=m+1}^nx^k\right|\\
+                        &\leq\sum_{k=m+1}^n|x|^k\leq\sum_{k=m+1}^na^k\\
+                        &=a^{m+1}\frac{1-a^{n-m}}{1-a}
+                        <\frac{a^{N+1}}{1-a}.
+                    \end{aligned}
+                $$
+                The same proof with $n,m$ interchanged gives $|f_n(x)-f_m(x)|<\frac{a^{N+1}}{1-a}$ for $m>n\geq N$, and it certainly holds when $n=m$. Hence
+                $$
+                    \|f_n-f_m\|_{\infty;[-a,a]}\leq\frac{a^{N+1}}{1-a} \qquad\forall n,m\geq N.
+                $$
+                $\forall\epsilon>0$, since $|a|<1$, we can find $N\in\N$ such that $a^{N+1}<(1-a)\epsilon$. Therefore $(f_n)$ converges uniformly on $[-a,a]$.
+
+                Next, $\forall n\in\N$, since $f_{n+1}(x)-f_n(x)\to1$ as $x\to1$, we have $\|f_{n+1}-f_n\|_{\infty;(-1,1)}\geq1$. Hence $(f_n)$ cannot converge uniformly on $(-1,1)$ by the contrapositive of <PreviewLink id="45.2">Proposition 45.2</PreviewLink>.
+            </Proof>
+            To prove that a sequence is not <PreviewLink id="23.5.2">Cauchy</PreviewLink>, it suffices to prove that adjacent terms do not come close. However, it is not enough to just look at adjacent terms when proving that a sequence is Cauchy.
+        </Example.Substatement.Item>
+        <Example.Substatement.Item id="45.3.3">
+            Let $f:\R^m\to\R^n$ be any given function, and let $\vec x_0\in\R^m$. $\forall k\in\N$, define $f_k(\vec x)=f(\vec x_0+\frac{\vec x}{k})$. If $f$ is continuous at $\vec x_0$, then $(f_k)$ converges uniformly to the constant function $f(\vec x_0)$ on $B_R$ for every $R>0$.
+            <Proof>
+                $\forall R>0$ and $\epsilon>0$, by continuity, $\exists\delta>0$ such that $\|f(\vec x)-f(\vec x_0)\|<\epsilon \ \forall\vec x\in B_\delta(\vec x_0)$. Choose $N\in\N$ such that $\frac{1}{N}<\frac{\delta}{R}$. Then $\forall k\geq N$ and $\vec x\in B_R$,
+                $$
+                    \left\|\vec x_0+\frac{\vec x}{k}-\vec x_0\right\|<\frac{R}{N}<\delta,
+                $$
+                so $\|f_k(\vec x)-f(\vec x_0)\|<\epsilon$.
+            </Proof>
+        </Example.Substatement.Item>
+    </Example.Substatement>
+</Example>
