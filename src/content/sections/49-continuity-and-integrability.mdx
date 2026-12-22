@@ -52,9 +52,10 @@ import Remark from '../../components/Remark';
 <Example id="49.2">
     Suppose $f:[0,1]\to\R$ is a bounded function which is <PreviewLink id="39.3">continuous</PreviewLink> on $[0,1]$ except at a finite set $\{a_1,\dots,a_k\}\subseteq[0,1]$. Then $f$ is <PreviewLink id="48.3">integrable</PreviewLink> on $[0,1]$.
     <Proof>
-        By boundedness of $f$, $\exists M>0$ such that $|f(x)|\leq M$ for all $x\in[0,1]$. Thus, for every subset $P\subseteq[0,1]$, $\sup_P f\leq M$ and $\inf_P f\geq-M$, so $\sup_Pf-\inf_Pf\leq2M$.
+        By boundedness of $f$, $\exists M>0$ such that $|f(x)|\leq M \ \forall x\in[0,1]$. Thus, for every subset $P\subseteq[0,1]$, $\sup_P f\leq M$ and $\inf_P f\geq-M$, so $\sup_Pf-\inf_Pf\leq2M$.
 
         Also, let $r=\frac13\min\{|a_i-a_j|\mid i,j\in\{1,\dots,k\},i\neq j\}$, so that $\overline{B_r(a_1)},\dots,\overline{B_r(a_k)}$ are mutually disjoint.
+
         Given $\epsilon>0$, let
         $$
             V_i=[0,1]\cap\left(a_i-\min\left\{r,\frac{\epsilon}{8kM}\right\},a_i+\min\left\{r,\frac{\epsilon}{8kM}\right\}\right),
@@ -65,9 +66,14 @@ import Remark from '../../components/Remark';
         $$
             \color{cyan}{\sum_{i=1}^k(\sup_{P_i}f-\inf_{P_i}f)v(P_i)\leq2M\sum_{i=1}^kv(P_i)\leq2M\cdot k\cdot\frac{\epsilon}{4kM}=\frac{\epsilon}{2}}.
         $$
-        Note that $\{P_1,\dots,P_k\}$ is of course not a <PreviewLink id="47.2">partition</PreviewLink> of $[0,1]$ yet. Nonetheless, for every $\delta>0$ we can find a partition $\mathcal P$ of $[0,1]$ such that $P_1,\dots,P_k\in\mathcal P$ and $\diam P<\delta$ for every $P\in\mathcal P\setminus\{P_1,\dots,P_k\}$.
+        <span style={{ color: 'cyan' }}>(1)</span> Note that $\{P_1,\dots,P_k\}$ is of course not a <PreviewLink id="47.2">partition</PreviewLink> of $[0,1]$ yet. Nonetheless, $\forall\delta>0$ we can find a partition $\mathcal P$ of $[0,1]$ such that $P_1,\dots,P_k\in\mathcal P$ and $\diam P<\delta$ for every $P\in\mathcal P\setminus\{P_1,\dots,P_k\}$.
 
-        Now by assumption, $f$ is continuous on $[0,1]\setminus\bigcup_{i=1}^kV_i$. Since the latter is <PreviewLink id="36.4">compact</PreviewLink>, $f$ is in fact <PreviewLink id="42.4">uniformly continuous</PreviewLink> on it. Hence there exists $\delta>0$ such that
+        Now by assumption, $f$ is continuous on $[0,1]\setminus\bigcup_{i=1}^kV_i$. Since the latter is <PreviewLink id="36.4">compact</PreviewLink>, $f$ is in fact <PreviewLink id="42.4">uniformly continuous</PreviewLink> on it. Hence
+        $$
+            \color{cyan}{\exists\delta>0\text{ such that }|f(x)-f(x')|<\frac{\epsilon}{3}\ \forall x,x'\in[0,1]\setminus\bigcup_{i=1}^kV_i\text{ with }|x-x'|<\delta}.
+        $$
+        <span style={{ color: 'cyan' }}>(2)</span>
+        With this $\delta$, let $\mathcal P$ be a partition of $[0,1]$ as above. Then $\forall P\in\mathcal P\setminus\{P_1,\dots,P_k\}$, we have by (2) that $\sup_Pf-\inf_Pf\leq\frac{\epsilon}{3}$,
         $$
             \color{cyan}{|f(x)-f(x')|<\frac{\epsilon}{3}\qquad\forall x,x'\in[0,1]\setminus\bigcup_{i=1}^kV_i\text{ with }|x-x'|<\delta}.
         $$
@@ -75,7 +81,7 @@ import Remark from '../../components/Remark';
         $$
             \color{cyan}{\implies\sum_{P\in\mathcal P\setminus\{P_1,\dots,P_k\}}(\sup_Pf-\inf_Pf)v(P)\leq\frac{\epsilon}{3}\sum_{P\in\mathcal P\setminus\{P_1,\dots,P_k\}}v(P)\leq\frac{\epsilon}{3}v([0,1])}.
         $$
-        Combining (1) and (3), we get
+        <span style={{ color: 'cyan' }}>(3)</span> Combining (1) and (3), we get
         $$
             U(f,\mathcal P)-L(f,\mathcal P)\leq\frac{\epsilon}{3}+\frac{\epsilon}{2}<\epsilon.
         $$
