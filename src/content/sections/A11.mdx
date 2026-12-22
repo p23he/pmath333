@@ -65,23 +65,23 @@ import Proof from '../../components/Proof';
             <Proof>
                 Let $\epsilon>0$. Since $(f_k)$ converges uniformly from $A$ to $f$, $\exists N\in\N$ such that
                 $$
-                    \|f_k(\vec x)-f(\vec x)\|<\frac{\epsilon}{6}
+                    \color{cyan}{\|f_k(\vec x)-f(\vec x)\|<\frac{\epsilon}{6}}
                     \qquad\forall k\geq N,\ \vec x\in A.
                 $$
                 Let $k,\ell\geq N$ and consider $\vec y_k,\vec y_\ell$. Then $\exists\delta_k,\delta_\ell>0$ such that
                 $$
                     \begin{aligned}
-                        &\|\vec x-\vec x_0\|<\delta_k\implies\|f_k(\vec x)-\vec y_k\|<\frac{\epsilon}{3},\\
-                        &\|\vec x-\vec x_0\|<\delta_\ell\implies\|f_\ell(\vec x)-\vec y_\ell\|<\frac{\epsilon}{3}.
+                        &\|\vec x-\vec x_0\|<\delta_k\implies\color{orange}{\|f_k(\vec x)-\vec y_k\|<\frac{\epsilon}{3}},\\
+                        &\|\vec x-\vec x_0\|<\delta_\ell\implies\color{ForestGreen}{\|f_\ell(\vec x)-\vec y_\ell\|<\frac{\epsilon}{3}}.
                     \end{aligned}
                 $$
                 Now let $\delta\defeq\min\{\delta_k,\delta_\ell\}$. Since $\vec x_0$ is an accumulation point, there exists $\vec x\in A$ such that $0<\|\vec x-\vec x_0\|<\delta$. Now estimate:
                 $$
                     \begin{aligned}
                         \|\vec y_k-\vec y_\ell\|
-                        &\leq\|\vec y_k-f_k(\vec x)\|+\|f_k(\vec x)-f_\ell(\vec x)\|+\|f_\ell(\vec x)-\vec y_\ell\|\\
-                        &\leq\|\vec y_k-f_k(\vec x)\|+\|f_k(\vec x)-f(\vec x)\|+\|f(\vec x)-f_\ell(\vec x)\|+\|f_\ell(\vec x)-\vec y_\ell\|\\
-                        &<\frac{\epsilon}{3}+\frac{\epsilon}{6}+\frac{\epsilon}{6}+\frac{\epsilon}{3}=\epsilon.
+                        &\leq\color{orange}{\|\vec y_k-f_k(\vec x)\|}+\|f_k(\vec x)-f_\ell(\vec x)\|+\color{ForestGreen}{\|f_\ell(\vec x)-\vec y_\ell\|}\\
+                        &\leq\color{orange}{\|\vec y_k-f_k(\vec x)\|}+\color{cyan}{\|f_k(\vec x)-f(\vec x)\|}+\color{cyan}{\|f(\vec x)-f_\ell(\vec x)\|}+\color{ForestGreen}{\|f_\ell(\vec x)-\vec y_\ell\|}\\
+                        &<\color{orange}{\frac{\epsilon}{3}}+\color{cyan}{\frac{\epsilon}{6}}+\color{cyan}{\frac{\epsilon}{6}}+\color{ForestGreen}{\frac{\epsilon}{3}}=\epsilon.
                     \end{aligned}
                 $$
                 So $(\vec y_k)_{k\in\N}$ is Cauchy.
@@ -90,16 +90,16 @@ import Proof from '../../components/Proof';
         <Problem.Substatement.Item id="A11.3.2">
             (7 pts) Prove that $\lim_{\vec x\to\vec x_0,\vec x\in A}f(\vec x)$ exists and is equal to $\vec y\defeq\lim\limits_{k\to\infty}\vec y_k$.
             <Proof>
-                Let $\epsilon>0$. Since the sequence in part (a) is Cauchy, it converges and its limit $\vec y$ exists. Thus $\exists K_1\in\N$ such that $\|\vec y_{K_1}-\vec y\|<\frac{\epsilon}{3}$. Since $f_k$ converges uniformly to $f$ on $A$, $\exists K_2\in\N$ such that
+                Let $\epsilon>0$. Since the sequence in part (a) is Cauchy, it converges and its limit $\vec y$ exists. Thus $\exists K_1\in\N$ such that $\color{cyan}{\|\vec y_{K_1}-\vec y\|<\frac{\epsilon}{3}}$. Since $f_k$ converges uniformly to $f$ on $A$, $\exists K_2\in\N$ such that
                 $$
-                    \|f_k(\vec x)-f(\vec x)\|<\frac{\epsilon}{3}
+                    \color{orange}{\|f_k(\vec x)-f(\vec x)\|<\frac{\epsilon}{3}}
                     \qquad\forall k\geq K_2,\ \vec x\in A.
                 $$
-                Let $K\defeq\max\{K_1,K_2\}$. Since $\vec y_K=\lim_{\vec x\to\vec x_0,\vec x\in A}f_K(\vec x)$, $\exists\delta>0$ such that whenever $\vec x\in A$ and $0<\|\vec x-\vec x_0\|<\delta$, we have $\|f_K(\vec x)-\vec y_K\|<\frac{\epsilon}{3}$. Therefore
+                Let $K\defeq\max\{K_1,K_2\}$. Since $\vec y_K=\lim_{\vec x\to\vec x_0,\vec x\in A}f_K(\vec x)$, $\exists\delta>0$ such that whenever $\vec x\in A$ and $0<\|\vec x-\vec x_0\|<\delta$, we have $\color{ForestGreen}{\|f_K(\vec x)-\vec y_K\|<\frac{\epsilon}{3}}$. Therefore
                 $$
                     \|f(\vec x)-\vec y\|
-                    \leq\|f(\vec x)-f_K(\vec x)\|+\|f_K(\vec x)-\vec y_K\|+\|\vec y_K-\vec y\|
-                    <\frac{\epsilon}{3}+\frac{\epsilon}{3}+\frac{\epsilon}{3}
+                    \leq\color{orange}{\|f(\vec x)-f_K(\vec x)\|}+\color{ForestGreen}{\|f_K(\vec x)-\vec y_K\|}+\color{cyan}{\|\vec y_K-\vec y\|}
+                    <\color{orange}{\frac{\epsilon}{3}}+\color{ForestGreen}{\frac{\epsilon}{3}}+\color{cyan}{\frac{\epsilon}{3}}
                     =\epsilon.
                 $$
                 Hence the desired result follows.
